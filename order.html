@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#224B2E">
+<title>Your order · Barely Brewing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="page">
+<header class="ptop"><div class="in">
+  <a class="back" href="index.html#brews">&larr; Shop</a>
+  <a class="logo" href="index.html" aria-label="Barely Brewing, home"><img src="https://barelybrewing.com/cdn/shop/files/Screenshot_2026-07-22_at_3.52.59_PM.png?width=360" alt="Barely Brewing"></a>
+  <span class="safe"><button type="button" class="cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.3 11.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-cart-count data-empty>0</span></button></span>
+</div></header>
+<p class="pnote-demo">Design prototype: orders are saved in this browser only. The delivery steps move forward with the demo button.</p>
+
+<main class="pwrap">
+  <!-- look up an order -->
+  <div class="find" id="find" hidden>
+    <span class="script">Where&rsquo;s my order?</span>
+    <h1 class="display" style="font-size:clamp(44px,7vw,72px);color:var(--green);margin:0">Track your order</h1>
+    <p style="color:var(--muted)">Use the order number from your email and the phone number you ordered with.</p>
+    <form id="ff" novalidate>
+      <div class="fld"><label for="fid">Order number</label><input id="fid" placeholder="BB-1041" autocomplete="off"></div>
+      <div class="fld"><label for="fph">Mobile number</label><div class="pre"><span>+91</span><input id="fph" inputmode="tel" maxlength="10"></div></div>
+      <p class="err" id="ferr" aria-live="polite"></p>
+      <button class="dw-go" type="submit">Find my order <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button>
+    </form>
+  </div>
+
+  <!-- one order -->
+  <div class="ord" id="ord" hidden>
+    <div class="ord-hero">
+      <span class="script" id="oKick">Cheers!</span>
+      <h1 class="display" id="oH">Order confirmed</h1>
+      <p id="oSub"></p>
+    </div>
+    <div class="tk" aria-label="Order ticket">
+      <div class="main"><span class="script" id="tkK">Your order</span><b id="tkWhat"></b><small id="tkWhen"></small></div>
+      <div class="stub"><div><small>Order</small><b id="tkId"></b></div></div>
+    </div>
+    <section class="track" aria-labelledby="trH">
+      <h2 id="trH">Delivery status</h2>
+      <p class="eta" id="eta"></p>
+      <ol class="tl" id="tl"><span class="bar" id="tlBar"></span></ol>
+      <div class="porter" id="porter"><span>Your rider is on the way.</span><a href="#" id="porterL">Track the rider live &rarr;</a></div>
+      <button type="button" class="demo-next" id="demoNext">Demo: move to the next step</button>
+    </section>
+    <div class="ogrid">
+      <div class="obox"><h3>What you ordered</h3><div id="oLines"></div><dl class="csum" id="oTot"></dl></div>
+      <div class="obox"><h3>Delivering to</h3><p id="oAddr"></p><h3 style="margin-top:18px">Updates go to</h3><p id="oCon"></p><h3 style="margin-top:18px">Paid</h3><p id="oPaid"></p></div>
+    </div>
+    <div class="help">
+      <a class="pill ghost" href="#" id="inv">Download GST invoice</a>
+      <a class="pill ghost" href="https://instagram.com/barelybrewingco" target="_blank" rel="noopener">Need help? Message us</a>
+      <a class="pill" href="index.html#brews">Order again</a>
+    </div>
+  </div>
+</main>
+
+<script src="js/shop.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const S=Shop.state,inr=Shop.inr,q=new URLSearchParams(location.search);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STEPS=[['paid','Paid','Order received'],['packed','Packed','At the brewery'],['out','Out for delivery','With the rider'],['delivered','Delivered','Enjoy!']];
+const ICONS=['<path d="M5 12.5l4.5 4.5L19 7.5"/>','<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>','<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>','<path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21z"/><path d="M9.5 9.5l2 2 3-3"/>'];
+const fmtT=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+
+let o=S.orders[(q.get('id')||'').toUpperCase()];
+function show(){
+  if(!o){$('#find').hidden=false;$('#ord').hidden=true;return}
+  $('#find').hidden=true;$('#ord').hidden=false;
+  const first=(o.contact.name||'').split(' ')[0];
+  if(q.has('new')){$('#oKick').textContent='Cheers, '+first+'!';$('#oH').textContent='Order confirmed';$('#oSub').innerHTML='We&rsquo;ve emailed your receipt to <b>'+esc(o.contact.email)+'</b>. Keep this page to follow your delivery.'}
+  else{$('#oKick').textContent='Hi '+first;$('#oH').textContent='Your order';$('#oSub').textContent='Placed '+fmtT(o.times.placed)+'.'}
+  $('#tkId').textContent=o.id;
+  $('#tkWhat').textContent=o.plan?o.lines[0].name:o.lines.map(l=>l.qty+' × '+l.name).join(', ');
+  $('#tkWhen').textContent=o.slot?o.slot.day+' · '+o.slot.win:'';
+  $('#oLines').innerHTML=o.lines.map(l=>{if(l.plan)return `<div class="cline"><div class="cimg" style="--bg:#F4F1E6"><img src="img/variety.webp" alt=""></div><div class="cinfo"><b>${esc(l.name)}</b><span>${l.mix.hazy} Hazy Wit, ${l.mix.juicy} Juicy Lager</span></div><div class="cend"><b>${inr(l.price)}</b></div></div>`;
+    const c=Shop.CAT[l.id];return `<div class="cline"><div class="cimg" style="--bg:${c.bg}"><img src="${c.img}" alt=""></div><div class="cinfo"><b>${esc(l.name)}</b><span>${l.qty} &times; pack of ${l.pack}</span></div><div class="cend"><b>${inr(l.price*l.qty)}</b></div></div>`}).join('');
+  $('#oTot').innerHTML=`${o.off?`<div class="ok"><dt>${esc(o.coupon)}</dt><dd>&minus;${inr(o.off)}</dd></div>`:''}<div><dt>Delivery</dt><dd class="free">Free</dd></div><div class="tot"><dt>Total paid</dt><dd>${inr(o.total)}</dd></div>`;
+  const a=o.address;$('#oAddr').innerHTML=`${esc(o.contact.name)}<br>${esc(a.a1)}, ${esc(a.a2)}<br>Pune ${esc(a.pin)}${a.lm?'<br><small style="color:var(--muted)">'+esc(a.lm)+'</small>':''}`;
+  $('#oCon').innerHTML='+91 '+esc(o.contact.phone)+'<br>'+esc(o.contact.email);
+  $('#oPaid').textContent=inr(o.total)+' online, '+fmtT(o.times.paid);
+  track()}
+function track(){const i=STEPS.findIndex(s=>s[0]===o.status);
+  $('#tl').innerHTML='<span class="bar" id="tlBar"></span>'+STEPS.map((s,k)=>`<li class="${k<=i?'done':''} ${k===i?'now':''}"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></span><b>${s[1]}</b><small>${o.times[s[0]]?fmtT(o.times[s[0]]):s[2]}</small></li>`).join('');
+  requestAnimationFrame(()=>{$('#tlBar').style.width=(i/3*75)+'%'});
+  const eta={paid:'We&rsquo;ll pack your order at the brewery before your slot'+(o.slot?': <b>'+o.slot.day+', '+o.slot.win+'</b>.':'.'),packed:'Packed and waiting for the rider. Delivery in your slot'+(o.slot?', <b>'+o.slot.win+'</b>.':'.'),out:'On the way to you now.',delivered:'Delivered. Thanks for drinking Barely!'}[o.status];
+  $('#eta').innerHTML=eta;$('#porter').classList.toggle('on',o.status==='out');
+  $('#demoNext').hidden=o.status==='delivered';
+  $('#tl').setAttribute('aria-label','Status: '+STEPS[i][1])}
+$('#demoNext').onclick=()=>{const i=STEPS.findIndex(s=>s[0]===o.status);if(i>=3)return;o.status=STEPS[i+1][0];o.times[o.status]=Date.now();Shop.save();track()};
+$('#porterL').onclick=e=>{e.preventDefault();Shop.toast('In the real site this opens the Porter tracking link.')};
+$('#inv').onclick=e=>{e.preventDefault();Shop.toast('In the real site this downloads the GST invoice PDF.')};
+$('#ff').addEventListener('submit',e=>{e.preventDefault();const id=$('#fid').value.trim().toUpperCase().replace(/^(\d)/,'BB-$1'),ph=$('#fph').value.replace(/\D/g,'');
+  const f=S.orders[id];if(!f||f.contact.phone!==ph){$('#ferr').textContent='We couldn’t find that order. Check the number in your order email.';return}
+  history.replaceState(null,'','order.html?id='+id);o=f;q.delete('new');show()});
+show();
+})();
+</script>
+</body>
+</html>

@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Barely Brewing: India’s 1st non alcoholic craft brewery. Real hops, real ferment, 0.0–0.5% ABV, brewed in Pune.">
 <meta name="theme-color" content="#224B2E">
-<title>Barely Brewing · website concept v2</title>
+<title>Barely Brewing · Non alcoholic craft beer, delivered in Pune</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shop.css">
 <style>
 /* Barely palette, read from barelybrewing.com */
 :root{--r-sm:12px;--r-md:16px;--r-lg:28px;--r-pill:999px;--cream:#FFFEFA;--paper:#F4F1E6;--green:#224B2E;--green-2:#1A3A23;--green-3:#2C5C39;--sage:#A7B884;--ink:#030302;--sky:#7FA8D9;
@@ -601,16 +602,6 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
 .tear-ticket__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .tear-ticket__stage { transition: none; } }
 
-/* pre-order ticket overlay (TearTicket from the Rolling Mills build) */
-.tko{position:fixed;inset:0;z-index:97;background:rgba(18,40,25,.92);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px 16px;overflow-y:auto;opacity:0;transition:opacity .35s}
-.tko[hidden]{display:none}.tko.open{opacity:1}
-.tko-in{position:relative;width:min(680px,100%);text-align:center;color:var(--cream);transform:translateY(-40px);transition:transform .8s cubic-bezier(.2,1.25,.36,1)}
-.tko.open .tko-in{transform:none}
-.tko .script{color:var(--sage);font-size:28px}
-.tko h2{margin:0;font-size:clamp(40px,6vw,72px)}
-.tko-sub{margin:8px 0 26px;color:#C9D4C4;min-height:1.4em}
-.tko-box{display:flex;justify-content:center;margin:0 auto 26px}
-.tko-box .tear-ticket{margin:0 auto}
 .tkb{position:absolute;inset:0;padding:22px 26px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left}
 .tkb .k{font:400 24px/1 Yellowtail;color:var(--sage)}
 .tkb b{font:800 clamp(30px,5vw,42px)/1 Jost;text-transform:uppercase;margin-top:4px}
@@ -620,22 +611,6 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
 .tks small{font:700 11px Jost;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
 .tks b{font:800 26px Jost;letter-spacing:.02em}
 .tks span{font:400 22px Yellowtail}
-.tko-act,.tko-done{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:400px;margin:0 auto}
-.tko-act[hidden],.tko-done[hidden]{display:none}
-.tko-back{all:unset;cursor:pointer;font:600 13px Jost;letter-spacing:.12em;text-transform:uppercase;color:#C9D4C4;padding:8px 12px}
-.tko-back:hover{color:var(--cream)}
-.tko-rows{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:0;border-top:1.5px dashed rgba(255,254,250,.4);text-align:left}
-.tko-rows div{padding:12px 0 10px;border-bottom:1.5px dashed rgba(255,254,250,.4)}
-.tko-rows div:nth-child(odd){border-right:1.5px dashed rgba(255,254,250,.4);padding-right:12px}
-.tko-rows div:nth-child(even){padding-left:16px}
-.tko-rows dt{font:400 19px Yellowtail;color:var(--sage)}
-.tko-rows dd{margin:2px 0 0;font:800 20px Jost;text-transform:uppercase}
-.tko-note{font-size:13px;color:#C9D4C4;margin:6px 0 8px}
-.tko-done .dw-go,.tko-act .dw-go{background:var(--sage);color:var(--green)}
-.tko-done .dw-go .ar,.tko-act .dw-go .ar{background:var(--green);color:var(--cream)}
-.tko-x{all:unset;cursor:pointer;position:absolute;right:0;top:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--green);font-size:26px;transition:transform .3s var(--out)}
-.tko-x:hover{transform:rotate(90deg)}
-.tko button:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 .dw-alt{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:10px;padding:13px;text-align:center;font:700 13px Jost;letter-spacing:.1em;text-transform:uppercase;border:2px solid currentColor;border-radius:var(--r-pill);transition:background .3s,color .3s}
 .dw-alt:hover{background:var(--fg);color:var(--bg)}
 .dw-alt:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
@@ -892,19 +867,6 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
   .arrows{margin-top:12px}
   .dots{margin-top:6px}
   /* Tear ticket: fits the phone height */
-  .tko{padding:14px 16px;place-items:center}
-  .tko .script{font-size:22px}
-  .tko h2{font-size:clamp(30px,9vw,38px)}
-  .tko-x{width:42px;height:42px;font-size:22px;top:-4px}
-  .tko-sub{margin:4px 0 14px;font-size:14px}
-  .tko-box{margin-bottom:14px}
-  .tko-rows dt{font-size:16px}.tko-rows dd{font-size:16px}
-  .tko-rows div{padding:8px 0 7px}
-  .tko-note{font-size:12px;margin:4px 0 4px}
-  .tko-act,.tko-done{gap:6px}
-  .tko:has(#tkDone:not([hidden])) .tko-box{margin-bottom:10px}
-  .tko:has(#tkDone:not([hidden])) .tko-box .tear-ticket{zoom:.42}
-  .tko:has(#tkDone:not([hidden])) .tko-sub{margin-bottom:8px}
 }
 </style>
 </head>
@@ -913,15 +875,15 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
 <div id="loader" aria-hidden="true" style="display:none"><div class="beer" id="beer"><div class="foam"></div><div class="bub"></div></div><b id="ct">0</b><small>pouring&hellip;</small></div>
 
 <div class="bar" aria-label="Announcements"><div>
-  <span>Online orders open January 2027</span><span>Join the list for early access</span><span>India&rsquo;s 1st non alcoholic craft brewery</span>
-  <span>Online orders open January 2027</span><span>Join the list for early access</span><span>India&rsquo;s 1st non alcoholic craft brewery</span>
+  <span>Free delivery across Pune</span><span>Order online, delivered from our Mundhwa brewery</span><span>India&rsquo;s 1st non alcoholic craft brewery</span>
+  <span>Free delivery across Pune</span><span>Order online, delivered from our Mundhwa brewery</span><span>India&rsquo;s 1st non alcoholic craft brewery</span>
 </div></div>
 <header class="nav" id="nav"><div class="wrap">
-  <nav aria-label="Main"><a href="#about">About</a><a href="#brews">Our brews</a><a href="#bars">Find us</a><a href="#club">Membership</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Main"><a href="#brews">Shop</a><a href="#delivery">Delivery</a><a href="#club">Membership</a><a href="#bars">Find a tap</a><a href="order.html">Track order</a></nav>
   <a class="logo" href="#top" aria-label="Barely Brewing, home"><img src="https://barelybrewing.com/cdn/shop/files/Screenshot_2026-07-22_at_3.52.59_PM.png?width=360" alt="Barely Brewing"></a>
-  <div class="right"><a class="pill cta" href="#top">Get early access <span aria-hidden="true">&rarr;</span></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span></button></div>
+  <div class="right"><a class="pill cta" href="#brews">Order now <span aria-hidden="true">&rarr;</span></a><button type="button" class="cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.3 11.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-cart-count data-empty>0</span></button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span></button></div>
 </div><div class="prog" id="prog" aria-hidden="true"></div></header>
-<div class="mmenu" id="mmenu" aria-label="Menu"><nav aria-label="Mobile"><a href="#about">About</a><a href="#brews">Our brews</a><a href="#bars">Find a tap</a><a href="#club">Membership</a><a href="#faq">FAQ</a></nav><div><span class="script">Online orders open January 2027</span><a class="pill" href="#top">Get early access &rarr;</a></div></div>
+<div class="mmenu" id="mmenu" aria-label="Menu"><nav aria-label="Mobile"><a href="#brews">Shop</a><a href="#delivery">Delivery</a><a href="#club">Membership</a><a href="#bars">Find a tap</a><a href="order.html">Track order</a></nav><div><span class="script">Free delivery across Pune</span><a class="pill" href="#brews">Order now &rarr;</a></div></div>
 
 <main id="top">
 <!-- 1. HERO -->
@@ -931,12 +893,8 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
       <span class="kicker"><i aria-hidden="true"></i>India&rsquo;s 1st non alcoholic craft brewery</span>
       <h1 class="display"><span class="ln"><span>Craft beer.</span></span><span class="ln"><span><em>zero compromise.</em></span></span></h1>
       <p class="sub">Real hops, real ferment, 0.0&ndash;0.5% ABV. Made for people who refuse to trade tomorrow for tonight.</p>
-      <form class="hcta" id="heroForm" novalidate>
-        <label class="sr" for="hem">Email address</label>
-        <input id="hem" type="email" placeholder="Your email address" autocomplete="email">
-        <button class="btn-primary" type="submit">Get early access <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button>
-      </form>
-      <div class="hnote"><span>Online orders open January 2027.</span><a href="#brews">Explore the brews</a><p class="ok" id="hok" aria-live="polite"></p></div>
+      <div class="hbtns"><a class="btn-primary" href="#brews">Order now <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></a><a class="hlink" href="#delivery">Do we deliver to you?</a></div>
+      <div class="hnote"><span>Free delivery within 20 km of our Mundhwa brewery.</span><a href="order.html">Track an order</a></div>
       <div class="trust"><div><b>0.0&ndash;0.5%</b><small>ABV</small></div><div><b>80</b><small>cal a pint</small></div><div><b>10+</b><small>bars in Pune</small></div></div>
     </div>
     <div class="art">
@@ -998,7 +956,8 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
       <div class="cap" id="cap"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="rim" d="M196.0 100.0 L194.9 103.6 L192.2 106.9 L189.5 110.1 L188.0 113.3 L188.5 116.7 L190.2 120.6 L191.7 124.6 L191.7 128.3 L189.6 131.4 L186.1 133.8 L182.5 136.0 L180.2 138.6 L179.6 142.1 L180.1 146.2 L180.4 150.5 L179.3 154.1 L176.4 156.4 L172.3 157.7 L168.2 158.7 L165.2 160.5 L163.7 163.7 L162.9 167.8 L162.0 172.0 L159.9 175.1 L156.4 176.4 L152.1 176.4 L147.9 176.2 L144.5 177.1 L142.1 179.6 L140.1 183.3 L138.0 187.1 L135.1 189.4 L131.4 189.6 L127.3 188.4 L123.3 187.0 L119.8 186.8 L116.7 188.5 L113.8 191.5 L110.6 194.4 L107.2 195.7 L103.6 194.9 L100.0 192.5 L96.6 190.0 L93.3 188.8 L89.9 189.5 L86.2 191.5 L82.3 193.3 L78.6 193.6 L75.4 191.7 L72.7 188.4 L70.3 185.0 L67.5 182.8 L64.0 182.5 L59.9 183.3 L55.6 184.0 L52.0 183.1 L49.5 180.4 L47.9 176.4 L46.5 172.4 L44.5 169.6 L41.3 168.2 L37.1 167.8 L32.8 167.2 L29.6 165.3 L28.0 162.0 L27.7 157.7 L27.6 153.5 L26.5 150.1 L23.8 147.9 L19.9 146.2 L16.0 144.4 L13.5 141.7 L12.9 138.0 L13.9 133.8 L15.0 129.7 L15.0 126.2 L13.0 123.3 L9.8 120.6 L6.7 117.7 L5.1 114.3 L5.6 110.6 L7.8 106.9 L10.0 103.4 L11.0 100.0 L10.0 96.6 L7.8 93.1 L5.6 89.4 L5.1 85.7 L6.7 82.3 L9.8 79.4 L13.0 76.7 L15.0 73.8 L15.0 70.3 L13.9 66.2 L12.9 62.0 L13.5 58.3 L16.0 55.6 L19.9 53.8 L23.8 52.1 L26.5 49.9 L27.6 46.5 L27.7 42.3 L28.0 38.0 L29.6 34.7 L32.8 32.8 L37.1 32.2 L41.3 31.8 L44.5 30.4 L46.5 27.6 L47.9 23.6 L49.5 19.6 L52.0 16.9 L55.6 16.0 L59.9 16.7 L64.0 17.5 L67.5 17.2 L70.3 15.0 L72.7 11.6 L75.4 8.3 L78.6 6.4 L82.3 6.7 L86.2 8.5 L89.9 10.5 L93.3 11.2 L96.6 10.0 L100.0 7.5 L103.6 5.1 L107.2 4.3 L110.6 5.6 L113.8 8.5 L116.7 11.5 L119.8 13.2 L123.3 13.0 L127.3 11.6 L131.4 10.4 L135.1 10.6 L138.0 12.9 L140.1 16.7 L142.1 20.4 L144.5 22.9 L147.9 23.8 L152.1 23.6 L156.4 23.6 L159.9 24.9 L162.0 28.0 L162.9 32.2 L163.7 36.3 L165.2 39.5 L168.2 41.3 L172.3 42.3 L176.4 43.6 L179.3 45.9 L180.4 49.5 L180.1 53.7 L179.6 57.9 L180.2 61.4 L182.5 64.0 L186.1 66.2 L189.6 68.6 L191.7 71.7 L191.7 75.4 L190.2 79.4 L188.5 83.3 L188.0 86.7 L189.5 89.9 L192.2 93.1 L194.9 96.4Z"/><circle class="ring" cx="100" cy="100" r="78"/><circle class="in" cx="100" cy="100" r="70"/></svg>
         <div class="val" aria-live="polite"><span class="k" id="pK">Pack of 4</span><b><i>&#8377;</i><span id="iPrice">799</span></b><small id="iPer">about &#8377;200 a bottle</small></div></div>
       <div class="packs" role="radiogroup" aria-label="Pack size"><button role="radio" data-n="4" aria-checked="true">4-pack</button><button role="radio" data-n="6" aria-checked="false">6-pack</button></div>
-      <p class="pnote">330 ml bottles. Online orders open January 2027.</p>
+      <div class="buy"><button type="button" class="addbtn" id="addBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to cart</span></button><span class="stock" id="stockLbl" data-s="in"><i aria-hidden="true"></i><span>In stock</span></span></div>
+      <p class="pnote">330 ml bottles. Free delivery in Pune.</p>
     </div>
   </div>
   <p class="specline"><span>80 cal a pint</span><span>Under 0.5% ABV</span><span>Brewed in Pune</span></p>
@@ -1011,6 +970,37 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
 <svg class="wave bw" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);margin-top:-1px"><path d="M0 60V28C180 6 320 4 480 22s300 34 480 14 340-38 480-8v32z"/></svg>
 
 <div class="bigmq" aria-hidden="true"><div class="tape t2"><div class="track" id="tapeB"><span>Real hops</span><i>&#10042;</i><span>Real ferment</span><i>&#10042;</i><span>0.0&ndash;0.5% ABV</span><i>&#10042;</i><span>80 cal a pint</span><i>&#10042;</i><span>Brewed in Pune</span><i>&#10042;</i><span>Real hops</span><i>&#10042;</i><span>Real ferment</span><i>&#10042;</i><span>0.0&ndash;0.5% ABV</span><i>&#10042;</i><span>80 cal a pint</span><i>&#10042;</i><span>Brewed in Pune</span><i>&#10042;</i><span>Real hops</span><i>&#10042;</i><span>Real ferment</span><i>&#10042;</i><span>0.0&ndash;0.5% ABV</span><i>&#10042;</i><span>80 cal a pint</span><i>&#10042;</i><span>Brewed in Pune</span><i>&#10042;</i><span>Real hops</span><i>&#10042;</i><span>Real ferment</span><i>&#10042;</i><span>0.0&ndash;0.5% ABV</span><i>&#10042;</i><span>80 cal a pint</span><i>&#10042;</i><span>Brewed in Pune</span><i>&#10042;</i></div></div><div class="tape t1"><div class="track" id="bigTrack"><span>Ritual,</span><em>not intoxication</em><i>&#10042;</i><span>Craft beer.</span><em>zero compromise</em><i>&#10042;</i><span>Tomorrow</span><em>over tonight</em><i>&#10042;</i><span>Ritual,</span><em>not intoxication</em><i>&#10042;</i><span>Craft beer.</span><em>zero compromise</em><i>&#10042;</i><span>Tomorrow</span><em>over tonight</em><i>&#10042;</i><span>Ritual,</span><em>not intoxication</em><i>&#10042;</i><span>Craft beer.</span><em>zero compromise</em><i>&#10042;</i><span>Tomorrow</span><em>over tonight</em><i>&#10042;</i><span>Ritual,</span><em>not intoxication</em><i>&#10042;</i><span>Craft beer.</span><em>zero compromise</em><i>&#10042;</i><span>Tomorrow</span><em>over tonight</em><i>&#10042;</i></div></div></div>
+<!-- 3b. HOW ORDERING WORKS + DELIVERY AREA -->
+<section class="order" id="delivery">
+  <div class="wrap">
+    <div class="head"><div><span class="script rv">Straight from the brewery</span><h2 class="display rv">How ordering works</h2></div>
+      <p class="rv">Order here, pay online, and we bring it to your door. No account needed.</p></div>
+    <ol class="osteps">
+      <li class="rv"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6h14l-2 22H11z"/><path d="M9.6 12h12.8"/></svg><h3>Pick your brews</h3><p>Hazy Wit, Juicy Lager or a Variety Pack, in 4 or 6 bottles.</p></li>
+      <li class="rv"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s9-8.5 9-15a9 9 0 0 0-18 0c0 6.5 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><h3>Add your address</h3><p>We check it&rsquo;s in our delivery area before you pay.</p></li>
+      <li class="rv"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M4 13h24M9 20h5"/></svg><h3>Pay securely</h3><p>UPI, card or netbanking through Razorpay. Your bottles are held while you pay.</p></li>
+      <li class="rv"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="9" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/></svg><h3>Delivered free</h3><p>Pick a delivery slot, then follow your order on its tracking page.</p></li>
+    </ol>
+    <div class="zone rv">
+      <div class="l">
+        <span class="script">Free delivery</span>
+        <h3>Do we deliver to you?</h3>
+        <p>We deliver free within 20 km of our brewery in Mundhwa, Pune. Enter your pincode to check.</p>
+        <form class="zcheck" id="zForm" novalidate><label class="sr" for="zPin">Pincode</label><input id="zPin" inputmode="numeric" maxlength="6" placeholder="Pincode, e.g. 411036" autocomplete="postal-code"><button type="submit">Check</button></form>
+        <p class="zres" id="zRes" aria-live="polite"></p>
+        <form class="zcheck zmore" id="zMore" novalidate><label class="sr" for="zPh">Phone number</label><input id="zPh" inputmode="tel" maxlength="10" placeholder="Your phone number" autocomplete="tel-national"><button type="submit">Tell me</button></form>
+      </div>
+      <div class="r" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="zg"><stop offset="0" stop-color="#A7B884" stop-opacity=".45"/><stop offset="1" stop-color="#A7B884" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="200" cy="140" r="115" fill="url(#zg)"/><circle cx="200" cy="140" r="115" fill="none" stroke="#A7B884" stroke-width="2" stroke-dasharray="6 8"/><circle cx="200" cy="140" r="70" fill="none" stroke="#A7B884" stroke-opacity=".35" stroke-width="1.5"/>
+          <circle cx="200" cy="140" r="9" fill="#FFFEFA"/><circle cx="200" cy="140" r="20" fill="none" stroke="#FFFEFA" stroke-opacity=".5"><animate attributeName="r" values="12;34;12" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0;.6" dur="2.6s" repeatCount="indefinite"/></circle>
+          <text x="322" y="60" fill="#A7B884" font-family="Jost" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">20 KM</text></svg>
+        <div class="lbl"><b>Mundhwa brewery</b><small>Free delivery inside the circle</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 4. RITUAL -->
 <section class="ritual" id="ritual">
   <div class="wrap top">
@@ -1070,8 +1060,8 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
     </div>
     <p class="swipe-hint" aria-hidden="true">Swipe the plans <i></i></p>
     <div class="plans">
-      <div class="plan rv"><span class="l">A</span><h3>Single subscription</h3><div class="amt">&#8377;999 <small>/ month</small></div><p class="per">about &#8377;167 a pint</p><ul><li>6 pints a month</li><li>Mix Juicy Lager and Hazy Wit</li><li>Free delivery</li></ul><a class="pill" href="https://barelybrewing.com/pages/membership">Join membership</a></div>
-      <div class="plan best rv"><span class="tagb">Best value</span><span class="l">B</span><h3>Double subscription</h3><div class="amt">&#8377;1,799 <small>/ month</small></div><p class="per">about &#8377;150 a pint</p><ul><li>12 pints a month</li><li>Mix Juicy Lager and Hazy Wit</li><li>Free delivery</li></ul><a class="pill" href="https://barelybrewing.com/pages/membership">Join membership</a></div>
+      <div class="plan rv"><span class="l">A</span><h3>Single subscription</h3><div class="amt">&#8377;999 <small>/ month</small></div><p class="per">about &#8377;167 a pint</p><ul><li>6 pints a month</li><li>Mix Juicy Lager and Hazy Wit</li><li>Free delivery</li></ul><a class="pill" href="checkout.html?plan=single">Join the club</a></div>
+      <div class="plan best rv"><span class="tagb">Best value</span><span class="l">B</span><h3>Double subscription</h3><div class="amt">&#8377;1,799 <small>/ month</small></div><p class="per">about &#8377;150 a pint</p><ul><li>12 pints a month</li><li>Mix Juicy Lager and Hazy Wit</li><li>Free delivery</li></ul><a class="pill" href="checkout.html?plan=double">Join the club</a></div>
     </div>
   </div>
 </section>
@@ -1081,6 +1071,11 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
   <div class="wrap grid">
     <div><span class="script rv">Good questions</span><h2 class="display rv">FAQ</h2></div>
     <div>
+      <details><summary>Where do you deliver?</summary><p>Anywhere within 20 km of our brewery in Mundhwa, Pune, and delivery is free. Enter your pincode in <a href="#delivery">Do we deliver to you?</a> to check. If you&rsquo;re outside the area, leave your number and we&rsquo;ll tell you when we reach you.</p></details>
+      <details><summary>When will my order arrive?</summary><p>You pick a delivery slot at checkout. Your tracking page shows when your order is packed, out for delivery and delivered.</p></details>
+      <details><summary>How do I pay?</summary><p>Online, by UPI, card or netbanking, through Razorpay. We never see or store your card details.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. Just your phone number, email and address. Your order email has a link to track it.</p></details>
+      <details><summary>Can I cancel an order?</summary><p>Yes, before it&rsquo;s packed, and you get a full refund. Message us with your order number.</p></details>
       <details><summary>Can I mix beers in one subscription?</summary><p>Yes. Split your pints between Juicy Lager and Hazy Wit in any combination, and change it every cycle.</p></details>
       <details><summary>When am I charged?</summary><p>On the same date each month, two days before delivery. You&rsquo;ll get a reminder before every charge.</p></details>
       <details><summary>What does &ldquo;exclusive drops&rdquo; mean?</summary><p>Members get first access to new and limited brews before anyone else.</p></details>
@@ -1093,26 +1088,15 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
 <footer>
   <div class="wrap">
     <div class="top">
-      <nav class="big display" aria-label="Footer"><a href="#top">Home</a><a href="#brews">Our brews</a><a href="#club">Membership</a><a href="#about">About us</a><a href="#bars">Find a tap</a></nav>
+      <nav class="big display" aria-label="Footer"><a href="#brews">Shop</a><a href="order.html">Track order</a><a href="#club">Membership</a><a href="#about">About us</a><a href="#bars">Find a tap</a></nav>
       <div class="news"><h3 class="display">Newsletter</h3><span class="script" style="font-size:24px">Fresh pours, once in a while.</span>
         <form id="nlf" novalidate><label class="sr" for="nl">Email</label><input id="nl" type="email" placeholder="Email address" autocomplete="email"><button>Submit</button></form><p class="ok" id="nlok" aria-live="polite"></p></div>
     </div>
-    <div class="legal"><a href="https://barelybrewing.com/policies/terms-of-service">Terms</a><a href="https://barelybrewing.com/policies/privacy-policy">Privacy policy</a><a href="https://barelybrewing.com/policies/refund-policy">Refund policy</a><a href="https://barelybrewing.com/policies/shipping-policy">Shipping policy</a></div>
+    <div class="legal"><a href="policies.html#terms">Terms</a><a href="policies.html#privacy">Privacy policy</a><a href="policies.html#refunds">Cancellations and refunds</a><a href="policies.html#delivery">Delivery policy</a><a href="https://instagram.com/barelybrewingco" target="_blank" rel="noopener">Instagram</a></div>
     <div class="copy"><span>&copy; 2026 Barely Brewing</span><span>Website concept by Jai Anklesaria. Not the official Barely Brewing site.</span></div>
     <div class="sign" aria-hidden="true">Barely</div>
   </div>
 </footer>
-<div class="tko" id="tko" hidden role="dialog" aria-modal="true" aria-labelledby="tkH" data-lenis-prevent>
-  <div class="tko-in">
-    <button type="button" class="tko-x" id="tkX" aria-label="Close">&times;</button>
-    <span class="script">Pre-order</span>
-    <h2 class="display" id="tkH">Almost yours!</h2>
-    <p class="tko-sub" id="tkSub">Tear off the stub to reserve your pack.</p>
-    <div class="tko-box" id="tkBox"></div>
-    <div class="tko-act" id="tkAct"><button type="button" class="dw-go" id="tkTear">Tear &amp; reserve <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button><button type="button" class="tko-back" id="tkBack">Change pack</button></div>
-    <div class="tko-done" id="tkDone" hidden><dl class="tko-rows" id="tkRows"></dl><p class="tko-note">Concept page: nothing was sent and nothing was charged. Barely&rsquo;s online orders open January 2027.</p><button type="button" class="dw-go" id="tkOk">Done <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button></div>
-  </div>
-</div>
 <div class="lb" id="lb" hidden data-lenis-prevent role="dialog" aria-modal="true" aria-label="Photos">
   <div class="lb-top"><span class="lb-ct"><b id="lbNow">1</b> / <span id="lbN">3</span></span><span class="lb-name" id="lbName">Hazy Wit</span><button type="button" class="lb-x" id="lbX" aria-label="Close photos">&times;</button></div>
   <div class="lb-stage" id="lbStage"><button type="button" class="lb-arr l" id="lbPrev" aria-label="Previous photo">&larr;</button><figure class="lb-fig"><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" class="lb-arr r" id="lbNext" aria-label="Next photo">&rarr;</button></div>
@@ -1146,14 +1130,14 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
         <div class="dw-packs" role="radiogroup" aria-label="Pack size"><button type="button" role="radio" data-n="4">4-pack</button><button type="button" role="radio" data-n="6">6-pack</button></div>
         <div class="dw-price" aria-live="polite"><b>&#8377;<span id="dwPrice">799</span></b><small id="dwPer">about &#8377;200 a bottle</small></div>
       </div>
-      <button type="button" class="dw-go" id="dwOrder">Pre-order this pack <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button>
-      <button type="button" class="dw-alt" id="dwGo">Get early access</button>
-      <p class="dw-note">Online orders open January 2027. <a id="dwLive" href="https://barelybrewing.com" target="_blank" rel="noopener">Live product page <span aria-hidden="true">&nearr;</span><span class="sr"> (opens barelybrewing.com)</span></a></p>
+      <button type="button" class="dw-go" id="dwOrder">Add to cart <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button>
+      <button type="button" class="dw-alt" id="dwGo">Buy now</button>
+      <p class="dw-note"><span class="stock dw-stock" id="dwStock" data-s="in"><i aria-hidden="true"></i><span>In stock</span></span> Free delivery within 20 km of Mundhwa. Pay by UPI, card or netbanking.</p>
     </div>
   </aside>
 </div>
 
-<script src="js/tear-ticket.js"></script>
+<script src="js/shop.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -1166,7 +1150,7 @@ const G=window.gsap&&window.ScrollTrigger?window.gsap:null;
 /* smooth scroll (Lenis), synced with GSAP ScrollTrigger */
 let lenis=null;
 if(!reduce&&window.Lenis){
-  lenis=new Lenis({lerp:.09,wheelMultiplier:1,smoothWheel:true});
+  lenis=new Lenis({lerp:.09,wheelMultiplier:1,smoothWheel:true});window.lenis=lenis;
   if(G){G.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}
   else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 }else if(G){G.registerPlugin(ScrollTrigger)}
@@ -1227,7 +1211,7 @@ $$('.rv').forEach(el=>io.observe(el));
 /* hero intro + scroll motion */
 function intro(){
   if(!G||reduce){$$('.rv').forEach(e=>e.classList.add('in'));return}
-  G.from('.hero h1 .ch',{yPercent:120,rotateX:-90,opacity:0,duration:1.1,ease:'expo.out',stagger:.035,clearProps:'transform,opacity'});G.fromTo('.hero h1 em',{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% 0% -20% 0)',duration:1.5,delay:.55,ease:'power2.inOut'});G.from(['.kicker','.hero .sub','.hcta','.hnote','.trust'],{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.25});G.from('.hero .sun',{scale:.5,opacity:0,duration:1.3,ease:'expo.out'});G.from('.hero .tag',{y:30,opacity:0,rotate:-20,duration:1,delay:.7,ease:'back.out(1.6)'});
+  G.from('.hero h1 .ch',{yPercent:120,rotateX:-90,opacity:0,duration:1.1,ease:'expo.out',stagger:.035,clearProps:'transform,opacity'});G.fromTo('.hero h1 em',{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% 0% -20% 0)',duration:1.5,delay:.55,ease:'power2.inOut'});G.from(['.kicker','.hero .sub','.hbtns','.hnote','.trust'],{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.25});G.from('.hero .sun',{scale:.5,opacity:0,duration:1.3,ease:'expo.out'});G.from('.hero .tag',{y:30,opacity:0,rotate:-20,duration:1,delay:.7,ease:'back.out(1.6)'});
   G.from('#heroCooler',{y:-260,rotate:-25,scale:.7,opacity:0,duration:1.6,ease:'bounce.out',delay:.35});
   G.from('.hero .badge',{scale:0,opacity:0,duration:1,delay:.4,ease:'back.out(1.6)'});
 }
@@ -1263,6 +1247,7 @@ const BREWS=[
   {tag:'Can’t pick a favourite?',name:'Variety Pack',desc:'Don’t compromise and get both: the clean and crispy Juicy Lager and the cloudy and citrusy Hazy Wit.',url:'https://barelybrewing.com/products/variety-pack',packs:{4:799,6:1149},alt:'Variety pack of Hazy Wit and Juicy Lager in a cooler'}
 ];
 const SPECS=['80 cal a pint','Under 0.5% ABV','Brewed in Pune'];
+const IDS=['hazy','juicy','variety'];
 const prods=$$('.prod'),info=$('#info'),N=BREWS.length;let cur=0,busy=false;
 prods.forEach((p,i)=>p.querySelector('img').alt=BREWS[i].alt);
 const dots=$('#dots');
@@ -1272,7 +1257,7 @@ const inr=n=>n.toLocaleString('en-IN');
 function setPrice(spin){const v=BREWS[cur].packs[pack];
   $('#iPrice').textContent=inr(v);$('#iPrice').parentElement.style.fontSize=v>=1000?'40px':'';$('#pK').textContent='Pack of '+pack;$('#iPer').textContent='about \u20b9'+Math.round(v/pack)+' a bottle';
   $$('.packs button').forEach(x=>x.setAttribute('aria-checked',+x.dataset.n===pack));
-  if(spin){rot+=spin;$('#cap').style.setProperty('--rot',rot+'deg')}}
+  if(spin){rot+=spin;$('#cap').style.setProperty('--rot',rot+'deg')}stockUI()}
 $$('.packs button').forEach(x=>x.onclick=()=>{const n=+x.dataset.n;if(n===pack)return;pack=n;setPrice(n===6?120:-120)});
 function render(dir){
   prods.forEach((p,i)=>{let d=i-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;
@@ -1336,8 +1321,8 @@ addEventListener('keydown',e=>{if(lb.hidden)return;e.stopImmediatePropagation();
   if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbShow(li+1,1);if(e.key==='ArrowLeft')lbShow(li-1,-1);
   if(e.key==='Tab'){const f=$$('button',lb),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true)
 function dwStep(d){dwi=(dwi+d+N)%N;clearTimeout(dwT);dB.classList.add('swap');dI.classList.add('swap');
-  dwT=setTimeout(()=>{dwFill();dS.scrollTo({top:0,behavior:'smooth'});void dB.offsetWidth;dB.classList.remove('swap');dI.classList.remove('swap')},reduce?0:320)}
-function dwOpen(){dwLast=document.activeElement;dwi=cur;dwFill();dw.hidden=false;dS.scrollTop=0;void dw.offsetWidth;dw.classList.add('open');
+  dwT=setTimeout(()=>{dwFill();stockUI();dS.scrollTo({top:0,behavior:'smooth'});void dB.offsetWidth;dB.classList.remove('swap');dI.classList.remove('swap')},reduce?0:320)}
+function dwOpen(){dwLast=document.activeElement;dwi=cur;dwFill();stockUI();dw.hidden=false;dS.scrollTop=0;void dw.offsetWidth;dw.classList.add('open');
   document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();setTimeout(()=>$('#dwX').focus({preventScroll:true}),60)}
 function dwClose(then){if(dw.hidden)return;dw.classList.remove('open');document.documentElement.style.overflow='';if(lenis)lenis.start();
   setTimeout(()=>{dw.hidden=true;if(dwi!==cur)go(dwi);if(then)then();else if(dwLast)dwLast.focus({preventScroll:true})},reduce?0:650)}
@@ -1347,7 +1332,7 @@ prods.forEach((p,i)=>p.addEventListener('click',()=>{if(i===cur&&!moved)dwOpen()
 dw.addEventListener('click',e=>{if(e.target.closest('[data-dwclose]'))dwClose()});
 $('#dwPrev').onclick=()=>dwStep(-1);$('#dwNext').onclick=()=>dwStep(1);
 $$('.dw-packs button').forEach(x=>x.onclick=()=>{const n=+x.dataset.n;if(n===pack)return;pack=n;dwPrice();setPrice(n===6?120:-120)});
-$('#dwGo').onclick=()=>dwClose(()=>{if(lenis)lenis.scrollTo(0,{duration:1.2});else scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#hem').focus({preventScroll:true}),1000)});
+$('#dwGo').onclick=()=>{if(Shop.add(IDS[dwi],pack,1)||Shop.count())location.href='checkout.html'};
 addEventListener('keydown',e=>{if(dw.hidden)return;
   if(e.key==='Escape')dwClose();
   if(e.key==='ArrowRight')dwStep(1);if(e.key==='ArrowLeft')dwStep(-1);
@@ -1363,30 +1348,20 @@ let sx=null;const st=$('#stage');
 st.addEventListener('pointerdown',e=>{sx=e.clientX});
 st.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?(cur+1)%N:(cur-1+N)%N)});
 render(0);
+/* deep link from the links page, e.g. index.html?b=juicy#brews */
+{const bq=IDS.indexOf(new URLSearchParams(location.search).get('b'));if(bq>0)setTimeout(()=>go(bq),700)}
 
-/* pre-order ticket: tear off the stub (concept, nothing is sent) */
-const tko=$('#tko');let tkT=null,tkLast=null;
-function tkOpen(){tkLast=document.activeElement;const b=BREWS[dwi],v=b.packs[pack],no='BB-'+(1000+Math.floor(Math.random()*9000));
-  $('#tkBox').innerHTML='';$('#tkDone').hidden=true;$('#tkAct').hidden=false;$('#tkH').textContent='Almost yours!';$('#tkSub').textContent='Tear off the stub to reserve your pack.';
-  const narrow=innerWidth<640;
-  tkT=window.TearTicket?window.TearTicket($('#tkBox'),Object.assign(narrow?(()=>{const H=Math.round(Math.max(330,Math.min(500,innerHeight-300)));return {orientation:'vertical',width:300,height:H,stubSize:Math.round(Math.max(110,Math.min(160,H*.32))),holes:H<420?9:12}})():{orientation:'horizontal',width:620,height:280,stubSize:180,holes:14},
-    {radius:22,holeSize:7,notch:4,rotate:-3,tiltMax:8,parallax:8,background:'#224B2E',color:'#FFFEFA',stubBackground:'#A7B884',borderColor:'rgba(167,184,132,.5)',
-     image:DX[dwi].img,imageAlt:'',scrim:true,imageRadius:14,
-     body:`<div class="tkb"><span class="k">Pre-order</span><b>${b.name}</b><span class="r">Pack of ${pack} &middot; 330 ml bottles</span><span class="p">&#8377;${inr(v)}</span></div>`,
-     stub:`<div class="tks"><small>Ticket</small><b>${no}</b><span>Tear to reserve</span></div>`,
-     ariaLabel:'Tear off the stub to reserve '+b.name,onTear:()=>tkDone(b,v,no)})):null;
-  if(!tkT)$('#tkTear').onclick=()=>tkDone(b,v,no);
-  tko.hidden=false;void tko.offsetWidth;tko.classList.add('open');setTimeout(()=>$('#tkTear').focus({preventScroll:true}),90)}
-function tkDone(b,v,no){$('#tkH').textContent='Reserved!';$('#tkSub').textContent='Here is your ticket.';$('#tkAct').hidden=true;
-  $('#tkRows').innerHTML=`<div><dt>Ticket</dt><dd>${no}</dd></div><div><dt>Brew</dt><dd>${b.name}</dd></div><div><dt>Pack</dt><dd>${pack} bottles</dd></div><div><dt>Price</dt><dd>&#8377;${inr(v)}</dd></div>`;
-  $('#tkDone').hidden=false;setTimeout(()=>$('#tkOk').focus({preventScroll:true}),50)}
-function tkClose(){tko.classList.remove('open');setTimeout(()=>{tko.hidden=true;$('#tkBox').innerHTML='';tkT=null;if(tkLast)tkLast.focus({preventScroll:true})},reduce?0:350)}
-$('#dwOrder').onclick=tkOpen;
-$('#tkTear').onclick=()=>{if(tkT)tkT.tear()};
-$('#tkBack').onclick=tkClose;$('#tkX').onclick=tkClose;$('#tkOk').onclick=tkClose;
-let tkDown=null;tko.addEventListener('pointerdown',e=>{tkDown=e.target});tko.addEventListener('click',e=>{if(e.target===tko&&tkDown===tko)tkClose();tkDown=null});
-addEventListener('keydown',e=>{if(tko.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape')tkClose();
-  if(e.key==='Tab'){const f=[...tko.querySelectorAll('button:not([hidden]),[tabindex="0"]')].filter(x=>x.offsetParent),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
+/* cart: add from the carousel and the product drawer */
+function stockUI(){const L=Shop.stockLabel(IDS[cur]);const s=$('#stockLbl');s.dataset.s=L.state;s.lastElementChild.textContent=L.text;
+  const room=Shop.canAdd(IDS[cur],pack);$('#addBtn').disabled=room<=0;$('#addBtn span').textContent=L.state==='out'?'Sold out':room<=0?'All in your cart':'Add to cart';
+  const d=$('#dwStock');if(d&&!$('#dw').hidden){const D=Shop.stockLabel(IDS[dwi]);d.dataset.s=D.state;d.lastElementChild.textContent=D.text;$('#dwOrder').disabled=Shop.canAdd(IDS[dwi],pack)<=0}}
+function addToCart(i,open){const n=Shop.add(IDS[i],pack,1);const b=BREWS[i];
+  if(!n){Shop.toast(Shop.stockLabel(IDS[i]).state==='out'?b.name+' is sold out right now.':'That\u2019s all the '+b.name+' we have right now.');return false}
+  const c=$('.cartbtn');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+  if(open)Shop.openCart();else Shop.toast(b.name+', pack of '+pack+', added to your cart');return true}
+$('#addBtn').onclick=()=>addToCart(cur,false);
+$('#dwOrder').onclick=()=>{if(addToCart(dwi,false))dwClose(()=>Shop.openCart())};
+Shop.on(stockUI);
 /* ritual gallery: desktop = pinned, photos slide with page scroll; phones = swipe strip. Arrows + counter in both. */
 (()=>{const sp=$('#strip'),figs=$$('#strip figure'),n=figs.length;$('#sN').textContent=n;let dragged=false;
   const MOM=figs.map(f=>{const im=f.querySelector('img');return [im.src.replace(/\?width=\d+/,'').replace('https://barelybrewing.com/cdn/shop/files/',CDN),im.alt]});
@@ -1527,19 +1502,21 @@ const NAMES=['Murphies','BNTR','Grove','Layers','Trooh','Oi','Le Plaisir','Malak
 
 /* forms: concept only, nothing is sent */
 const ok=/^\S+@\S+\.\S+$/;
-$('#heroForm').addEventListener('submit',e=>{e.preventDefault();const f=$('#heroForm'),good=ok.test($('#hem').value.trim()),bt=f.querySelector('.btn-primary');
-  f.classList.remove('err');void f.offsetWidth;
-  if(!good){f.classList.add('err');$('#hok').textContent='Please enter a valid email.';$('#hem').focus();return}
-  f.classList.add('done');bt.firstChild.textContent='You\u2019re on the list ';bt.querySelector('.a1').textContent=bt.querySelector('.a2').textContent='\u2713';
-  $('#hok').textContent='You\u2019re on the list. (Concept page: nothing was sent.)';
-  if(!reduce){const r=bt.getBoundingClientRect();for(let i=0;i<18;i++){const d=document.createElement('i');d.className='burst';document.body.appendChild(d);
-    const a=Math.random()*6.28,v=60+Math.random()*90,sz=6+Math.random()*12;d.style.width=d.style.height=sz+'px';d.style.left=(r.right-30)+'px';d.style.top=(r.top+r.height/2)+'px';
-    d.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v-40}px) scale(1)`,opacity:0}],{duration:900+Math.random()*400,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>d.remove()}}});
+/* delivery area check. PROTOTYPE RULE: Pune pincodes 411001-411062 count as inside.
+   The real site measures the distance from the Mundhwa brewery (20 km) from the full address. */
+const inArea=p=>/^4110(0[1-9]|[1-5]\d|6[0-2])$/.test(p);
+$('#zForm').addEventListener('submit',e=>{e.preventDefault();const p=$('#zPin').value.replace(/\D/g,''),r=$('#zRes');$('#zMore').classList.remove('on');
+  if(p.length!==6){r.className='zres no';r.textContent='Please enter a 6-digit pincode.';return}
+  if(inArea(p)){r.className='zres ok';r.innerHTML='Good news, we deliver free to '+p+'. <a href="#brews">Start your order</a>'}
+  else{r.className='zres no';r.textContent='We don\u2019t deliver to '+p+' yet. Leave your number and we\u2019ll tell you when we do.';$('#zMore').classList.add('on')}});
+$('#zMore').addEventListener('submit',e=>{e.preventDefault();const ph=$('#zPh').value.replace(/\D/g,'');
+  if(!/^[6-9]\d{9}$/.test(ph)){$('#zRes').textContent='Please enter a 10-digit mobile number.';return}
+  Shop.state.waitlist.push({pin:$('#zPin').value,phone:ph,at:Date.now()});Shop.save();$('#zMore').classList.remove('on');$('#zRes').className='zres ok';$('#zRes').textContent='Thanks, we\u2019ll message you when we deliver there.'});
 /* magnetic CTAs on desktop */
 if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){$$('.btn-primary,.vbtn,.nav .cta,.dw-go').forEach(b=>{
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;b.style.translate=`${x*10}px ${y*8}px`});
   b.addEventListener('pointerleave',()=>{b.style.translate='0 0'});b.style.transition+=(b.style.transition?',':'')+'translate .4s cubic-bezier(.16,1,.3,1)'})}
-$('#nlf').addEventListener('submit',e=>{e.preventDefault();$('#nlok').textContent=ok.test($('#nl').value.trim())?'Thanks! (Concept page: nothing was sent.)':'Please enter a valid email.'});
+$('#nlf').addEventListener('submit',e=>{e.preventDefault();$('#nlok').textContent=ok.test($('#nl').value.trim())?'Thanks, you\u2019re on the list.':'Please enter a valid email.'});
 addEventListener('load',()=>G&&ScrollTrigger.refresh());
 })();
 </script>
