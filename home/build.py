@@ -1,5 +1,5 @@
 # Makes home-a.html and home-b.html: video hero in the Collider layout + the travelling bottle + two beer sections. python -I home/build.py
-# Also writes index.html, the first page people see: the same page as home-b.html. The previous home page is old-home.html.
+# Also writes index.html, the first page people see: the same page as home-b.html. The previous home page is saved in archive/old-home (not in git).
 exec(compile(open('like/build.py',encoding='utf-8').read().split('# 4 BERO')[0],'like/build.py','exec'))
 W={'hazy':(397,1500),'juicy':(394,1500)}
 bt=lambda k:f'<img class="bot" src="mix/img/front-{k}.webp" alt="Bottle of {D[k][0]}" width="{W[k][0]}" height="1500">'
@@ -23,7 +23,10 @@ B='<section class="shp" id="shop">'+TOP+'<div class="tabs3" role="group" aria-la
 LY='<div class="ly" aria-hidden="true"><canvas data-b="hazy"></canvas></div>\n'
 exec(compile(open('home/more.py',encoding='utf-8').read(),'home/more.py','exec'))
 HB=HERO.replace(LY,'').replace('<h1><span>Craft beer, </span><span>zero compromise.</span> <em>Made for the table.</em></h1>','<h1>Barely Brewing, non-alcoholic craft beer in Pune</h1>').replace('index.html#box','#box').replace('index.html#delivery','#bag').replace('Fill your bag','Build your bag').replace('<a href="index.html#bars">','<a href="#bag">Return the bag</a><a href="index.html#bars">')
-HB=HB.replace('index.html#faq','#faq').replace('index.html#','old-home.html#')  # bars and our story are still only on the old page
+for _a,_b in (('<a class="pl" href="index.html#bars">Find a tap</a>','<a class="pl" href="#food">Food</a>'),('<a class="pl t" href="index.html#about">Our story</a>','<a class="pl t" href="#faq">Questions</a>'),('<a href="index.html#bars">Find a tap</a>','<a href="#food">Pair it with food</a>'),('<a href="index.html#about">Our story</a>',''),('index.html#faq','#faq')):
+    assert HB.count(_a)==1,_a
+    HB=HB.replace(_a,_b)  # the bars and our story sections are not in the new design yet
+assert 'index.html#' not in HB
 assert LY in HERO  # B has no travelling bottle (Jai, 23 Dec)
 FONT={'a':'family=Alfa+Slab+One&','b':'family=Archivo:wdth,wght@80,900&'}
 for v,s in (('a',A),('b',B)):

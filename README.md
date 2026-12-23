@@ -12,7 +12,6 @@ Plain HTML/CSS/JS. Open `index.html` in a browser, or serve the folder with any 
 
 - `index.html`: the home page, for phone and laptop. The phone layout is used up to 760px wide. `home-b.html` is the same page.
 - `phone-view.html`: shows the phone layout inside a phone frame, for looking at it on a laptop.
-- `old-home.html`: the previous home page. The bars map and Our story still live here.
 - `checkout.html`, `order.html`, `links.html`, `policies.html`: ordering, tracking, link page, policies.
 
 Notes

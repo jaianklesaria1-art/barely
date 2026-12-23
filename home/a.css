@@ -1,8 +1,0 @@
-/* A. Open row: just the bottles on cream */
-body.page{--bg:#F4EBD3;--ink:#10301F;--hf:"Alfa Slab One",Rockwell,serif;--h1:min(5.6vw,13.4svh)}
-.shp{padding:104px var(--g) 110px;text-align:center}.shp h2{font-size:clamp(52px,8vw,136px);line-height:.98}.dl{margin-top:16px;font-size:19px}
-.row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,5vw,90px);max-width:1240px;margin:52px auto 0}.row article{display:flex;flex-direction:column}
-.bx{height:min(58vh,520px);display:flex;justify-content:center;filter:drop-shadow(0 18px 18px rgba(30,20,0,.32))}.row h3{font-size:clamp(28px,2.6vw,40px);margin-top:28px}.row p{margin:10px auto 20px;max-width:22em}
-.byy{--l:var(--ink);--r:4px;margin-top:auto;text-align:left}.s-hazy .byy{--f:#B85400}.s-variety .byy{--f:#7A2230}.s-juicy .byy{--f:#1F5A34}
-@media(min-width:761px) and (max-width:1100px){.row{gap:20px}.byy{grid-template-columns:1fr}.bx{height:400px}}
-@media(max-width:760px){body.page{--h1:min(9.7vw,48px)}.shp{padding:60px 18px 96px}.shp h2{font-size:15.5vw}.dl{font-size:17px}.row{grid-template-columns:1fr;gap:0;margin-top:14px}.row article{display:grid;grid-template-columns:29% 1fr;column-gap:16px;text-align:left;padding:26px 0;border-bottom:2px solid var(--ink);align-items:center}.row article:last-child{border:0}.bx{height:min(84vw,340px);grid-row:1/5}.s-variety .bx{height:min(56vw,220px)}.row h3{margin:0;font-size:30px}.row p{margin:8px 0 14px}}
