@@ -117,7 +117,7 @@ function render(){
   document.querySelectorAll('[data-cart-count]').forEach(x=>{const n=count();x.textContent=n;x.toggleAttribute('data-empty',n===0)});
   const body=document.getElementById('cartBody');if(!body)return;
   const n=count();document.getElementById('cartN').textContent=n?'('+n+')':'';
-  if(!S.cart.length){body.innerHTML=`<div class="cart-empty"><span class="script">Nothing here yet</span><p>Pick a brew and it lands here.</p><a class="pill" href="index.html#brews" data-cclose>Shop the brews</a></div>`;document.getElementById('cartFoot').innerHTML='';return}
+  if(!S.cart.length){body.innerHTML=`<div class="cart-empty"><span class="script">Nothing here yet</span><p>Pick a brew and it lands here.</p><a class="pill" href="index.html#shop" data-cclose>Shop the brews</a></div>`;document.getElementById('cartFoot').innerHTML='';return}
   body.innerHTML=S.cart.map((l,i)=>{const c=lineInfo(l);return `<div class="cline">
     <div class="cimg" style="--bg:${c.bg}"><img src="${c.img}" alt=""></div>
     <div class="cinfo"><b>${c.name}</b><span>${c.sub} &middot; 330 ml</span>

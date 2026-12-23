@@ -71,3 +71,5 @@
 /pop/*
 !/pop/p.css
 !/pop/p.js
+!/old-home.html
+!/phone-view.html
