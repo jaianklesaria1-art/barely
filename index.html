@@ -10,9 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/beers.css">
 <style>
 /* Barely palette, read from barelybrewing.com */
-:root{--r-sm:12px;--r-md:16px;--r-lg:28px;--r-pill:999px;--cream:#FFFEFA;--paper:#F4F1E6;--green:#224B2E;--green-2:#1A3A23;--green-3:#2C5C39;--sage:#A7B884;--ink:#030302;--sky:#7FA8D9;
+:root{--r-sm:12px;--r-md:16px;--r-lg:28px;--r-pill:999px;--cream:#FFFEFA;--paper:#F4F1E6;--green:#224B2E;--green-2:#1A3A23;--green-3:#2C5C39;--sage:#A7B884;--ink:#030302;--sky:#EFCB85;
   --ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.16,1,.3,1);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
@@ -251,7 +253,7 @@ header.nav nav a:hover::after{transform:scaleX(1)}
 .dw[hidden]{display:none}
 .dw-scrim{position:absolute;inset:0;background:rgba(3,3,2,.55);backdrop-filter:blur(5px);opacity:0;transition:opacity .5s}
 .dw.open .dw-scrim{opacity:1}
-.dw-sheet{--bg:#7FA8D9;--fg:#030302;position:absolute;left:50%;top:0;width:100%;max-height:100%;background:var(--bg);color:var(--fg);overflow-y:auto;overscroll-behavior:contain;padding:18px 34px 40px;border-radius:0 0 var(--r-lg) var(--r-lg);box-shadow:0 50px 100px -40px rgba(0,0,0,.7);transform:translate(-50%,-110%);transition:transform .55s cubic-bezier(.7,0,.84,0),background-color .6s,color .6s}
+.dw-sheet{--bg:#EFCB85;--fg:#030302;position:absolute;left:50%;top:0;width:100%;max-height:100%;background:var(--bg);color:var(--fg);overflow-y:auto;overscroll-behavior:contain;padding:18px 34px 40px;border-radius:0 0 var(--r-lg) var(--r-lg);box-shadow:0 50px 100px -40px rgba(0,0,0,.7);transform:translate(-50%,-110%);transition:transform .55s cubic-bezier(.7,0,.84,0),background-color .6s,color .6s}
 .dw.open .dw-sheet{transform:translate(-50%,0);transition:transform .9s cubic-bezier(.2,1.22,.36,1),background-color .6s,color .6s}
 /* contents arrive after the drop */
 .dw.open .dw-stage img{animation:dwIn .9s .25s cubic-bezier(.2,1.4,.4,1) both,bob 5s 1.2s ease-in-out infinite}
@@ -616,79 +618,6 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
 .dw-alt:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 /* Now pouring heading fits its column */
 .pour .phead h2{font-size:clamp(40px,4.6vw,74px)}
-/* Now pouring: testimonial-style globe (port of the cobe TestimonialGlobe Jai supplied) */
-.pour .gl{text-align:left}
-.gl{position:relative;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:56px;align-items:center}
-.gl-box{position:relative;width:100%;aspect-ratio:1;touch-action:pan-y;user-select:none;cursor:grab}
-.gl-box:active{cursor:grabbing}
-.gl-box::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(167,184,132,.16),transparent 62%);pointer-events:none}
-.gl-canvas{position:absolute;inset:0;opacity:0;transition:opacity .8s}
-.gl.ready .gl-canvas{opacity:1}
-.gl-canvas canvas{width:100%;height:100%;display:block}
-.gl-fallback{position:absolute;inset:10%;border-radius:50%;border:1.5px solid rgba(167,184,132,.3);background:radial-gradient(circle at 36% 30%,rgba(167,184,132,.25),rgba(167,184,132,.04) 72%);display:none}
-.gl.nogl .gl-fallback{display:block}
-.gl-stars i{position:absolute;border-radius:50%;background:rgba(255,254,250,.55);animation:glTw var(--du) var(--de) ease-in-out infinite}
-@keyframes glTw{50%{opacity:.15}}
-.gl-pins{position:absolute;inset:0;pointer-events:none}
-.gl-pin{all:unset;position:absolute;left:0;top:0;width:var(--ps,46px);height:var(--ps,46px);border-radius:50%;opacity:0;pointer-events:auto;cursor:pointer;will-change:transform}
-.gl-pin .pg{position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);opacity:.25;animation:glPing 3s var(--pd) cubic-bezier(0,0,.2,1) infinite;pointer-events:none}
-.gl-pin.on .pg{opacity:.85}
-@keyframes glPing{75%,100%{transform:scale(1.9);opacity:0}}
-.gl-pin .fc{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--cream);box-shadow:0 0 0 2px var(--c),0 0 0 4px rgba(18,40,25,.9),0 10px 18px -8px rgba(0,0,0,.6);transition:scale .25s ease-out,box-shadow .25s}
-.gl-pin .fc img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.gl-pin.on .fc{scale:1.35;box-shadow:0 0 0 3px var(--c),0 0 0 6px rgba(18,40,25,.9),0 14px 24px -8px rgba(0,0,0,.7)}
-.gl-pin:hover .fc{scale:1.2}.gl-pin.on:hover .fc{scale:1.4}
-.gl-pin:focus-visible .fc{outline:2px solid var(--cream);outline-offset:5px}
-.gl-pin .tt{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 0;white-space:nowrap;font:800 10px Jost;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);background:rgba(18,40,25,.85);padding:4px 8px;border-radius:var(--r-pill);opacity:0;transition:opacity .2s;pointer-events:none}
-.gl-pin:hover .tt{opacity:1}
-.gl-pune{position:absolute;left:0;top:0;pointer-events:none;opacity:0;display:flex;align-items:center;gap:6px;will-change:transform}
-.gl-pune i{width:10px;height:10px;border-radius:50%;background:#C9781E;box-shadow:0 0 0 4px rgba(201,120,30,.3)}
-.gl-pune b{font:400 20px Yellowtail;color:var(--cream);text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.gl-spokes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.gl-spokes line{stroke:rgba(255,254,250,.22);stroke-width:1;stroke-dasharray:2 4}
-.gl-side{min-width:0}
-.gl-head .script{color:var(--sage)}
-.gl-head h2{margin:0;font-size:clamp(38px,4.2vw,64px)}
-.gl-head .ten{color:var(--sage)}
-.gl-head .sub{margin:14px 0 0;max-width:420px}
-.gl-stats{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:0}
-.gl-stats div{display:flex;align-items:baseline;gap:6px}
-.gl-stats dd{margin:0;font:800 26px Jost;color:var(--cream);font-variant-numeric:tabular-nums}
-.gl-stats dt{font:600 12px Jost;letter-spacing:.14em;text-transform:uppercase;color:#C9D4C4}
-.gl-stats span{width:1px;height:16px;background:rgba(255,254,250,.25)}
-.gl-cardwrap{position:relative;margin-top:30px;max-width:520px}
-.gl-cardwrap::after{content:"";position:absolute;left:32px;right:32px;bottom:-16px;height:40px;border-radius:100%;background:#000;opacity:.4;filter:blur(24px);z-index:-1}
-.gl-card{margin:0;min-height:208px;border-radius:var(--r-lg);background:var(--cream);color:var(--green);padding:26px 26px 22px;display:flex;flex-direction:column;border:1.5px solid rgba(34,75,46,.12)}
-.gl-card.in{animation:glIn .26s cubic-bezier(.2,.8,.2,1)}
-@keyframes glIn{from{opacity:0;transform:translateY(14px)}}
-.gl-card .q{display:flex;align-items:center;gap:10px;font:700 11px Jost;letter-spacing:.16em;text-transform:uppercase;color:#C9781E;padding-right:120px}
-.gl-card .q i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3a9a4f;box-shadow:0 0 0 4px rgba(58,154,79,.18);animation:blink 1.6s infinite}
-.gl-card blockquote{margin:12px 0 0;font:400 17px/1.6 Jost;color:#33483A}
-.gl-card blockquote b{font-weight:700;color:var(--green)}
-.gl-card figcaption{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:14px}
-.gl-card figcaption img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--c)}
-.gl-card .who{flex:1;min-width:0}
-.gl-card .who b{display:block;font:800 22px/1.05 Jost;text-transform:uppercase}
-.gl-card .who small{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font:700 10.5px Jost;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
-.gl-card .who small i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.gl-card a.go{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--cream);text-decoration:none;font:700 11px Jost;letter-spacing:.12em;text-transform:uppercase;padding:11px 15px;border-radius:var(--r-pill);transition:background .3s;white-space:nowrap}
-.gl-card a.go:hover{background:#C9781E}
-.gl-card a.go:focus-visible{outline:3px solid #C9781E;outline-offset:2px}
-.gl-card .ap{display:block;margin-top:8px;font-size:11px;opacity:.6}
-.gl-nav{position:absolute;right:18px;top:20px;display:flex;align-items:center;gap:2px;color:var(--green)}
-.gl-nav button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
-.gl-nav button:hover{background:rgba(34,75,46,.1)}
-.gl-nav button:focus-visible{outline:2px solid #C9781E;outline-offset:2px}
-.gl-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gl-nav span{min-width:52px;text-align:center;font:700 12px Jost;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.7}
-.gl-lead{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:5}
-.gl-lead g{opacity:0;transition:opacity .2s}
-.gl-lead line{stroke:var(--cream);stroke-opacity:.5;stroke-width:1;vector-effect:non-scaling-stroke;transform-origin:0 0}
-.gl-lead #glLeadA{fill:rgba(255,254,250,.7)}.gl-lead #glLeadB{fill:var(--green);stroke:rgba(255,254,250,.6);stroke-width:1.2}
-@media (min-width:601px) and (max-width:900px){.pour .gl-head{text-align:center}.gl-head .sub{margin-inline:auto}.gl-stats{justify-content:center}}
-@media (max-width:900px){.gl{grid-template-columns:1fr;gap:18px}.gl-box{max-width:420px;margin:0 auto;order:2}.gl-side{display:contents}.gl-head{order:1}.gl-cardwrap{order:3;margin:6px auto 0;width:100%}.gl-lead{display:none}
-  .gl-card{padding:22px 18px 18px;min-height:0}.gl-card .q{padding-right:110px;font-size:10px}.gl-card figcaption{flex-wrap:wrap}.gl-card a.go{width:100%;justify-content:center;box-sizing:border-box}}
-@media (prefers-reduced-motion:reduce){.gl-stars i,.gl-pin .pg,.gl-card .q i{animation:none}}
 /* product pop-up: fits the screen, no scrolling */
 .dw-abv,.dw-label{display:none}
 .dw-sheet{overflow:hidden}
@@ -837,7 +766,6 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
   .vbtn .ar{width:44px;height:44px}
   .plan .pill,.how .pill{display:flex;justify-content:center;min-height:52px;font-size:14px;font-weight:800;box-sizing:border-box}
   .dw-go{min-height:56px;font-size:14px}
-  .gl-card a.go{min-height:50px;font-size:12px}
   /* Our brews: whole product in one screen */
   .brews{padding:14px 0 30px}
   .brews .head{padding-top:14px}
@@ -869,46 +797,96 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
   /* Tear ticket: fits the phone height */
 }
 </style>
+<link rel="stylesheet" href="css/bag.css">
+<link rel="stylesheet" href="css/mobile.css">
 </head>
 <body class="loading">
 <!-- loading screen turned off for now: remove style="display:none" and restore the counter line in the script to bring it back -->
 <div id="loader" aria-hidden="true" style="display:none"><div class="beer" id="beer"><div class="foam"></div><div class="bub"></div></div><b id="ct">0</b><small>pouring&hellip;</small></div>
 
 <div class="bar" aria-label="Announcements"><div>
-  <span>Free delivery across Pune</span><span>Order online, delivered from our Mundhwa brewery</span><span>India&rsquo;s 1st non alcoholic craft brewery</span>
-  <span>Free delivery across Pune</span><span>Order online, delivered from our Mundhwa brewery</span><span>India&rsquo;s 1st non alcoholic craft brewery</span>
+  <span>Free delivery, only in Pune</span><span>Order any time, no subscription</span><span>Return your bag, get <i data-bagpct>15</i>% off</span><span>India&rsquo;s 1st non alcoholic craft brewery</span>
+  <span>Free delivery, only in Pune</span><span>Order any time, no subscription</span><span>Return your bag, get <i data-bagpct>15</i>% off</span><span>India&rsquo;s 1st non alcoholic craft brewery</span>
 </div></div>
 <header class="nav" id="nav"><div class="wrap">
-  <nav aria-label="Main"><a href="#brews">Shop</a><a href="#delivery">Delivery</a><a href="#club">Membership</a><a href="#bars">Find a tap</a><a href="order.html">Track order</a></nav>
-  <a class="logo" href="#top" aria-label="Barely Brewing, home"><img src="https://barelybrewing.com/cdn/shop/files/Screenshot_2026-07-22_at_3.52.59_PM.png?width=360" alt="Barely Brewing"></a>
+  <nav aria-label="Main"><a href="#brews">Shop</a><a href="#box">Fill your bag</a><a href="#delivery">Delivery</a><a href="#bars">Find a tap</a><a href="order.html">Track order</a></nav>
+  <a class="logo" href="#top" aria-label="Barely Brewing, home"><img src="img/logo.webp" alt="Barely Brewing"></a>
   <div class="right"><a class="pill cta" href="#brews">Order now <span aria-hidden="true">&rarr;</span></a><button type="button" class="cartbtn" data-cart-open aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.3 11.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-cart-count data-empty>0</span></button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span></button></div>
 </div><div class="prog" id="prog" aria-hidden="true"></div></header>
-<div class="mmenu" id="mmenu" aria-label="Menu"><nav aria-label="Mobile"><a href="#brews">Shop</a><a href="#delivery">Delivery</a><a href="#club">Membership</a><a href="#bars">Find a tap</a><a href="order.html">Track order</a></nav><div><span class="script">Free delivery across Pune</span><a class="pill" href="#brews">Order now &rarr;</a></div></div>
+<div class="mmenu" id="mmenu" aria-label="Menu"><nav aria-label="Mobile"><a href="#brews">Shop</a><a href="#box">Fill your bag</a><a href="#delivery">Delivery</a><a href="#bars">Find a tap</a><a href="order.html">Track order</a></nav><div><span class="script">Free delivery, only in Pune</span><a class="pill" href="#brews">Order now &rarr;</a></div></div>
 
 <main id="top">
-<!-- 1. HERO -->
-<section class="hero" aria-label="Barely Brewing">
-  <div class="wrap grid">
-    <div class="copy">
-      <span class="kicker"><i aria-hidden="true"></i>India&rsquo;s 1st non alcoholic craft brewery</span>
-      <h1 class="display"><span class="ln"><span>Craft beer.</span></span><span class="ln"><span><em>zero compromise.</em></span></span></h1>
-      <p class="sub">Real hops, real ferment, 0.0&ndash;0.5% ABV. Made for people who refuse to trade tomorrow for tonight.</p>
-      <div class="hbtns"><a class="btn-primary" href="#brews">Order now <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></a><a class="hlink" href="#delivery">Do we deliver to you?</a></div>
-      <div class="hnote"><span>Free delivery within 20 km of our Mundhwa brewery.</span><a href="order.html">Track an order</a></div>
-      <div class="trust"><div><b>0.0&ndash;0.5%</b><small>ABV</small></div><div><b>80</b><small>cal a pint</small></div><div><b>10+</b><small>bars in Pune</small></div></div>
-    </div>
-    <div class="art">
-      <div class="ring r2" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div><div class="sun" aria-hidden="true"><canvas id="fizz"></canvas></div>
-      <img class="cooler" id="heroCooler" src="img/variety.webp" alt="Barely Brewing Hazy Wit and Juicy Lager bottles on ice in a cream cooler" width="900" height="822">
-      <img class="badge" src="https://barelybrewing.com/cdn/shop/files/Coasters_Buntings.png?width=400" alt="">
-      <div class="tag"><b>Now pouring</b>at 10+ bars in Pune</div>
+<!-- 1. HERO: silent looping video, cut from Barely's own Shopify hero film, with the logo burned into that film filled in (research/logo_fill.py).
+     A clean export without the logo can replace video/hero.mp4 (landscape), video/hero-phone.mp4 (10:11) and the two posters in img/. -->
+<section class="hero vh" aria-label="Barely Brewing">
+  <div class="vmedia" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/hero-phone-poster.webp"><img src="img/hero-poster.webp" alt=""></picture><video id="heroV" muted loop playsinline preload="none"></video></div>
+  <canvas id="fizz" aria-hidden="true"></canvas>
+  <div class="wrap copy">
+    <h1 class="display"><span class="ln"><span>Craft beer.</span></span><span class="ln2b"><em>zero compromise.</em></span></h1>
+    <div class="hrow">
+      <p class="sub">India&rsquo;s first non alcoholic craft brewery. Real hops, real ferment, under 0.5% ABV. Order any time, delivered free, only in Pune.</p>
+      <div class="hbtns"><a class="btn-primary" href="#brews">Order now <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></a><a class="hbox" href="#box">Fill your bag</a></div>
     </div>
   </div>
-  <div class="takeover" aria-hidden="true"><div><span class="script">Made for people who</span><h2 class="display"><span class="ln2"><span class="w">Refuse to trade</span></span><span class="ln2"><span class="w">tomorrow</span> <span class="w">for tonight.</span></span></h2></div></div>
-  <div class="scrollcue" aria-hidden="true">Scroll<i></i></div>
+  <button type="button" class="vbtn2" id="heroP" aria-label="Pause video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
 </section>
 
-<!-- 2. ABOUT -->
+<!-- 2. SHOP: three full-colour panels, then pack your own cooler. Bottles are cut from Barely's own cooler artwork (research/bottles.py) -->
+<section class="shop2" id="brews" aria-labelledby="shopH">
+  <div class="s2-head"><h2 class="display" id="shopH">Pick your beer</h2><p>No subscription. Order as much or as little as you like, whenever you like.</p></div>
+  <div class="bcs">
+    <article class="bc" data-i="0" id="bc-hazy" style="--bg:#EFCB85">
+      <button type="button" class="bc-img" data-view aria-haspopup="dialog" aria-label="View Hazy Wit"><svg class="spl" viewBox="0 0 600 600" aria-hidden="true"><path d="M300 64C345 64 347 145 355 148C364 151 421 82 457 113C493 143 436 211 441 219C445 227 516 217 524 261C532 304 466 320 464 329C462 338 561 391 535 436C509 481 418 426 411 432C404 439 438 531 390 548C343 565 309 464 300 464C291 464 259 553 214 537C168 520 201 432 194 426C187 420 121 455 98 416C76 378 142 337 141 328C139 319 61 304 68 259C76 215 144 221 149 213C153 204 89 128 128 95C168 62 232 141 241 138C250 134 255 64 300 64Z"/></svg><img class="bt " src="img/bottle-hazy.webp" alt="" width="329" height="900"></button>
+      <div class="bc-b">
+        <h3>Hazy Wit</h3>
+        <p>Cloudy witbier brewed with valencia oranges to keep you light and refreshed.</p>
+        <div class="bc-packs" role="group" aria-label="Hazy Wit pack size"><button type="button" data-n="4" aria-pressed="true"><span>4 bottles</span><b></b></button><button type="button" data-n="6" aria-pressed="false"><span>6 bottles</span><b></b></button></div>
+        <button type="button" class="bc-add"><span>Add to cart</span></button>
+        <div class="bc-foot"><span class="stock" data-s="in"><i aria-hidden="true"></i><span>In stock</span></span><small class="bc-per"></small><button type="button" class="bc-more" data-view aria-haspopup="dialog">Details</button></div>
+      </div>
+    </article>
+    <article class="bc" data-i="1" id="bc-juicy" style="--bg:#A9C77C">
+      <button type="button" class="bc-img" data-view aria-haspopup="dialog" aria-label="View Juicy Lager"><svg class="spl" viewBox="0 0 600 600" aria-hidden="true"><path d="M300 64C345 64 347 145 355 148C364 151 421 82 457 113C493 143 436 211 441 219C445 227 516 217 524 261C532 304 466 320 464 329C462 338 561 391 535 436C509 481 418 426 411 432C404 439 438 531 390 548C343 565 309 464 300 464C291 464 259 553 214 537C168 520 201 432 194 426C187 420 121 455 98 416C76 378 142 337 141 328C139 319 61 304 68 259C76 215 144 221 149 213C153 204 89 128 128 95C168 62 232 141 241 138C250 134 255 64 300 64Z"/></svg><img class="bt " src="img/bottle-juicy.webp" alt="" width="275" height="900"></button>
+      <div class="bc-b">
+        <h3>Juicy Lager</h3>
+        <p>Crisp, clean and brewed with a hoppy finish to suit every occasion.</p>
+        <div class="bc-packs" role="group" aria-label="Juicy Lager pack size"><button type="button" data-n="4" aria-pressed="true"><span>4 bottles</span><b></b></button><button type="button" data-n="6" aria-pressed="false"><span>6 bottles</span><b></b></button></div>
+        <button type="button" class="bc-add"><span>Add to cart</span></button>
+        <div class="bc-foot"><span class="stock" data-s="in"><i aria-hidden="true"></i><span>In stock</span></span><small class="bc-per"></small><button type="button" class="bc-more" data-view aria-haspopup="dialog">Details</button></div>
+      </div>
+    </article>
+    <article class="bc" data-i="2" id="bc-variety" style="--bg:#F3B73F">
+      <button type="button" class="bc-img" data-view aria-haspopup="dialog" aria-label="View Variety Pack"><svg class="spl" viewBox="0 0 600 600" aria-hidden="true"><path d="M300 64C345 64 347 145 355 148C364 151 421 82 457 113C493 143 436 211 441 219C445 227 516 217 524 261C532 304 466 320 464 329C462 338 561 391 535 436C509 481 418 426 411 432C404 439 438 531 390 548C343 565 309 464 300 464C291 464 259 553 214 537C168 520 201 432 194 426C187 420 121 455 98 416C76 378 142 337 141 328C139 319 61 304 68 259C76 215 144 221 149 213C153 204 89 128 128 95C168 62 232 141 241 138C250 134 255 64 300 64Z"/></svg><img class="bt l" src="img/bottle-hazy.webp" alt="" width="329" height="900"><img class="bt r" src="img/bottle-juicy.webp" alt="" width="275" height="900"></button>
+      <div class="bc-b">
+        <h3>Variety Pack</h3>
+        <p>Half and half: the crisp Juicy Lager and the cloudy, citrusy Hazy Wit.</p>
+        <div class="bc-packs" role="group" aria-label="Variety Pack pack size"><button type="button" data-n="4" aria-pressed="true"><span>4 bottles</span><b></b></button><button type="button" data-n="6" aria-pressed="false"><span>6 bottles</span><b></b></button></div>
+        <button type="button" class="bc-add"><span>Add to cart</span></button>
+        <div class="bc-foot"><span class="stock" data-s="in"><i aria-hidden="true"></i><span>In stock</span></span><small class="bc-per"></small><button type="button" class="bc-more" data-view aria-haspopup="dialog">Details</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="bx" id="box" aria-labelledby="bxHd">
+  <div class="bx-g">
+    <div class="bx-h"><h2 class="display" id="bxHd">Fill your bag</h2><p>Choose a size, then fill it with any mix of our two beers.</p></div>
+    <div class="carton" aria-hidden="true"><img class="tb" src="img/tote-back.svg" alt=""><div class="cb" id="crate"></div><div class="tf"><img src="img/tote-front.svg" alt=""><img class="lg" src="img/logo.webp" alt=""></div></div>
+    <div class="bx-c">
+      <h3 class="bx-k" id="bxK1">Bag size</h3>
+      <div class="bx-sizes" id="bxSizes" role="group" aria-labelledby="bxK1"></div>
+      <h3 class="bx-k" id="bxK2">Your mix</h3>
+      <div class="bx-pre" id="bxPre" role="group" aria-label="Quick mixes"><button type="button" id="bxHalf" data-m="half">Half and half</button><button type="button" data-m="hazy">All Hazy</button><button type="button" data-m="juicy">All Juicy</button></div>
+      <div class="bx-r"><span class="bx-sw hazy" aria-hidden="true"></span><b>Hazy Wit</b><div class="bx-q"><button type="button" data-b="hazy" data-d="-1" aria-label="One less Hazy Wit">&minus;</button><span id="bxH" aria-live="polite">0</span><button type="button" data-b="hazy" data-d="1" aria-label="One more Hazy Wit">+</button></div></div>
+      <div class="bx-r"><span class="bx-sw juicy" aria-hidden="true"></span><b>Juicy Lager</b><div class="bx-q"><button type="button" data-b="juicy" data-d="-1" aria-label="One less Juicy Lager">&minus;</button><span id="bxJ" aria-live="polite">0</span><button type="button" data-b="juicy" data-d="1" aria-label="One more Juicy Lager">+</button></div></div>
+      <p class="bx-msg" id="bxMsg" aria-live="polite"></p>
+      <div class="bx-buy"><div><b id="bxP"></b><small id="bxPer"></small></div><button type="button" class="bc-add" id="bxAdd"><span>Add bag to cart</span></button></div>
+      <p class="bx-bag"><img src="img/tote-mini.svg" alt="" width="34" height="39"><span>Keep the bag. Hand it back on your next order and get <b><i data-bagpct>15</i>% off</b>.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ABOUT -->
 <section class="about" id="about">
   <div class="wrap">
     <div class="intro">
@@ -919,7 +897,7 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
     <div class="trio">
       <div class="say l rv"><b>Real hops.</b><p>We&rsquo;re pioneering a new kind of brew, one that lets you keep the ritual and ditch the regret.</p></div>
       <div class="arch">
-        <div class="ph"><img data-speed="-50" src="https://barelybrewing.com/cdn/shop/files/0_1.png?width=900" alt="A Barely beer being poured from the tap"></div>
+        <div class="ph"><img data-speed="-50" src="img/tap.webp" alt="A Barely beer being poured from the tap"></div>
         <span class="lbl">Brewed in Pune</span>
         <div class="stamp" aria-hidden="true">tomorrow<br>over tonight</div>
       </div>
@@ -928,46 +906,6 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
     <div class="cards" aria-label="Barely in numbers"><div class="card c-green"><div class="ctop"><span class="s">the first</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="13" r="8"/><path d="M11 19l-3 10 5-2 3 4 1-10M21 19l3 10-5-2-3 4"/><path d="M13 13l2 2 4-4"/></svg></span></div><div class="cnum"><b><span data-stamp>1st</span></b><small>Non alcoholic craft brewery in India</small></div></div><div class="card c-sage"><div class="ctop"><span class="s">barely there</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 22a11 11 0 0 1 22 0"/><path d="M16 22l-6-7"/><circle cx="16" cy="22" r="2"/><path d="M8 12l1 1M16 9v1.5M24 12l-1 1"/></svg></span></div><div class="cnum"><b><span data-count="0.5" data-dec="1">0.5</span>%</b><small>ABV or under</small></div></div><div class="card c-cream"><div class="ctop"><span class="s">light</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 6h14l-2 22H11z"/><path d="M9.6 12h12.8"/><circle cx="14" cy="18" r="1"/><circle cx="18" cy="21" r="1"/><circle cx="15" cy="24" r="1"/></svg></span></div><div class="cnum"><b><span data-count="80">80</span></b><small>Calories a pint</small></div></div><div class="card c-sky"><div class="ctop"><span class="s">on tap</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="13" y="3" width="6" height="11" rx="3"/><path d="M6 17h20M16 14v3M12 17v4h8v-4M16 21v3"/><path d="M16 26.5v2"/></svg></span></div><div class="cnum"><b><span data-count="10">10</span>+</b><small>Bars pouring in Pune</small></div></div></div>
   </div>
 </section>
-
-<!-- 3. OUR BREWS (product carousel) -->
-<svg class="wave bw" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V28C180 6 320 4 480 22s300 34 480 14 340-38 480-8v32z"/></svg>
-<section class="brews on-green" id="brews" aria-roledescription="carousel" aria-label="Our brews">
-  <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="wrap head">
-    <div><span class="script">Meet the brews</span><h2 class="display">Our brews</h2></div>
-    <div class="count" aria-hidden="true"><span class="now"><span id="bNow">1</span></span><span class="sl">/</span><span class="tot">3</span></div>
-  </div>
-  <div class="stage" id="stage">
-    <div class="ghost" id="ghost" aria-hidden="true">Hazy Wit</div><div class="disc" aria-hidden="true"></div>
-    <div class="prod" data-i="0" style="--w:512px"><img src="img/hazy-art.webp" alt="" width="571" height="596"></div>
-    <div class="prod" data-i="1" style="--w:512px"><img src="img/juicy-art.webp" alt="" width="601" height="717"></div>
-    <div class="prod variety" data-i="2" style="--w:620px"><img src="img/variety.webp" alt="" width="900" height="822"></div>
-    <div class="spacer" aria-hidden="true"></div>
-    <div class="info" id="info" aria-live="polite">
-      <svg class="swoosh" viewBox="0 0 230 40" aria-hidden="true"><path d="M3 34C48 10 120 2 222 12M206 3l16 9-15 9"/></svg>
-      <div class="t">
-        <span class="script" id="iTag">The hazy one</span>
-        <h3 id="iName">Hazy Wit</h3>
-        <p id="iDesc"></p>
-                <button type="button" class="vbtn" id="iLink" aria-haspopup="dialog" aria-controls="dw">View product <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button>
-      </div>
-    </div>
-    <div class="price" id="price">
-      <div class="cap" id="cap"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="rim" d="M196.0 100.0 L194.9 103.6 L192.2 106.9 L189.5 110.1 L188.0 113.3 L188.5 116.7 L190.2 120.6 L191.7 124.6 L191.7 128.3 L189.6 131.4 L186.1 133.8 L182.5 136.0 L180.2 138.6 L179.6 142.1 L180.1 146.2 L180.4 150.5 L179.3 154.1 L176.4 156.4 L172.3 157.7 L168.2 158.7 L165.2 160.5 L163.7 163.7 L162.9 167.8 L162.0 172.0 L159.9 175.1 L156.4 176.4 L152.1 176.4 L147.9 176.2 L144.5 177.1 L142.1 179.6 L140.1 183.3 L138.0 187.1 L135.1 189.4 L131.4 189.6 L127.3 188.4 L123.3 187.0 L119.8 186.8 L116.7 188.5 L113.8 191.5 L110.6 194.4 L107.2 195.7 L103.6 194.9 L100.0 192.5 L96.6 190.0 L93.3 188.8 L89.9 189.5 L86.2 191.5 L82.3 193.3 L78.6 193.6 L75.4 191.7 L72.7 188.4 L70.3 185.0 L67.5 182.8 L64.0 182.5 L59.9 183.3 L55.6 184.0 L52.0 183.1 L49.5 180.4 L47.9 176.4 L46.5 172.4 L44.5 169.6 L41.3 168.2 L37.1 167.8 L32.8 167.2 L29.6 165.3 L28.0 162.0 L27.7 157.7 L27.6 153.5 L26.5 150.1 L23.8 147.9 L19.9 146.2 L16.0 144.4 L13.5 141.7 L12.9 138.0 L13.9 133.8 L15.0 129.7 L15.0 126.2 L13.0 123.3 L9.8 120.6 L6.7 117.7 L5.1 114.3 L5.6 110.6 L7.8 106.9 L10.0 103.4 L11.0 100.0 L10.0 96.6 L7.8 93.1 L5.6 89.4 L5.1 85.7 L6.7 82.3 L9.8 79.4 L13.0 76.7 L15.0 73.8 L15.0 70.3 L13.9 66.2 L12.9 62.0 L13.5 58.3 L16.0 55.6 L19.9 53.8 L23.8 52.1 L26.5 49.9 L27.6 46.5 L27.7 42.3 L28.0 38.0 L29.6 34.7 L32.8 32.8 L37.1 32.2 L41.3 31.8 L44.5 30.4 L46.5 27.6 L47.9 23.6 L49.5 19.6 L52.0 16.9 L55.6 16.0 L59.9 16.7 L64.0 17.5 L67.5 17.2 L70.3 15.0 L72.7 11.6 L75.4 8.3 L78.6 6.4 L82.3 6.7 L86.2 8.5 L89.9 10.5 L93.3 11.2 L96.6 10.0 L100.0 7.5 L103.6 5.1 L107.2 4.3 L110.6 5.6 L113.8 8.5 L116.7 11.5 L119.8 13.2 L123.3 13.0 L127.3 11.6 L131.4 10.4 L135.1 10.6 L138.0 12.9 L140.1 16.7 L142.1 20.4 L144.5 22.9 L147.9 23.8 L152.1 23.6 L156.4 23.6 L159.9 24.9 L162.0 28.0 L162.9 32.2 L163.7 36.3 L165.2 39.5 L168.2 41.3 L172.3 42.3 L176.4 43.6 L179.3 45.9 L180.4 49.5 L180.1 53.7 L179.6 57.9 L180.2 61.4 L182.5 64.0 L186.1 66.2 L189.6 68.6 L191.7 71.7 L191.7 75.4 L190.2 79.4 L188.5 83.3 L188.0 86.7 L189.5 89.9 L192.2 93.1 L194.9 96.4Z"/><circle class="ring" cx="100" cy="100" r="78"/><circle class="in" cx="100" cy="100" r="70"/></svg>
-        <div class="val" aria-live="polite"><span class="k" id="pK">Pack of 4</span><b><i>&#8377;</i><span id="iPrice">799</span></b><small id="iPer">about &#8377;200 a bottle</small></div></div>
-      <div class="packs" role="radiogroup" aria-label="Pack size"><button role="radio" data-n="4" aria-checked="true">4-pack</button><button role="radio" data-n="6" aria-checked="false">6-pack</button></div>
-      <div class="buy"><button type="button" class="addbtn" id="addBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to cart</span></button><span class="stock" id="stockLbl" data-s="in"><i aria-hidden="true"></i><span>In stock</span></span></div>
-      <p class="pnote">330 ml bottles. Free delivery in Pune.</p>
-    </div>
-  </div>
-  <p class="specline"><span>80 cal a pint</span><span>Under 0.5% ABV</span><span>Brewed in Pune</span></p>
-  <div class="arrows">
-    <button id="bPrev" aria-label="Previous brew"><svg viewBox="0 0 60 18" aria-hidden="true"><path d="M59 9H3M11 1L2 9l9 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button id="bNext" aria-label="Next brew"><svg viewBox="0 0 60 18" aria-hidden="true"><path d="M1 9h56M49 1l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-  <div class="dots" id="dots" role="tablist" aria-label="Choose a brew"></div>
-</section>
-<svg class="wave bw" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);margin-top:-1px"><path d="M0 60V28C180 6 320 4 480 22s300 34 480 14 340-38 480-8v32z"/></svg>
 
 <div class="bigmq" aria-hidden="true"><div class="tape t2"><div class="track" id="tapeB"><span>Real hops</span><i>&#10042;</i><span>Real ferment</span><i>&#10042;</i><span>0.0&ndash;0.5% ABV</span><i>&#10042;</i><span>80 cal a pint</span><i>&#10042;</i><span>Brewed in Pune</span><i>&#10042;</i><span>Real hops</span><i>&#10042;</i><span>Real ferment</span><i>&#10042;</i><span>0.0&ndash;0.5% ABV</span><i>&#10042;</i><span>80 cal a pint</span><i>&#10042;</i><span>Brewed in Pune</span><i>&#10042;</i><span>Real hops</span><i>&#10042;</i><span>Real ferment</span><i>&#10042;</i><span>0.0&ndash;0.5% ABV</span><i>&#10042;</i><span>80 cal a pint</span><i>&#10042;</i><span>Brewed in Pune</span><i>&#10042;</i><span>Real hops</span><i>&#10042;</i><span>Real ferment</span><i>&#10042;</i><span>0.0&ndash;0.5% ABV</span><i>&#10042;</i><span>80 cal a pint</span><i>&#10042;</i><span>Brewed in Pune</span><i>&#10042;</i></div></div><div class="tape t1"><div class="track" id="bigTrack"><span>Ritual,</span><em>not intoxication</em><i>&#10042;</i><span>Craft beer.</span><em>zero compromise</em><i>&#10042;</i><span>Tomorrow</span><em>over tonight</em><i>&#10042;</i><span>Ritual,</span><em>not intoxication</em><i>&#10042;</i><span>Craft beer.</span><em>zero compromise</em><i>&#10042;</i><span>Tomorrow</span><em>over tonight</em><i>&#10042;</i><span>Ritual,</span><em>not intoxication</em><i>&#10042;</i><span>Craft beer.</span><em>zero compromise</em><i>&#10042;</i><span>Tomorrow</span><em>over tonight</em><i>&#10042;</i><span>Ritual,</span><em>not intoxication</em><i>&#10042;</i><span>Craft beer.</span><em>zero compromise</em><i>&#10042;</i><span>Tomorrow</span><em>over tonight</em><i>&#10042;</i></div></div></div>
 <!-- 4. RITUAL -->
@@ -978,90 +916,50 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
       <div class="sctl"><span class="sct"><b id="sNow">1</b> / <span id="sN">7</span></span><div class="sbar"><i id="sBar"></i></div><button type="button" class="sarr" id="sPrev" aria-label="Previous photos">&larr;</button><button type="button" class="sarr" id="sNext" aria-label="Next photos">&rarr;</button></div></div>
   </div>
   <div class="strip" id="strip" tabindex="0" aria-label="Photos of Barely moments">
-    <figure><img src="https://cdn.shopify.com/s/files/1/1017/7367/2740/files/WhatsApp_Image_2026-09-21_at_22.35.52_6.jpg?width=700" alt="Friends with glasses of Barely"></figure>
-    <figure><img src="https://cdn.shopify.com/s/files/1/1017/7367/2740/files/2_102b5a56-b785-49ce-8b18-8c80c1def809.png?width=700" alt="A Barely moment"></figure>
-    <figure><img src="https://cdn.shopify.com/s/files/1/1017/7367/2740/files/WhatsApp_Image_2026-09-21_at_22.35.52_3.jpg?width=700" alt="Cheers with Barely"></figure>
-    <figure><img src="https://barelybrewing.com/cdn/shop/files/NVA00566.jpg?width=700" alt="Barely bottles on ice"></figure>
-    <figure><img src="https://cdn.shopify.com/s/files/1/1017/7367/2740/files/WhatsApp_Image_2026-09-21_at_22.45.44_5.jpg?width=700" alt="A Barely night out"></figure>
-    <figure><img src="https://cdn.shopify.com/s/files/1/1017/7367/2740/files/WhatsApp_Image_2026-09-21_at_22.35.52.jpg?width=700" alt="People enjoying Barely"></figure>
-    <figure><img src="https://barelybrewing.com/cdn/shop/files/bright-sun-on-beer.jpg?width=700" alt="A glass of Barely in the sun"></figure>
+    <figure><img src="img/friends-s.webp" alt="Friends with glasses of Barely"></figure>
+    <figure><img src="img/moment-s.webp" alt="A Barely moment"></figure>
+    <figure><img src="img/cheers-s.webp" alt="Cheers with Barely"></figure>
+    <figure><img src="img/ice-s.webp" alt="Barely bottles on ice"></figure>
+    <figure><img src="img/night-s.webp" alt="A Barely night out"></figure>
+    <figure><img src="img/people-s.webp" alt="People enjoying Barely"></figure>
+    <figure><img src="img/sun-s.webp" alt="A glass of Barely in the sun"></figure>
   </div>
 </section>
 
 <!-- 5. NOW POURING -->
-<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C200 0 360 10 540 26s340 30 520 6 280-26 380-4v32z"/></svg>
-<section class="pour on-green" id="bars">
-  <div class="wrap gl" id="gl">
-    <div class="gl-box" id="glBox">
-      <div class="gl-stars" aria-hidden="true"></div>
-      <div class="gl-canvas" id="glCanvas" aria-hidden="true"></div>
-      <div class="gl-fallback" aria-hidden="true"></div>
-      <div class="gl-pins" id="glPins"></div>
-      <span class="gl-pune" id="glPune" aria-hidden="true"><i></i><b>Pune</b></span>
-    </div>
-    <div class="gl-side">
-      <header class="gl-head">
-        <span class="script">Find a tap</span>
-        <h2 class="display">Now pouring at <span class="ten">10+</span> bars in Pune</h2>
-        <p class="sub">Ask for Barely on tap at these spots. Drag the globe, or pick a bar.</p>
-        <dl class="gl-stats"><div><dd>10</dd><dt>bars</dt></div><span></span><div><dd>4</dd><dt>areas</dt></div><span></span><div><dd>1</dd><dt>city</dt></div></dl>
-      </header>
-      <div class="gl-cardwrap" id="glCardWrap">
-        <figure class="gl-card" id="glCard" aria-live="polite"></figure>
-        <div class="gl-nav"><button type="button" id="glPrev" aria-label="Previous bar"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><span id="glNum">01 / 10</span><button type="button" id="glNext" aria-label="Next bar"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></div>
-      </div>
-    </div>
-    <svg class="gl-lead" id="glLead" aria-hidden="true"><g id="glLeadG"><line id="glLeadL" x1="0" y1="0" x2="1" y2="0"/><circle id="glLeadA" r="2.5"/><circle id="glLeadB" r="4"/></g></svg>
-  </div>
-</section>
-<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1);margin-top:-1px"><path d="M0 60V30C200 0 360 10 540 26s340 30 520 6 280-26 380-4v32z"/></svg>
-
-<!-- 6. MEMBERSHIP -->
-<section class="how" id="club">
+<!-- FIND US AT: one-colour logo wall, layout after umamibrew.com. Logos made by research/logowall.py. The old globe is in git (dff3ca5) -->
+<section class="fua" id="bars" aria-labelledby="fuaH">
   <div class="wrap">
-    <div class="top"><div><span class="script rv">The pint club</span><h2 class="display rv">How it works</h2></div><p class="rv">Join the Barely clubhouse and get fresh pints at your door every month.</p></div>
-    <p class="swipe-hint" aria-hidden="true">Swipe to see how <i></i></p>
-    <div class="steps">
-      <article class="step rv"><div class="ph"><img src="https://barelybrewing.com/cdn/shop/files/0_1.png?width=600" alt="" loading="lazy"><span class="n">01</span></div><h3>Delivered monthly</h3><p>2L of our flagship craft NA brews, delivered every month.</p></article>
-      <article class="step rv"><div class="ph"><img src="https://barelybrewing.com/cdn/shop/files/64F7C87E-199B-44A8-9BFF-2BAC1A72BBDD_L0_001-13_2_2026_9_04_29_AM.jpg?width=600" alt="" loading="lazy"><span class="n">02</span></div><h3>Two delivery cycles</h3><p>Shipping in the 1st and 3rd week of each month.</p></article>
-      <article class="step rv"><div class="ph"><img src="https://barelybrewing.com/cdn/shop/files/NVA00566.jpg?width=600" alt="" loading="lazy"><span class="n">03</span></div><h3>Member perks</h3><p>Exclusive new styles, sneak-peeks, an NA-forward WhatsApp community and surprise merch.</p></article>
-      <article class="step rv"><div class="ph"><img src="https://barelybrewing.com/cdn/shop/files/bright-sun-on-beer.jpg?width=600" alt="" loading="lazy"><span class="n">04</span></div><h3>No delivery charge</h3><p>Every delivery ships free.</p></article>
-    </div>
-    <p class="swipe-hint" aria-hidden="true">Swipe the plans <i></i></p>
-    <div class="plans">
-      <div class="plan rv"><span class="l">A</span><h3>Single subscription</h3><div class="amt">&#8377;999 <small>/ month</small></div><p class="per">about &#8377;167 a pint</p><ul><li>6 pints a month</li><li>Mix Juicy Lager and Hazy Wit</li><li>Free delivery</li></ul><a class="pill" href="checkout.html?plan=single">Join the club</a></div>
-      <div class="plan best rv"><span class="tagb">Best value</span><span class="l">B</span><h3>Double subscription</h3><div class="amt">&#8377;1,799 <small>/ month</small></div><p class="per">about &#8377;150 a pint</p><ul><li>12 pints a month</li><li>Mix Juicy Lager and Hazy Wit</li><li>Free delivery</li></ul><a class="pill" href="checkout.html?plan=double">Join the club</a></div>
-    </div>
+    <h2 id="fuaH">Find us at</h2>
+    <ul>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Murphies+Koregaon+Park+Pune" target="_blank" rel="noopener" aria-label="Murphies, Koregaon Park. Open in Google Maps"><img src="img/at-murphies.webp" alt="" loading="lazy" style="--w:118px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=BNTR+Koregaon+Park+Pune" target="_blank" rel="noopener" aria-label="BNTR, Koregaon Park. Open in Google Maps"><img src="img/at-bntr.webp" alt="" loading="lazy" style="--w:150px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Grove+Baner+Pune" target="_blank" rel="noopener" aria-label="Grove, Baner. Open in Google Maps"><img src="img/at-grove.webp" alt="" loading="lazy" style="--w:140px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Layers+Baner+Pune" target="_blank" rel="noopener" aria-label="Layers, Baner. Open in Google Maps"><img src="img/at-layers.webp" alt="" loading="lazy" style="--w:158px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Trooh+Kalyani+Nagar+Pune" target="_blank" rel="noopener" aria-label="Trooh, Kalyani Nagar. Open in Google Maps"><img src="img/at-trooh.webp" alt="" loading="lazy" style="--w:88px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Oi+Brewing+Co.+Kalyani+Nagar+Pune" target="_blank" rel="noopener" aria-label="Oi Brewing Co., Kalyani Nagar. Open in Google Maps"><img src="img/at-oi.webp" alt="" loading="lazy" style="--w:104px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Le+Plaisir+Deccan+Pune" target="_blank" rel="noopener" aria-label="Le Plaisir, Deccan. Open in Google Maps"><img src="img/at-leplaisir.webp" alt="" loading="lazy" style="--w:172px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Malaka+Spice+Koregaon+Park+Pune" target="_blank" rel="noopener" aria-label="Malaka Spice, Koregaon Park. Open in Google Maps"><img src="img/at-malaka.webp" alt="" loading="lazy" style="--w:150px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sant%C3%A9+Koregaon+Park+Pune" target="_blank" rel="noopener" aria-label="Santé, Koregaon Park. Open in Google Maps"><img src="img/at-sante.webp" alt="" loading="lazy" style="--w:88px"></a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Gulp+Beer+Garden+FC+Road+Pune" target="_blank" rel="noopener" aria-label="Gulp Beer Garden, FC Road. Open in Google Maps"><img src="img/at-gulp.webp" alt="" loading="lazy" style="--w:142px"></a></li>
+    </ul>
   </div>
 </section>
 
-<!-- 3b. HOW ORDERING WORKS + DELIVERY AREA -->
-<section class="order" id="delivery">
-  <div class="wrap">
-    <div class="head"><div><span class="script rv">Straight from the brewery</span><h2 class="display rv">How ordering works</h2></div>
-      <p class="rv">Order here, pay online, and we bring it to your door. No account needed.</p></div>
-    <ol class="osteps">
-      <li class="rv"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6h14l-2 22H11z"/><path d="M9.6 12h12.8"/></svg><h3>Pick your brews</h3><p>Hazy Wit, Juicy Lager or a Variety Pack, in 4 or 6 bottles.</p></li>
-      <li class="rv"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s9-8.5 9-15a9 9 0 0 0-18 0c0 6.5 9 15 9 15z"/><circle cx="16" cy="14" r="3"/></svg><h3>Add your address</h3><p>We check it&rsquo;s in our delivery area before you pay.</p></li>
-      <li class="rv"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M4 13h24M9 20h5"/></svg><h3>Pay securely</h3><p>UPI, card or netbanking through Razorpay. Your bottles are held while you pay.</p></li>
-      <li class="rv"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="9" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/></svg><h3>Delivered free</h3><p>Pick a delivery slot, then follow your order on its tracking page.</p></li>
-    </ol>
-    <div class="zone rv">
-      <div class="l">
-        <span class="script">Free delivery</span>
-        <h3>Do we deliver to you?</h3>
-        <p>We deliver free within 20 km of our brewery in Mundhwa, Pune. Enter your pincode to check.</p>
-        <form class="zcheck" id="zForm" novalidate><label class="sr" for="zPin">Pincode</label><input id="zPin" inputmode="numeric" maxlength="6" placeholder="Pincode, e.g. 411036" autocomplete="postal-code"><button type="submit">Check</button></form>
-        <p class="zres" id="zRes" aria-live="polite"></p>
-        <form class="zcheck zmore" id="zMore" novalidate><label class="sr" for="zPh">Phone number</label><input id="zPh" inputmode="tel" maxlength="10" placeholder="Your phone number" autocomplete="tel-national"><button type="submit">Tell me</button></form>
-      </div>
-      <div class="r" aria-hidden="true">
-        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="zg"><stop offset="0" stop-color="#A7B884" stop-opacity=".45"/><stop offset="1" stop-color="#A7B884" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="200" cy="140" r="115" fill="url(#zg)"/><circle cx="200" cy="140" r="115" fill="none" stroke="#A7B884" stroke-width="2" stroke-dasharray="6 8"/><circle cx="200" cy="140" r="70" fill="none" stroke="#A7B884" stroke-opacity=".35" stroke-width="1.5"/>
-          <circle cx="200" cy="140" r="9" fill="#FFFEFA"/><circle cx="200" cy="140" r="20" fill="none" stroke="#FFFEFA" stroke-opacity=".5"><animate attributeName="r" values="12;34;12" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0;.6" dur="2.6s" repeatCount="indefinite"/></circle>
-          <text x="322" y="60" fill="#A7B884" font-family="Jost" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">20 KM</text></svg>
-        <div class="lbl"><b>Mundhwa brewery</b><small>Free delivery inside the circle</small></div>
-      </div>
+<!-- 3b. HOW ORDERING WORKS -->
+<section class="loop" id="delivery" aria-labelledby="lpH">
+  <div class="lp">
+    <div class="lp-l">
+      <h2 class="display" id="lpH">How ordering works</h2>
+      <ol class="lp-s">
+        <li><span class="lp-n" aria-hidden="true">1</span><div><h3>Fill your bag</h3><p>Pick a pack, or mix your own 4, 6 or 12 bottles.</p></div></li><li><span class="lp-n" aria-hidden="true">2</span><div><h3>Pay online</h3><p>UPI, card or netbanking. No account needed.</p></div></li><li><span class="lp-n" aria-hidden="true">3</span><div><h3>We bring it to you</h3><p>Free, only in Pune. You pick the slot and track your order.</p></div></li><li><span class="lp-n" aria-hidden="true">4</span><div><h3>Hand back the bag</h3><p>Order again, give the rider your old bag, and pay less.</p></div></li>
+      </ol>
+      <a class="bc-add lp-go" href="#brews">Order now</a>
+    </div>
+    <div class="lp-r">
+      <p class="lp-t"><span class="display">Bring back<br>the bag</span><span class="script">it&rsquo;s worth something.</span></p>
+      <div class="lp-b" aria-hidden="true"><div class="tote"><img class="tb" src="img/tote-back.svg" alt=""><img class="b1" src="img/bottle-hazy.webp" alt=""><img class="b2" src="img/bottle-juicy.webp" alt=""><img class="b3" src="img/bottle-hazy.webp" alt=""><div class="tf"><img src="img/tote-front.svg" alt=""><img class="lg" src="img/logo.webp" alt=""></div></div></div>
+      <div class="lp-k"><b><i data-bagpct>15</i>%</b><span>off your<br>next order</span></div>
     </div>
   </div>
 </section>
@@ -1071,15 +969,14 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
   <div class="wrap grid">
     <div><span class="script rv">Good questions</span><h2 class="display rv">FAQ</h2></div>
     <div>
-      <details><summary>Where do you deliver?</summary><p>Anywhere within 20 km of our brewery in Mundhwa, Pune, and delivery is free. Enter your pincode in <a href="#delivery">Do we deliver to you?</a> to check. If you&rsquo;re outside the area, leave your number and we&rsquo;ll tell you when we reach you.</p></details>
+      <details><summary>Where do you deliver?</summary><p>Only in Pune, within 20 km of our brewery in Mundhwa. Delivery is free. Checkout starts with a pincode check, so you&rsquo;ll know before you pay. If you&rsquo;re outside the area, leave your number and we&rsquo;ll tell you when we reach you.</p></details>
       <details><summary>When will my order arrive?</summary><p>You pick a delivery slot at checkout. Your tracking page shows when your order is packed, out for delivery and delivered.</p></details>
       <details><summary>How do I pay?</summary><p>Online, by UPI, card or netbanking, through Razorpay. We never see or store your card details.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Just your phone number, email and address. Your order email has a link to track it.</p></details>
       <details><summary>Can I cancel an order?</summary><p>Yes, before it&rsquo;s packed, and you get a full refund. Message us with your order number.</p></details>
-      <details><summary>Can I mix beers in one subscription?</summary><p>Yes. Split your pints between Juicy Lager and Hazy Wit in any combination, and change it every cycle.</p></details>
-      <details><summary>When am I charged?</summary><p>On the same date each month, two days before delivery. You&rsquo;ll get a reminder before every charge.</p></details>
-      <details><summary>What does &ldquo;exclusive drops&rdquo; mean?</summary><p>Members get first access to new and limited brews before anyone else.</p></details>
-      <details><summary>Can I pause or cancel?</summary><p>Yes, any time, from a single link. Pause for a month or cancel outright.</p></details>
+      <details><summary>What do I do with the bag?</summary><p>Your beer comes in a Barely tote bag. Keep it, and when you order again tick &ldquo;I&rsquo;m returning a Barely bag&rdquo; in your cart. Hand it to the rider and you get <i data-bagpct>15</i>% off that order.</p></details>
+      <details><summary>Do I need a subscription?</summary><p>No. Order whenever you like, as much or as little as you like. There&rsquo;s nothing to cancel.</p></details>
+      <details><summary>Can I mix beers in one bag?</summary><p>Yes. <a href="#box">Fill your bag</a> of 4, 6 or 12 bottles and split it between Hazy Wit and Juicy Lager any way you want.</p></details>
     </div>
   </div>
 </section>
@@ -1088,7 +985,7 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
 <footer>
   <div class="wrap">
     <div class="top">
-      <nav class="big display" aria-label="Footer"><a href="#brews">Shop</a><a href="order.html">Track order</a><a href="#club">Membership</a><a href="#about">About us</a><a href="#bars">Find a tap</a></nav>
+      <nav class="big display" aria-label="Footer"><a href="#brews">Shop</a><a href="order.html">Track order</a><a href="#box">Fill your bag</a><a href="#about">About us</a><a href="#bars">Find a tap</a></nav>
       <div class="news"><h3 class="display">Newsletter</h3><span class="script" style="font-size:24px">Fresh pours, once in a while.</span>
         <form id="nlf" novalidate><label class="sr" for="nl">Email</label><input id="nl" type="email" placeholder="Email address" autocomplete="email"><button>Submit</button></form><p class="ok" id="nlok" aria-live="polite"></p></div>
     </div>
@@ -1102,6 +999,23 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
   <div class="lb-stage" id="lbStage"><button type="button" class="lb-arr l" id="lbPrev" aria-label="Previous photo">&larr;</button><figure class="lb-fig"><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" class="lb-arr r" id="lbNext" aria-label="Next photo">&rarr;</button></div>
   <div class="lb-rail" id="lbRail"></div>
 </div>
+<!-- WELCOME POP-UP: packs, prices and the Pune-only delivery check. Shows once, then again after 7 days. Preview any time with ?popup=1 -->
+<div class="wp" id="wp" hidden>
+  <div class="wp-scrim" data-wpx></div>
+  <div class="wp-card" role="dialog" aria-modal="true" aria-labelledby="wpH" data-lenis-prevent>
+    <button type="button" class="wp-x" data-wpx aria-label="Close">&times;</button>
+    <div class="wp-pic" aria-hidden="true"><img src="img/variety-green.webp" alt=""></div>
+    <div class="wp-b">
+      <h2 class="display" id="wpH">Build your box</h2>
+      <p class="wp-s">Mix Hazy Wit and Juicy Lager any way you like. Fresh from our brewery in Pune.</p>
+      <div class="wp-packs" id="wpPacks"></div>
+      <form class="wp-pin" id="wpF" novalidate><label for="wpPin"><b>We deliver only in Pune, free.</b> Check your pincode:</label><div><input id="wpPin" inputmode="numeric" maxlength="6" placeholder="e.g. 411036" autocomplete="postal-code"><button type="submit">Check</button></div><p id="wpR" aria-live="polite"></p></form>
+      <button type="button" class="bc-add wp-go" id="wpGo"><span>Build my box</span></button>
+      <button type="button" class="wp-alt" id="wpAlt">Just show me the beers</button>
+    </div>
+  </div>
+</div>
+
 <div class="dw" id="dw" hidden>
   <div class="dw-scrim" data-dwclose></div>
   <aside class="dw-sheet" id="dwSheet" role="dialog" aria-modal="true" aria-labelledby="dwName" data-lenis-prevent>
@@ -1132,7 +1046,7 @@ footer .sign{margin-top:40px;font:800 clamp(70px,16vw,250px)/.8 Jost;text-transf
       </div>
       <button type="button" class="dw-go" id="dwOrder">Add to cart <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button>
       <button type="button" class="dw-alt" id="dwGo">Buy now</button>
-      <p class="dw-note"><span class="stock dw-stock" id="dwStock" data-s="in"><i aria-hidden="true"></i><span>In stock</span></span> Free delivery within 20 km of Mundhwa. Pay by UPI, card or netbanking.</p>
+      <p class="dw-note"><span class="stock dw-stock" id="dwStock" data-s="in"><i aria-hidden="true"></i><span>In stock</span></span> Free delivery, only in Pune. Pay by UPI, card or netbanking.</p>
     </div>
   </aside>
 </div>
@@ -1155,7 +1069,7 @@ if(!reduce&&window.Lenis){
   else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 }else if(G){G.registerPlugin(ScrollTrigger)}
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?document.body:$(id);if(!t)return;e.preventDefault();
-  if(lenis)lenis.scrollTo(t,{offset:id==='#top'?0:-70,duration:1.4});else t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+  if(lenis)lenis.scrollTo(t,{offset:id==='#top'?0:id==='#box'?-130:-70,duration:1.4});else t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
 
 /* preloader */
 const ct=$('#ct');let n=0;
@@ -1170,16 +1084,16 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){const hero=$
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1});
   hero.addEventListener('pointerleave',()=>{tx=0;ty=0});
   (function loop(){x+=(tx-x)*.07;y+=(ty-y)*.07;hero.style.setProperty('--mx',x.toFixed(4));hero.style.setProperty('--my',y.toFixed(4));requestAnimationFrame(loop)})()}
-/* hero: live carbonation inside the green circle */
+/* hero: live carbonation over the video */
 (()=>{const cv=$('#fizz');if(!cv||reduce)return;const c=cv.getContext('2d');let W,H,D=Math.min(2,devicePixelRatio||1),B=[],m={x:-999,y:-999},run=true;
   const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)};
   const add=(x,y,burst)=>B.push({x:x??Math.random()*W,y:y??H+Math.random()*H*.5,r:burst?2+Math.random()*7:1+Math.random()*4.5,v:burst?1.6+Math.random()*3:.35+Math.random()*1.1,w:Math.random()*6.28,vx:burst?(Math.random()-.5)*5:0});
   size();addEventListener('resize',size);for(let i=0;i<90;i++){add(null,Math.random()*H)}
-  const art=$('.hero .art');
+  const art=$('.hero');
   art.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x=(e.clientX-r.left)*W/r.width;m.y=(e.clientY-r.top)*H/r.height});
   art.addEventListener('pointerleave',()=>{m.x=m.y=-999});
   art.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const bx=(e.clientX-r.left)*W/r.width,by=(e.clientY-r.top)*H/r.height;for(let i=0;i<60;i++)add(bx+(Math.random()-.5)*40,by+(Math.random()-.5)*40,true);
-    G&&G.fromTo('#heroCooler',{rotate:0},{keyframes:[{rotate:-6,duration:.08},{rotate:5,duration:.1},{rotate:-3,duration:.1},{rotate:0,duration:.15}]})});
+    });
   new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)tick()}).observe(cv);
   function tick(){if(!run)return;c.clearRect(0,0,W,H);
     for(let i=B.length-1;i>=0;i--){const b=B[i];b.w+=.05;b.y-=b.v;b.x+=Math.sin(b.w)*.35+b.vx;b.vx*=.94;
@@ -1199,11 +1113,6 @@ function menu(o){mm.classList.toggle('open',o);bg.setAttribute('aria-expanded',o
 bg.onclick=()=>menu(!mm.classList.contains('open'));
 mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false),true));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open')){menu(false);bg.focus()}});
-/* drag cursor */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const dc=document.createElement('div');dc.className='dragc';dc.textContent='Drag';document.body.appendChild(dc);
-  const sg=$('#stage');sg.addEventListener('pointermove',e=>{dc.style.left=e.clientX+'px';dc.style.top=e.clientY+'px';dc.classList.toggle('on',!e.target.closest('button,a,.price,.info'))});
-  sg.addEventListener('pointerenter',()=>dc.classList.add('on'));sg.addEventListener('pointerleave',()=>dc.classList.remove('on'))}
-
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
@@ -1211,93 +1120,54 @@ $$('.rv').forEach(el=>io.observe(el));
 /* hero intro + scroll motion */
 function intro(){
   if(!G||reduce){$$('.rv').forEach(e=>e.classList.add('in'));return}
-  G.from('.hero h1 .ch',{yPercent:120,rotateX:-90,opacity:0,duration:1.1,ease:'expo.out',stagger:.035,clearProps:'transform,opacity'});G.fromTo('.hero h1 em',{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% 0% -20% 0)',duration:1.5,delay:.55,ease:'power2.inOut'});G.from(['.kicker','.hero .sub','.hbtns','.hnote','.trust'],{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.25});G.from('.hero .sun',{scale:.5,opacity:0,duration:1.3,ease:'expo.out'});G.from('.hero .tag',{y:30,opacity:0,rotate:-20,duration:1,delay:.7,ease:'back.out(1.6)'});
-  G.from('#heroCooler',{y:-260,rotate:-25,scale:.7,opacity:0,duration:1.6,ease:'bounce.out',delay:.35});
-  G.from('.hero .badge',{scale:0,opacity:0,duration:1,delay:.4,ease:'back.out(1.6)'});
+  G.from('.hero h1 .ch',{yPercent:120,rotateX:-90,opacity:0,duration:1.1,ease:'expo.out',stagger:.035,clearProps:'transform,opacity'});G.fromTo('.hero h1 em',{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% 0% -20% 0)',duration:1.5,delay:.55,ease:'power2.inOut'});G.from(['.hero .sub','.hbtns'],{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.25});
 }
 if(G&&!reduce){
-  const hm=G.matchMedia();
-  hm.add('(min-width:901px)',()=>{
-    const sun=$('.hero .sun'),hero=$('.hero');
-    const cover=()=>{const a=$('.hero .art').getBoundingClientRect(),h=hero.getBoundingClientRect();const cx=a.left+a.width/2-h.left,cy=a.top+a.height/2-h.top;
-      const far=Math.max(Math.hypot(cx,cy),Math.hypot(h.width-cx,cy),Math.hypot(cx,h.height-cy),Math.hypot(h.width-cx,h.height-cy));return (far*2+40)/sun.offsetWidth};
-    const tl=G.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:hero,start:'top top',end:'+=150%',pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
-    tl.to('.hero .copy',{x:-140,opacity:0,duration:.3,ease:'power2.in'},0)
-      .to(['.hero .badge','.hero .tag','.hero .ring','.scrollcue'],{opacity:0,scale:.5,duration:.25},0)
-      .to(sun,{scale:cover,duration:.6},.05)
-      .to('#heroCooler',{scale:1.3,rotate:-10,duration:.55},.05)
-      .to('#heroCooler',{yPercent:-170,rotate:14,opacity:0,duration:.35,ease:'power2.in'},.6)
-      .to('.takeover',{opacity:1,duration:.15},.62)
-      .fromTo('.takeover .script',{y:40,opacity:0},{y:0,opacity:1,duration:.25},.62)
-      .fromTo('.takeover .w',{yPercent:110},{yPercent:0,stagger:.05,duration:.3,ease:'power3.out'},.64);
-  });
-  hm.add('(max-width:900px)',()=>{G.to('#heroCooler',{yPercent:-12,rotate:4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})});
+  G.to('.vmedia',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   $$('[data-speed]').forEach(el=>G.to(el,{y:+el.dataset.speed,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:true}}));
-  G.to('.brews .rings',{rotate:40,ease:'none',scrollTrigger:{trigger:'.brews',start:'top bottom',end:'bottom top',scrub:true}});
-  G.from('.brews .disc',{scale:.6,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.brews',start:'top 70%'}});
   G.fromTo('#bigTrack',{xPercent:0},{xPercent:-30,ease:'none',scrollTrigger:{trigger:'.bigmq',start:'top bottom',end:'bottom top',scrub:true}});
   G.fromTo('#tapeB',{xPercent:-30},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.bigmq',start:'top bottom',end:'bottom top',scrub:true}});
+  /* bottles rise into place on wide screens; phones show them straight away */
+  G.matchMedia().add('(min-width:701px)',()=>{$$('.bc').forEach(c=>c.querySelectorAll('.bt').forEach((b,i)=>G.fromTo(b,{'--sy':(90+i*40)+'px'},{'--sy':'0px',ease:'none',scrollTrigger:{trigger:c,start:'top 95%',end:'top 45%',scrub:.4}})))});
   G.from('footer .sign',{yPercent:60,opacity:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
 }
 
 /* OUR BREWS carousel: product data is Barely's own copy (barelybrewing.com product pages) */
 const BREWS=[
-  {tag:'The hazy one',name:'Hazy Wit',desc:'Cloudy witbier brewed with valencia oranges to keep you light and refreshed.',url:'https://barelybrewing.com/products/hazy-wit',packs:{4:799,6:1149},alt:'Hazy Wit bottle on ice'},
-  {tag:'The crisp one',name:'Juicy Lager',desc:'Crisp, clean and brewed with a hoppy finish to suit every occasion.',url:'https://barelybrewing.com/products/juicy-lager',packs:{4:799,6:1149},alt:'Juicy Lager bottle on ice'},
-  {tag:'Can’t pick a favourite?',name:'Variety Pack',desc:'Don’t compromise and get both: the clean and crispy Juicy Lager and the cloudy and citrusy Hazy Wit.',url:'https://barelybrewing.com/products/variety-pack',packs:{4:799,6:1149},alt:'Variety pack of Hazy Wit and Juicy Lager in a cooler'}
+  {tag:'The hazy one',name:'Hazy Wit',desc:'Cloudy witbier brewed with valencia oranges to keep you light and refreshed.',packs:{4:799,6:1149},alt:'Hazy Wit bottle on ice'},
+  {tag:'The crisp one',name:'Juicy Lager',desc:'Crisp, clean and brewed with a hoppy finish to suit every occasion.',packs:{4:799,6:1149},alt:'Juicy Lager bottle on ice'},
+  {tag:'Can’t pick a favourite?',name:'Variety Pack',desc:'Don’t compromise and get both: the clean and crispy Juicy Lager and the cloudy and citrusy Hazy Wit.',packs:{4:799,6:1149},alt:'Variety pack of Hazy Wit and Juicy Lager in a cooler'}
 ];
-const SPECS=['80 cal a pint','Under 0.5% ABV','Brewed in Pune'];
-const IDS=['hazy','juicy','variety'];
-const prods=$$('.prod'),info=$('#info'),N=BREWS.length;let cur=0,busy=false;
-prods.forEach((p,i)=>p.querySelector('img').alt=BREWS[i].alt);
-const dots=$('#dots');
-BREWS.forEach((b,i)=>{const d=document.createElement('button');d.setAttribute('role','tab');d.setAttribute('aria-label',b.name);d.onclick=()=>go(i);dots.appendChild(d)});
-let pack=4,rot=0;
+const IDS=['hazy','juicy','variety'],N=BREWS.length;
 const inr=n=>n.toLocaleString('en-IN');
-function setPrice(spin){const v=BREWS[cur].packs[pack];
-  $('#iPrice').textContent=inr(v);$('#iPrice').parentElement.style.fontSize=v>=1000?'40px':'';$('#pK').textContent='Pack of '+pack;$('#iPer').textContent='about \u20b9'+Math.round(v/pack)+' a bottle';
-  $$('.packs button').forEach(x=>x.setAttribute('aria-checked',+x.dataset.n===pack));
-  if(spin){rot+=spin;$('#cap').style.setProperty('--rot',rot+'deg')}stockUI()}
-$$('.packs button').forEach(x=>x.onclick=()=>{const n=+x.dataset.n;if(n===pack)return;pack=n;setPrice(n===6?120:-120)});
-function render(dir){
-  prods.forEach((p,i)=>{let d=i-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;
-    // keep the off-screen slide on the side it will enter from
-    if(Math.abs(d)>1)d=d>0?2:-2;
-    p.dataset.pos=d;p.setAttribute('aria-hidden',d!==0)});
-  const b=BREWS[cur];
-  info.classList.add('swap');if(dir)$('#ghost').classList.add('swap');
-  setTimeout(()=>{
-    $('#iTag').textContent=b.tag;$('#iName').textContent=b.name;$('#iDesc').textContent=b.desc;
-    $('#ghost').textContent=b.name;$('#ghost').classList.remove('swap');
-    $('#iLink').setAttribute('aria-label','View product: '+b.name);
-    setPrice(false);
-    document.documentElement.style.setProperty('--brewbg',['#2F5383','#224B2E','#7A4A22'][cur]);
-    void info.offsetWidth;info.classList.remove('swap');
-  },dir?380:0);
-  const now=$('#bNow');now.style.transform=`translateY(${dir>0?'-100%':dir<0?'100%':'0'})`;
-  setTimeout(()=>{now.style.transition='none';now.textContent=cur+1;now.style.transform=`translateY(${dir>0?'100%':dir<0?'-100%':'0'})`;void now.offsetWidth;now.style.transition='';now.style.transform='translateY(0)'},dir?350:0);
-  [...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur));
-}
-function go(i){if(busy||i===cur)return;const dir=((i-cur+N)%N)===1?1:-1;rot+=dir*360;$('#cap').style.setProperty('--rot',rot+'deg');cur=(i+N)%N;busy=true;render(dir);setTimeout(()=>busy=false,700)}
-$('#bNext').onclick=()=>go((cur+1)%N);$('#bPrev').onclick=()=>go((cur-1+N)%N);
-$('#brews').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go((cur+1)%N)}if(e.key==='ArrowLeft'){go((cur-1+N)%N)}});
+let pack=4;const packs=[4,4,4]; /* pack = size picked in the product pop-up, packs = size picked on each card */
+const each=(v,n)=>'about \u20b9'+Math.round(v/n)+' a bottle';
+const cardsB=$$('.bc');
+function cardUI(i){const el=cardsB[i],n=packs[i],v=BREWS[i].packs[n],q=s=>el.querySelector(s);
+  q('.bc-per').textContent=each(v,n);
+  el.querySelectorAll('.bc-packs button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.n===n);b.lastElementChild.textContent='\u20b9'+inr(BREWS[i].packs[+b.dataset.n])});
+  const L=Shop.stockLabel(IDS[i]),st=q('.stock');st.dataset.s=L.state;st.lastElementChild.textContent=L.text;
+  const room=Shop.canAdd(IDS[i],n);q('.bc-add').disabled=room<=0;q('.bc-add span').textContent=L.state==='out'?'Sold out':room<=0?'All in your cart':'Add to cart'}
+cardsB.forEach((el,i)=>{
+  el.querySelectorAll('.bc-packs button').forEach(b=>b.onclick=()=>{packs[i]=+b.dataset.n;cardUI(i)});
+  el.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>dwOpen(i));
+  el.querySelector('.bc-add').onclick=()=>{pack=packs[i];addToCart(i,false)}});
 /* product drawer */
-const DX=[{bg:'#7FA8D9',fg:'#030302',style:'Witbier',img:'img/hazy-art.webp'},{bg:'#A7B884',fg:'#1A3A23',style:'Lager',img:'img/juicy-art.webp'},{bg:'#F4F1E6',fg:'#224B2E',style:'Hazy Wit + Juicy Lager',img:'img/variety.webp'}];
+const DX=[{bg:'#EFCB85',fg:'#030302',style:'Witbier',img:'img/hazy-art.webp'},{bg:'#A7B884',fg:'#1A3A23',style:'Lager',img:'img/juicy-art.webp'},{bg:'#F4F1E6',fg:'#224B2E',style:'Hazy Wit + Juicy Lager',img:'img/variety-green.webp'}];
 /* photos per brew: Barely's own product photos (barelybrewing.com product pages) */
-const CDN='https://cdn.shopify.com/s/files/1/1017/7367/2740/files/';
-const PH={tap:[CDN+'0_1.png','A Barely beer being poured from the tap into a glass'],
-  park:[CDN+'64F7C87E-199B-44A8-9BFF-2BAC1A72BBDD_L0_001-13_2_2026_9_04_29_AM.jpg','A Barely Brewing cup of beer held up outdoors under trees'],
-  roof:[CDN+'MerchandiseDesigns.png','A Barely Brewing glass held up on a rooftop terrace with string lights'],
-  sun:[CDN+'bright-sun-on-beer.jpg','A glass of beer in the sun on a wooden table'],
-  ice:[CDN+'NVA00566.jpg','Juicy Lager and Hazy Wit bottles on ice']};
-const GAL=[[['img/hazy-art.webp','Hazy Wit bottles on ice'],PH.tap,PH.park],[['img/juicy-art.webp','Juicy Lager bottles on ice'],PH.roof,PH.sun],[['img/variety.webp','Hazy Wit and Juicy Lager in a cooler of ice'],PH.ice,PH.tap,PH.roof]];
-const sz=(u,w)=>u.startsWith('http')?u+'?width='+w:u;
+const PH={tap:['img/tap.webp','A Barely beer being poured from the tap into a glass'],
+  park:['img/park.webp','A Barely Brewing cup of beer held up outdoors under trees'],
+  roof:['img/roof.webp','A Barely Brewing glass held up on a rooftop terrace with string lights'],
+  sun:['img/sun.webp','A glass of beer in the sun on a wooden table'],
+  ice:['img/ice.webp','Juicy Lager and Hazy Wit bottles on ice']};
+const GAL=[[['img/hazy-art.webp','Hazy Wit bottles on ice'],PH.tap,PH.park],[['img/juicy-art.webp','Juicy Lager bottles on ice'],PH.roof,PH.sun],[['img/variety-green.webp','Hazy Wit and Juicy Lager in a cooler of ice'],PH.ice,PH.tap,PH.roof]];
+const sz=(u,w)=>w<=700&&!/art|variety/.test(u)?u.replace('.webp','-s.webp'):u; /* small copy for thumbnails */
 const dw=$('#dw'),dS=$('#dwSheet'),dB=$('#dwBody'),dI=$('#dwImg');let dwi=0,dwLast=null,dwT=0;
 function dwPrice(){const v=BREWS[dwi].packs[pack];$('#dwPrice').textContent=inr(v);$('#dwPer').textContent='about \u20b9'+Math.round(v/pack)+' a bottle';
   $$('.dw-packs button').forEach(x=>x.setAttribute('aria-checked',+x.dataset.n===pack))}
 function dwFill(){const b=BREWS[dwi],x=DX[dwi];dS.style.setProperty('--bg',x.bg);dS.style.setProperty('--fg',x.fg);
   $('#dwNow').textContent=dwi+1;$('#dwName').textContent=b.name;$('#dwStyle').textContent=x.style;$('#dwTag').textContent=b.tag;$('#dwDesc').textContent=b.desc;
-  dI.src=x.img;dI.alt=b.alt;$('#dwLive').href=b.url;dwPrice();
+  dI.src=x.img;dI.alt=b.alt;dwPrice();
   const g=GAL[dwi];$('#dwThumbs').innerHTML=g.map((f,i)=>`<button type="button" data-k="${i}" aria-label="Open photo ${i+1} of ${g.length}: ${f[1]}"><img src="${sz(f[0],200)}" alt="" loading="lazy"></button>`).join('');
   $('#dwMoreN').textContent='('+g.length+')';$$('#dwThumbs button').forEach(t=>t.onclick=()=>lbOpen(+t.dataset.k))}
 /* lightbox */
@@ -1322,16 +1192,13 @@ addEventListener('keydown',e=>{if(lb.hidden)return;e.stopImmediatePropagation();
   if(e.key==='Tab'){const f=$$('button',lb),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true)
 function dwStep(d){dwi=(dwi+d+N)%N;clearTimeout(dwT);dB.classList.add('swap');dI.classList.add('swap');
   dwT=setTimeout(()=>{dwFill();stockUI();dS.scrollTo({top:0,behavior:'smooth'});void dB.offsetWidth;dB.classList.remove('swap');dI.classList.remove('swap')},reduce?0:320)}
-function dwOpen(){dwLast=document.activeElement;dwi=cur;dwFill();stockUI();dw.hidden=false;dS.scrollTop=0;void dw.offsetWidth;dw.classList.add('open');
+function dwOpen(i){dwLast=document.activeElement;dwi=i;pack=packs[i];dwFill();stockUI();dw.hidden=false;dS.scrollTop=0;void dw.offsetWidth;dw.classList.add('open');
   document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();setTimeout(()=>$('#dwX').focus({preventScroll:true}),60)}
 function dwClose(then){if(dw.hidden)return;dw.classList.remove('open');document.documentElement.style.overflow='';if(lenis)lenis.start();
-  setTimeout(()=>{dw.hidden=true;if(dwi!==cur)go(dwi);if(then)then();else if(dwLast)dwLast.focus({preventScroll:true})},reduce?0:650)}
-$('#iLink').onclick=dwOpen;
-let px0=0,moved=false;$('#stage').addEventListener('pointerdown',e=>{px0=e.clientX;moved=false});$('#stage').addEventListener('pointerup',e=>{moved=Math.abs(e.clientX-px0)>8});
-prods.forEach((p,i)=>p.addEventListener('click',()=>{if(i===cur&&!moved)dwOpen()}));
+  setTimeout(()=>{dw.hidden=true;if(then)then();else if(dwLast)dwLast.focus({preventScroll:true})},reduce?0:650)}
 dw.addEventListener('click',e=>{if(e.target.closest('[data-dwclose]'))dwClose()});
 $('#dwPrev').onclick=()=>dwStep(-1);$('#dwNext').onclick=()=>dwStep(1);
-$$('.dw-packs button').forEach(x=>x.onclick=()=>{const n=+x.dataset.n;if(n===pack)return;pack=n;dwPrice();setPrice(n===6?120:-120)});
+$$('.dw-packs button').forEach(x=>x.onclick=()=>{const n=+x.dataset.n;if(n===pack)return;pack=n;packs[dwi]=n;dwPrice();stockUI()});
 $('#dwGo').onclick=()=>{if(Shop.add(IDS[dwi],pack,1)||Shop.count())location.href='checkout.html'};
 addEventListener('keydown',e=>{if(dw.hidden)return;
   if(e.key==='Escape')dwClose();
@@ -1344,27 +1211,81 @@ addEventListener('keydown',e=>{if(dw.hidden)return;
     dI.style.setProperty('--rx',rx+'deg');dI.style.setProperty('--ry',ry+'deg')});
   const up=()=>{if(!d)return;d=null;sg.classList.remove('drag');dI.style.setProperty('--rx','0deg');dI.style.setProperty('--ry','0deg')};
   sg.addEventListener('pointerup',up);sg.addEventListener('pointercancel',up)})();
-let sx=null;const st=$('#stage');
-st.addEventListener('pointerdown',e=>{sx=e.clientX});
-st.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?(cur+1)%N:(cur-1+N)%N)});
-render(0);
 /* deep link from the links page, e.g. index.html?b=juicy#brews */
-{const bq=IDS.indexOf(new URLSearchParams(location.search).get('b'));if(bq>0)setTimeout(()=>go(bq),700)}
+{const bq=IDS.indexOf(new URLSearchParams(location.search).get('b'));if(bq>-1)cardsB[bq].classList.add('hit')}
 
 /* cart: add from the carousel and the product drawer */
-function stockUI(){const L=Shop.stockLabel(IDS[cur]);const s=$('#stockLbl');s.dataset.s=L.state;s.lastElementChild.textContent=L.text;
-  const room=Shop.canAdd(IDS[cur],pack);$('#addBtn').disabled=room<=0;$('#addBtn span').textContent=L.state==='out'?'Sold out':room<=0?'All in your cart':'Add to cart';
+function stockUI(){IDS.forEach((_,i)=>cardUI(i));
   const d=$('#dwStock');if(d&&!$('#dw').hidden){const D=Shop.stockLabel(IDS[dwi]);d.dataset.s=D.state;d.lastElementChild.textContent=D.text;$('#dwOrder').disabled=Shop.canAdd(IDS[dwi],pack)<=0}}
 function addToCart(i,open){const n=Shop.add(IDS[i],pack,1);const b=BREWS[i];
   if(!n){Shop.toast(Shop.stockLabel(IDS[i]).state==='out'?b.name+' is sold out right now.':'That\u2019s all the '+b.name+' we have right now.');return false}
   const c=$('.cartbtn');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
   if(open)Shop.openCart();else Shop.toast(b.name+', pack of '+pack+', added to your cart');return true}
-$('#addBtn').onclick=()=>addToCart(cur,false);
 $('#dwOrder').onclick=()=>{if(addToCart(dwi,false))dwClose(()=>Shop.openCart())};
-Shop.on(stockUI);
+Shop.on(stockUI);stockUI();
+
+/* build your box */
+(()=>{const SZ=[4,6,12],P=Shop.PRICES;let n=6,m={hazy:3,juicy:3};const cr=$('#crate');
+  $('#bxSizes').innerHTML=SZ.map(z=>`<button type="button" data-z="${z}"><span>${z} bottles</span><b>\u20b9${inr(P[z])}</b></button>`).join('');
+  const bot=(k,i)=>{const row=n===12?i%2:0,per=n===12?6:n,c=n===12?i>>1:i;
+    return `<span class="bs${k?' on':''}" data-k="${k}" style="--x:${((c+.5)/per*100).toFixed(2)}%;--row:${row};"><img src="img/bottle-${k||'juicy'}.webp" alt=""></span>`};
+  let prev='';
+  function ui(){const t=m.hazy+m.juicy,left=n-t;
+    $$('#bxSizes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===n));
+    $$('#bxPre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==='half'?m.hazy===n/2&&m.juicy===n/2:m[b.dataset.m]===n));
+    $('#bxH').textContent=m.hazy;$('#bxJ').textContent=m.juicy;
+    const seq=[...Array(m.hazy).fill('hazy'),...Array(m.juicy).fill('juicy'),...Array(left).fill('')],key=n+seq.join();
+    if(key!==prev){const old=cr.dataset.n==n?[...cr.children].map(c=>c.dataset.k):[];cr.dataset.n=n;cr.innerHTML=seq.map(bot).join('');let d=0;
+      [...cr.children].forEach((c,i)=>{if(c.dataset.k&&old[i]!==c.dataset.k){c.style.setProperty('--d',(d++*55)+'ms');c.classList.add('drop')}});prev=key}
+    $$('.bx-q button').forEach(b=>{b.disabled=+b.dataset.d>0?left<=0:m[b.dataset.b]<=0});
+    const ok=left===0,room=ok?Shop.canAdd('box',n,undefined,m):1;
+    $('#bxMsg').textContent=!ok?'Add '+left+' more bottle'+(left===1?'':'s')+' to fill your bag.':room>0?'Your bag is full and ready to go.':'We don\u2019t have enough bottles for this mix right now. Try a different one.';
+    $('#bxMsg').dataset.ok=ok&&room>0;$('#bxP').textContent='\u20b9'+inr(P[n]);$('#bxPer').textContent=each(P[n],n);
+    $('#bxAdd').disabled=!ok||room<=0}
+  function size(z){n=z;const t=m.hazy+m.juicy;
+    if(t>z){m.hazy=Math.round(m.hazy/t*z);m.juicy=z-m.hazy}ui()}
+  $('#bxSizes').onclick=e=>{const b=e.target.closest('button');if(b)size(+b.dataset.z)};
+  $$('.bx-q button').forEach(b=>b.onclick=()=>{m[b.dataset.b]+=+b.dataset.d;ui()});
+  $('#bxPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.m;m={hazy:k==='half'?n/2:k==='hazy'?n:0,juicy:k==='half'?n/2:k==='juicy'?n:0};ui()};
+  $('#bxAdd').onclick=()=>{if(Shop.add('box',n,1,{...m}))Shop.openCart()};
+  Shop.on(ui);ui();window.boxSize=z=>{n=z;m={hazy:z/2,juicy:z/2};ui()}})();
+
+/* bag return: one number for the whole site, and the bag swings in as you reach it */
+$$('[data-bagpct]').forEach(e=>e.textContent=Shop.BAG);
+(()=>{const r=$('.lp-r');if(!r)return;if(reduce||!('IntersectionObserver'in window)){r.classList.add('in');return}
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){r.classList.add('in');o.disconnect()}},{threshold:.35}).observe(r)})();
+
+/* welcome pop-up */
+(()=>{const wp=$('#wp'),K='barely-welcome',q=new URLSearchParams(location.search);let last=null,pick=6;
+  const goTo=id=>{const t=$(id);if(lenis){lenis.start();lenis.scrollTo(t,{offset:id==='#box'?-130:-76,duration:1.2})}else t.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+  $('#wpPacks').innerHTML=[4,6,12].map(z=>`<button type="button" data-z="${z}" aria-pressed="${z===pick}"><b>${z}</b><small>bottles</small><span>\u20b9${inr(Shop.PRICES[z])}</span></button>`).join('');
+  $('#wpPacks').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.z;$$('#wpPacks button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  function open(){if(!dw.hidden||!lb.hidden||!$('#cart').hidden||mm.classList.contains('open'))return;last=document.activeElement;wp.hidden=false;void wp.offsetWidth;wp.classList.add('open');document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();setTimeout(()=>wp.querySelector('.wp-x').focus({preventScroll:true}),60)}
+  function close(then){if(wp.hidden)return;try{localStorage.setItem(K,Date.now())}catch(e){}wp.classList.remove('open');document.documentElement.style.overflow='';if(lenis)lenis.start();
+    setTimeout(()=>{wp.hidden=true;if(then)then();else if(last)last.focus({preventScroll:true})},reduce?0:350)}
+  wp.addEventListener('click',e=>{if(e.target.closest('[data-wpx]'))close()});
+  $('#wpGo').onclick=()=>{window.boxSize(pick);close(()=>goTo('#box'))};
+  $('#wpAlt').onclick=()=>close(()=>goTo('#brews'));
+  $('#wpF').addEventListener('submit',e=>{e.preventDefault();const p=$('#wpPin').value.replace(/\D/g,''),r=$('#wpR');
+    if(p.length!==6){r.className='no';r.textContent='Please enter a 6-digit pincode.';return}
+    if(Shop.inArea(p)){Shop.setPin(p);r.className='ok';r.textContent='Yes, we deliver to '+p+'.'}else{r.className='no';r.textContent='Sorry, we don\u2019t deliver to '+p+'. We deliver only in Pune.'}});
+  addEventListener('keydown',e=>{if(wp.hidden)return;if(e.key==='Escape')close();
+    if(e.key==='Tab'){const f=[...wp.querySelectorAll('button,input')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+  let seen=0;try{seen=+localStorage.getItem(K)||0}catch(e){}
+  /* not shown to people who came by a direct link to a section or a beer, or who already have a cart */
+  if(q.has('popup')||(Date.now()-seen>7*864e5&&!Shop.count()&&!location.hash&&!q.has('b')))setTimeout(open,1600)})();
+
+/* hero video: right file for the screen, stays on the photo for reduced motion or data saver */
+(()=>{const v=$('#heroV'),b=$('#heroP'),save=navigator.connection&&navigator.connection.saveData;let user=false;
+  const set=()=>{b.classList.toggle('paused',v.paused);b.setAttribute('aria-label',v.paused?'Play video':'Pause video')};
+  const load=()=>{if(!v.src)v.src=matchMedia('(max-width:700px)').matches?'video/hero-phone.mp4':'video/hero.mp4'};
+  v.muted=true;v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('play',set);v.addEventListener('pause',set);
+  b.onclick=()=>{load();user=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()};set();
+  if(reduce||save){user=true;return}load();
+  new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!user)v.play().catch(()=>{})}else v.pause()}).observe(v)})();
 /* ritual gallery: desktop = pinned, photos slide with page scroll; phones = swipe strip. Arrows + counter in both. */
 (()=>{const sp=$('#strip'),figs=$$('#strip figure'),n=figs.length;$('#sN').textContent=n;let dragged=false;
-  const MOM=figs.map(f=>{const im=f.querySelector('img');return [im.src.replace(/\?width=\d+/,'').replace('https://barelybrewing.com/cdn/shop/files/',CDN),im.alt]});
+  const MOM=figs.map(f=>{const im=f.querySelector('img');return [im.getAttribute('src').replace('-s.webp','.webp'),im.alt]});
   figs.forEach((f,i)=>{f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Open photo: '+f.querySelector('img').alt);
     f.addEventListener('click',()=>{if(!dragged)lbOpen(i,MOM,'Real moments')});f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lbOpen(i,MOM,'Real moments')}})});
   const ui=pr=>{pr=Math.max(0,Math.min(1,pr));$('#sNow').textContent=Math.round(pr*(n-1))+1;$('#sBar').style.transform=`scaleX(${.15+pr*.85})`;$('#sPrev').disabled=pr<.01;$('#sNext').disabled=pr>.99};
@@ -1375,7 +1296,7 @@ Shop.on(stockUI);
     const dist=()=>Math.max(0,sp.scrollWidth-sp.clientWidth);
     tw=G.to(sp,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#ritual',start:'top top',end:()=>'+='+Math.max(dist(),innerHeight*.6),pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true,onUpdate:t=>ui(t.progress),onRefresh:t=>ui(t.progress)}});
     st=tw.scrollTrigger;ui(0)}
-  function pinOff(){if(tw){tw.scrollTrigger.kill();tw.kill();tw=null;st=null}G&&G.set(sp,{clearProps:'transform'});sp.classList.remove('pinned');mode='swipe';sync()}
+  function pinOff(){if(tw){if(st)st.kill();tw.kill();tw=null;st=null}G&&G.set(sp,{clearProps:'transform'});sp.classList.remove('pinned');mode='swipe';sync()}
   const jump=d=>{const cur=Math.round(st.progress*(n-1)),to=Math.max(0,Math.min(n-1,cur+d));scrollY2(st.start+(st.end-st.start)*to/(n-1)+1)};
   /* phones: native swipe strip */
   const step=()=>figs[0].getBoundingClientRect().width+22;
@@ -1398,127 +1319,17 @@ Shop.on(stockUI);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=cs.indexOf(e.target);setTimeout(()=>run(e.target),i*140);io.unobserve(e.target)}}),{threshold:.45});
   cs.forEach(c=>io.observe(c))})();
 /* bar logos (Barely's own "Now pouring" list) */
-const LOGOS=['Murphies_Logo.png','bntr.jpg','Grove_Logo.png','Layers_Logo.jpg','Trooh_logo.jpg','Oi_Logo_62f5d1ec-6e10-4ded-84b5-923ebdcea104.jpg','LP_Logo.jpg','Malaka_Logo.png','Sante_Logo.png','Gulp_logo.jpg'];
-const NAMES=['Murphies','BNTR','Grove','Layers','Trooh','Oi','Le Plaisir','Malaka Spice','Santé','Gulp'];
-/* Now pouring globe: vanilla port of Jai's cobe TestimonialGlobe (same projection, pins, leader line, autoplay).
-   All 10 bars are in Pune, so the pins fan out around the Pune point in their real relative layout. */
-(()=>{const root=$('#gl');if(!root)return;
-  const PUNE=[18.5204,73.8567];
-  // relative layout from real coordinates (illustrated-map units, 1000x600), area, exact?
-  const BARS=[[905,392,'Koregaon Park',1],[955,300,'Koregaon Park',1],[300,95,'Baner',0],[92,205,'Baner',1],[935,175,'Kalyani Nagar',1],[790,128,'Kalyani Nagar',1],[420,538,'Deccan',1],[830,455,'Koregaon Park',1],[700,430,'Koregaon Park',1],[595,455,'FC Road',0]];
-  const COL={'Koregaon Park':'#E8A867','Kalyani Nagar':'#7FA6D6','Baner':'#A7B884','Deccan':'#D98C8C','FC Road':'#D98C8C'};
-  const LU=f=>`https://barelybrewing.com/cdn/shop/files/${f}?height=200`;
-  const R=.8,THETA=.32,ALT=.05,TURN=1200,IV=3600;
-  const toC=(lat,lng)=>{const la=lat*Math.PI/180,lo=lng*Math.PI/180-Math.PI,c=Math.cos(la);return [-c*Math.cos(lo),Math.sin(la),c*Math.sin(lo)]};
-  const project=([x,y,z],phi,th)=>{const cp=Math.cos(phi),sp=Math.sin(phi),ct=Math.cos(th),st=Math.sin(th),r=R*(1+ALT);
-    const sx=(cp*x+sp*z)*r,sy=(sp*st*x+ct*y-cp*st*z)*r,d=-sp*ct*x+st*y+cp*ct*z;return {x:(sx+1)/2,y:(1-sy)/2,depth:d}};
-  const facing=lng=>3*Math.PI/2-lng*Math.PI/180,near=(f,a)=>a+2*Math.PI*Math.round((f-a)/(2*Math.PI));
-  const sm=t=>t*t*(3-2*t),cl=v=>Math.min(1,Math.max(0,v)),ease=t=>t>=1?1:(1-Math.pow(2,-10*t))/(1-Math.pow(2,-10));
-  const box=$('#glBox'),host=$('#glCanvas'),pinsEl=$('#glPins'),pune=$('#glPune'),card=$('#glCard'),num=$('#glNum'),wrap=$('#glCardWrap');
-  // stars outside the sphere
-  {let sd=11;const r=()=>(sd=(sd*1103515245+12345)&0x7fffffff)/0x7fffffff;const st=box.querySelector('.gl-stars');let n=0;
-   while(n<36){const x=.02+r()*.96,y=.02+r()*.96;if(Math.hypot(x-.5,y-.5)<.44)continue;const i=document.createElement('i'),z=r()<.75?1:2;
-     i.style.cssText=`left:${x*100}%;top:${y*100}%;width:${z}px;height:${z}px;--de:${(r()*4).toFixed(2)}s;--du:${(2.5+r()*3).toFixed(2)}s`;st.appendChild(i);n++}}
-  // pins
-  const cx=BARS.reduce((a,b)=>a+b[0],0)/BARS.length,cy=BARS.reduce((a,b)=>a+b[1],0)/BARS.length;
-  const NS='http://www.w3.org/2000/svg',spokes=document.createElementNS(NS,'svg');spokes.setAttribute('class','gl-spokes');box.insertBefore(spokes,pinsEl);
-  const pins=BARS.map((b,i)=>{const el=document.createElement('button');el.type='button';el.className='gl-pin';el.setAttribute('aria-label','Show '+NAMES[i]+', '+b[2]);
-    el.style.setProperty('--c',COL[b[2]]);el.style.setProperty('--pd',(i%5)*.6+'s');
-    el.innerHTML=`<span class="pg" aria-hidden="true"></span><span class="fc"><img src="${LU(LOGOS[i])}" alt="" draggable="false"></span><span class="tt">${NAMES[i]}</span>`;
-    el.addEventListener('click',()=>{if(s.moved){s.moved=false;return}feature(i,true)});
-    el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){s.hover=true;feature(i,false)}});
-    el.addEventListener('pointerleave',()=>{s.hover=false});
-    el.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();step(k);pins[cur].focus({preventScroll:true})}});
-    pinsEl.appendChild(el);const ln=document.createElementNS(NS,'line');spokes.appendChild(ln);return {el,ln,dx:(b[0]-cx),dy:(b[1]-cy)}});
-  const s={settled:true,phi:facing(PUNE[1]),theta:THETA,vel:0,drag:false,pressed:false,moved:false,px:0,lx:0,lt:0,turn:null,hover:false,touched:0,inView:false,size:0,lastUser:0};
-  const V=toC(...PUNE);let cur=0,globe=null,raf=0,last=0,auto=0,growT=0;
-  function step(d){feature((cur+d+BARS.length)%BARS.length,true)}
-  $('#glPrev').onclick=()=>step(-1);$('#glNext').onclick=()=>step(1);
-  function render(i){const b=BARS[i],q=encodeURIComponent(NAMES[i]+' '+b[2]+' Pune');card.style.setProperty('--c',COL[b[2]]);
-    card.innerHTML=`<div class="q"><i></i>On tap now</div><blockquote>Ask for <b>Barely</b> at <b>${NAMES[i]}</b>. Same pint, same clink, clear head tomorrow.</blockquote>
-      <figcaption><img src="${LU(LOGOS[i])}" alt=""><span class="who"><b>${NAMES[i]}</b><small><i></i>${b[2]}, Pune</small></span><a class="go" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Open in Maps &rarr;</a></figcaption>${b[3]?'':'<span class="ap">Map search shows the area; check the exact spot before you go.</span>'}`;
-    card.classList.remove('in');void card.offsetWidth;card.classList.add('in');num.textContent=String(i+1).padStart(2,'0')+' / '+String(BARS.length).padStart(2,'0')}
-  function feature(i,user){if(user){s.lastUser=Date.now()}if(i===cur&&card.innerHTML)return;cur=i;pins.forEach((p,k)=>{p.el.classList.toggle('on',k===i);p.el.setAttribute('aria-current',k===i?'true':'false')});render(i);growT=performance.now();kick()}
-  // fan geometry (px) scales with the globe
-  function place(now){const d=s.size;if(!d)return;const pt=project(V,s.phi,s.theta),px=pt.x*d,py=pt.y*d;
-    const vis=pt.depth>0?.35+.65*sm(cl(pt.depth/.3)):0,ps=Math.round(Math.max(34,Math.min(46,d*.1))),O=offs(d,ps);
-    pune.style.opacity=vis;pune.style.transform=`translate(${px-5}px,${py-10}px)`;
-    pins.forEach((p,i)=>{const x=px+O[i][0],y=py+O[i][1];p.el.style.setProperty('--ps',ps+'px');p.el.style.opacity=vis;p.el.style.pointerEvents=vis>.4?'auto':'none';
-      p.el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%)`;p.el.style.zIndex=i===cur?20:10;
-      p.ln.setAttribute('x1',px);p.ln.setAttribute('y1',py);p.ln.setAttribute('x2',x);p.ln.setAttribute('y2',y);p.ln.style.opacity=vis;p.x=x;p.y=y});
-    // leader line featured pin -> card (wide layout)
-    const g=$('#glLeadG'),wide=innerWidth>900;if(!wide||vis<.5||s.turn){g.style.opacity=0;return}
-    const rr=root.getBoundingClientRect(),br=box.getBoundingClientRect(),cr=wrap.getBoundingClientRect(),P=pins[cur];
-    const x0=br.left-rr.left+P.x,y0=br.top-rr.top+P.y,ax=cr.left-rr.left,ay=cr.top-rr.top+Math.min(44,cr.height/2),dx=ax-x0,dy=ay-y0,dist=Math.hypot(dx,dy)||1,gap=ps/2*1.35+6;
-    const grow=reduce?1:sm(cl((now-growT)/360)),sx=x0+dx/dist*gap,sy=y0+dy/dist*gap,len=Math.max(0,dist-gap)*grow;
-    $('#glLeadL').style.transform=`translate(${sx}px,${sy}px) rotate(${Math.atan2(dy,dx)}rad) scaleX(${Math.max(.001,len)})`;
-    $('#glLeadA').style.transform=`translate(${sx}px,${sy}px)`;$('#glLeadB').style.transform=`translate(${ax}px,${ay}px) scale(${grow>=1?1:0})`;g.style.opacity=1;
-    s.growing=grow<1}
-  /* spread pins so none overlap each other or the Pune label (relaxed once per size) */
-  let oK='',oV=null;
-  function offs(d,ps){const key=d+':'+ps;if(key===oK)return oV;const k=d/1000*.74,lim=d*.36,gap=ps*1.12;
-    const P=pins.map(p=>[p.dx*k,p.dy*k*1.25]),F=[[24,0,34]];// label: centre x,y, radius
-    for(let it=0;it<120;it++){for(let a=0;a<P.length;a++){for(let b=a+1;b<P.length;b++){const dx=P[b][0]-P[a][0],dy=P[b][1]-P[a][1],dd=Math.hypot(dx,dy)||.01;if(dd<gap){const m=(gap-dd)/2/dd;P[a][0]-=dx*m;P[a][1]-=dy*m;P[b][0]+=dx*m;P[b][1]+=dy*m}}
-        for(const f of F){const dx=P[a][0]-f[0],dy=P[a][1]-f[1],dd=Math.hypot(dx,dy)||.01,mn=f[2]+ps/2;if(dd<mn){P[a][0]+=dx/dd*(mn-dd);P[a][1]+=dy/dd*(mn-dd)}}
-        const r=Math.hypot(P[a][0],P[a][1]);if(r>lim){P[a][0]*=lim/r;P[a][1]*=lim/r}}}
-    oK=key;oV=P;return P}
-  const home=()=>near(s.phi,facing(PUNE[1]));
-  function frame(now){raf=0;const dt=last?Math.min((now-last)/1000,.1):0;last=now;
-    if(s.turn){const t=reduce?1:cl((now-s.turn.t0)/TURN);s.phi=s.turn.from+(s.turn.to-s.turn.from)*ease(t);if(t>=1){s.turn=null;s.settled=true}}
-    else if(!s.drag){if(Math.abs(s.vel)>1e-4){const st=dt*60;s.phi+=s.vel*st;s.vel*=Math.pow(.92,st)}
-      else{s.vel=0;if(!reduce)s.wob=(s.wob||0)+dt;const tgt=home()+(reduce?0:Math.sin((s.wob||0)*.5)*.05);
-        if(s.settled)s.phi=tgt;else if(Date.now()-s.lastUser>1200)s.turn={from:s.phi,to:tgt,t0:now,home:1}}}
-    if(globe)globe.phi=s.phi;place(now);
-    if(s.inView&&!document.hidden)raf=requestAnimationFrame(frame);else last=0}
-  function kick(){if(!raf)raf=requestAnimationFrame(frame)}
-  // drag to spin
-  box.addEventListener('pointerdown',e=>{if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;s.pressed=true;s.moved=false;s.px=s.lx=e.clientX;s.lt=e.timeStamp;s.vel=0;s.turn=null;s.settled=false;s.pid=e.pointerId});
-  box.addEventListener('pointermove',e=>{if(!s.pressed||e.pointerId!==s.pid)return;if(!s.drag){if(Math.abs(e.clientX-s.px)<6)return;s.drag=true;s.moved=true;try{box.setPointerCapture(e.pointerId)}catch(_){}}
-    const dl=(e.clientX-s.lx)/Math.max(s.size,1)*Math.PI,el=Math.max(e.timeStamp-s.lt,1);s.lx=e.clientX;s.lt=e.timeStamp;s.phi+=dl;s.vel=dl/el*(1000/60);s.lastUser=Date.now();kick()});
-  const up=e=>{if(!s.pressed)return;s.pressed=false;if(s.drag){if(e.timeStamp-s.lt>80)s.vel=0;s.drag=false;s.lastUser=Date.now()}kick()};
-  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
-  // swipe the card on touch
-  {let sw=null;wrap.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')sw={x:e.clientX,y:e.clientY}});
-   wrap.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)})}
-  wrap.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')s.hover=true});wrap.addEventListener('pointerleave',()=>{s.hover=false});
-  // autoplay
-  function tick(){clearTimeout(auto);if(!reduce&&s.inView&&!s.hover&&!s.drag&&Date.now()-s.lastUser>8000&&!document.hidden)feature((cur+1)%BARS.length,false);auto=setTimeout(tick,IV)}
-  // size + globe
-  const measure=()=>{s.size=box.clientWidth;if(globe){globe.width=s.size;globe.height=s.size}kick()};
-  new ResizeObserver(measure).observe(box);measure();
-  new IntersectionObserver(es=>{s.inView=es[es.length-1].isIntersecting;if(s.inView){kick();if(!auto)auto=setTimeout(tick,IV)}},{threshold:.2}).observe(root);
-  feature(0,false);
-  import('https://cdn.jsdelivr.net/npm/cobe@0.6.3/+esm').then(m=>{const create=m.default||m.createGlobe;const cv=document.createElement('canvas');host.appendChild(cv);
-    const dpr=Math.min(devicePixelRatio||1,2),st={phi:s.phi,width:s.size,height:s.size};globe=st;
-    create(cv,{devicePixelRatio:dpr,width:s.size*dpr,height:s.size*dpr,phi:s.phi,theta:THETA,dark:1,diffuse:1.2,mapSamples:16000,mapBrightness:7,
-      baseColor:[.27,.5,.32],markerColor:[.79,.47,.12],glowColor:[.5,.66,.44],markers:[{location:PUNE,size:.04}],
-      onRender:o=>{o.phi=st.phi;o.width=st.width*dpr;o.height=st.height*dpr}});
-    root.classList.add('ready')}).catch(()=>root.classList.add('nogl'));
-})();
-
-
-
-
-
 /* forms: concept only, nothing is sent */
 const ok=/^\S+@\S+\.\S+$/;
-/* delivery area check. PROTOTYPE RULE: Pune pincodes 411001-411062 count as inside.
-   The real site measures the distance from the Mundhwa brewery (20 km) from the full address. */
-const inArea=p=>/^4110(0[1-9]|[1-5]\d|6[0-2])$/.test(p);
-$('#zForm').addEventListener('submit',e=>{e.preventDefault();const p=$('#zPin').value.replace(/\D/g,''),r=$('#zRes');$('#zMore').classList.remove('on');
-  if(p.length!==6){r.className='zres no';r.textContent='Please enter a 6-digit pincode.';return}
-  if(inArea(p)){r.className='zres ok';r.innerHTML='Good news, we deliver free to '+p+'. <a href="#brews">Start your order</a>'}
-  else{r.className='zres no';r.textContent='We don\u2019t deliver to '+p+' yet. Leave your number and we\u2019ll tell you when we do.';$('#zMore').classList.add('on')}});
-$('#zMore').addEventListener('submit',e=>{e.preventDefault();const ph=$('#zPh').value.replace(/\D/g,'');
-  if(!/^[6-9]\d{9}$/.test(ph)){$('#zRes').textContent='Please enter a 10-digit mobile number.';return}
-  Shop.state.waitlist.push({pin:$('#zPin').value,phone:ph,at:Date.now()});Shop.save();$('#zMore').classList.remove('on');$('#zRes').className='zres ok';$('#zRes').textContent='Thanks, we\u2019ll message you when we deliver there.'});
 /* magnetic CTAs on desktop */
-if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){$$('.btn-primary,.vbtn,.nav .cta,.dw-go').forEach(b=>{
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){$$('.btn-primary,.nav .cta,.dw-go').forEach(b=>{
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;b.style.translate=`${x*10}px ${y*8}px`});
   b.addEventListener('pointerleave',()=>{b.style.translate='0 0'});b.style.transition+=(b.style.transition?',':'')+'translate .4s cubic-bezier(.16,1,.3,1)'})}
 $('#nlf').addEventListener('submit',e=>{e.preventDefault();$('#nlok').textContent=ok.test($('#nl').value.trim())?'Thanks, you\u2019re on the list.':'Please enter a valid email.'});
 addEventListener('load',()=>G&&ScrollTrigger.refresh());
 })();
 </script>
+<div class="mbar" role="navigation" aria-label="Quick order"><a class="od y" href="#brews">Order now</a><a class="bb" href="#box">Fill a bag</a><button type="button" class="ct y" data-cart-open></button></div>
+<script src="js/mobile-bar.js"></script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+/* Phone version of home-b (up to 760px). Everything here is phone only, so the laptop page can't change */
+.tabs3{display:none}
+@media(max-width:760px){
+ /* 1. first screen: words straight on the video, one big button for the thumb */
+ .hero2{height:100svh!important;min-height:540px;gap:14px;padding:0 18px max(18px,env(safe-area-inset-bottom))}
+ .vd::after{background:linear-gradient(rgba(14,20,8,.45),rgba(14,20,8,0) 26%,rgba(14,20,8,0) 44%,rgba(14,20,8,.86) 82%)}
+ .gl.g1,.gl.g2{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;border-radius:0}
+ .g1 p{font-size:19px;line-height:1.32;margin-bottom:16px;max-width:none}
+ .bs2{flex-direction:column;gap:9px}.hero2 .bs2 .pl{flex:none;height:56px;font-size:17px;font-weight:600}.hero2 .bs2 .pl.k{height:60px;font-size:18.5px}
+ .fr2{display:none}.ics{border-top:1px solid rgba(255,248,236,.35);padding-top:12px}.ics span{font-size:14px}.ics b{font-size:23px;line-height:28px;font-weight:600}
+ main .vb{margin-bottom:auto;margin-top:70px;order:-1}
+ /* 2. beers: title, three tabs and the whole card with its button on one screen */
+ .shp{display:flex;flex-direction:column;padding:20px 0 34px!important;scroll-margin-top:58px}
+ .shp h2{font-size:min(11.4vw,54px)!important;line-height:1;white-space:nowrap}
+ .tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:14px 14px 0;padding:4px;border-radius:99px;background:rgba(255,248,236,.12);position:relative;z-index:7}
+ main .tabs3 button{height:44px;border-radius:99px;font:600 15.5px/1 var(--bf);color:#FFF8EC;white-space:nowrap;transition:background .2s,color .2s}
+ main .tabs3 [aria-pressed=true]{background:#FFF8EC;color:#0F2A1B}
+ .row{--h:clamp(400px,calc(100svh - 246px),600px)!important;--bh:calc(var(--h) - 176px)!important;margin:0!important;padding:42px 14px 4px!important}
+ .bo{bottom:206px!important}.cd{flex-basis:86vw!important}
+ main .pk button{height:50px;font-size:16px}main .bu{min-height:56px;font-size:18px}
+ .shp .dl{order:9;margin:14px 0 0;font-size:16px;line-height:1.35}
+ /* 4. label: same four facts, less thumb work */
+ .v-b .lbl:not(.still){height:470svh}
+ /* 5. words, food, gallery */
+ .r1 .so{margin-top:14svh!important}.gal{height:78svh;min-height:470px;padding:18px 0}
+ .fcd,.fcd:nth-child(even){flex-basis:82vw!important}.fft h3{font-size:32px}.fft p{font-size:17px}
+ /* 6. the bag: picture, size, beers and price together on one screen */
+ .bxs{padding:18px 10px 28px!important;scroll-margin-top:58px}.tg4{gap:7px!important;grid-template-rows:auto auto auto auto auto!important}
+ .t-bag{height:176px!important;padding:18px 0 0 18px!important}.t-bag h2{font-size:min(10.6vw,50px)!important;line-height:.94;width:5.2em}
+ .t-bag p{font-size:15.5px!important;line-height:1.32!important;width:50%;margin-top:9px!important}
+ .tt{position:absolute!important;right:8px;bottom:-14px;width:min(41vw,176px)!important;margin:0!important}
+ .t-size{padding:13px 14px 14px!important;gap:10px!important}main .sz button{height:60px;font-size:16.5px}
+ .bxt.t-hazy,.bxt.t-juicy{height:188px}.tb0{top:12px}.tb0 img{height:300px!important}.tq{padding:9px 10px 10px!important;gap:6px}.tq h3{font-size:20px}main .ct button{width:48px;height:48px}
+ .t-buy{order:1!important;padding:12px!important;gap:11px!important}main .qm button{height:44px;font-size:15px}.sum{font-size:16px!important}main .ab2{min-height:58px}
+ .t-ret{order:2!important}main .t-ret .ab4{min-height:50px;font-size:17px}
+ /* 7. questions */
+ .v-b .fqq{padding:44px 18px 112px;gap:12px}.v-b .fqq h2{font-size:13vw}.fqq summary{min-height:56px;align-items:center;padding:8px 0;font-size:18px}
+ /* bottom button: shows the price, then your cart. Turns yellow on dark sections so you always see it */
+ .obr{justify-content:space-between!important;min-height:58px;padding:0 24px;font:700 18px/1 var(--bf);transition:translate .3s,visibility .3s,background .25s,color .25s}.obr b{font-weight:600;font-size:17px}
+ .v-b .obr.lt{background:#F5CE5A;color:#0F2A1B}
+ body.mo .pals{visibility:hidden}
+ /* menu: big rows, tracking gets its own button at the thumb */
+ .mm{justify-content:flex-start;gap:0;padding:82px 20px max(20px,env(safe-area-inset-bottom));overflow-y:auto}
+ .mm a{font-size:min(9.4vw,42px);min-height:clamp(48px,8.6svh,66px);display:flex;align-items:center;flex:none;border-bottom:1px solid rgba(255,248,236,.18)}
+ .mm a:last-child{margin-top:auto;border:0;border-radius:99px;justify-content:center;background:#F5CE5A;color:#0F2A1B;font:700 18.5px/1 var(--bf);min-height:60px}
+ /* cart: comes up from the bottom, near the thumb */
+ .cart-sheet{top:auto;width:100%;height:min(88svh,680px);border-radius:26px 26px 0 0;transform:translateY(100%);overflow:hidden}
+ .cart-top{padding:16px 18px 10px}.cart-top h2{font-size:29px;text-transform:none;letter-spacing:-.02em}.cart-free{margin:0 18px;background:#E3EBCB}.cart-body{padding:2px 18px;overscroll-behavior:contain}
+ .cinfo b{text-transform:none;font-size:18px}.cinfo>span{font-size:14.5px}.qty button{width:44px;height:42px;font-size:20px}.qty span{font-size:17px}
+ .crm{min-height:44px;display:inline-flex;align-items:center;font-size:15px;margin:0}.cend b{font-size:18px}
+ .cart-foot{padding:12px 18px max(14px,env(safe-area-inset-bottom))}.csum{margin-bottom:10px}.csum div{font-size:16px}.csum .tot{font-size:21px}.cart .cnote{font-size:13.5px;margin-top:8px}
+ .page .cart .dw-go{background:#F5CE5A;color:#0F2A1B;text-transform:none;letter-spacing:0;font-size:19px;box-shadow:none;padding:6px 6px 6px 24px}.page .cart .dw-go .ar{background:#0F2A1B;color:#F5CE5A}
+ .page .cart .pill{text-transform:none;letter-spacing:0;font-size:17px;min-height:52px;padding:0 26px}
+ /* preview only: one dot, tap for the next colour */
+ .pals{top:auto;bottom:86px;right:12px;padding:4px}.pals button{display:none;width:34px;height:34px}.pals [aria-pressed=true]{display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+}
+@media(max-width:760px) and (max-height:620px){.g1 p{font-size:17px;margin-bottom:12px}.row{--h:400px!important}.csum div:not(.tot):not(.ok){display:none}}
+@media(max-width:760px){.lp{display:none}.cart .cart-top h2.display{text-transform:none!important}.cart .dw-go .a2{display:none}.v-b .cmp{margin-bottom:-1px}}
+@media(max-width:760px){
+ /* bottom button shows as soon as the beer cards have gone up, see phone.js */
+ .obr.off.show{translate:none;visibility:visible}.obr:not(.show){translate:0 90px;visibility:hidden}
+ /* menu open: dark bar, light logo, and the lines turn into a cross */
+ body.mo .nv,body.mo .nv.on{background:transparent;color:#FFF8EC}.bg3::before,.bg3::after{transition:rotate .25s}
+ body.mo .bg3::before{top:21px;height:0;border-bottom:0;rotate:45deg}body.mo .bg3::after{rotate:-45deg}
+ .bagrow{padding-block:9px!important}
+ .pals{top:8px!important;bottom:auto!important;left:58px!important;right:auto!important;box-shadow:none;background:none}.pals [aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px rgba(0,0,0,.45)!important}
+}
+@media(max-width:760px) and (max-height:700px){.cart-free{display:none}.cart-sheet{height:92svh}.cline{padding:10px 0}.cart-foot{padding-top:10px}.bagrow small{font-size:13px}}
+@media(max-width:760px) and (max-height:620px){.tabs3{display:none}.row{--h:396px!important}.cart .cnote{display:none}}
+@media(max-width:340px){.k{font-size:13.5px}}
+@media(max-width:760px){.v-b .lbl:not(.still){height:410svh}}
+@media(max-width:760px) and (max-height:620px){.v-b .fdn{min-height:0;padding-top:calc(66px + 15svh)}}

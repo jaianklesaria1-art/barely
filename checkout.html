@@ -9,21 +9,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/shop.css">
+<style>[hidden]{display:none!important}</style>
 </head>
 <body class="page">
 <header class="ptop"><div class="in">
   <a class="back" href="index.html#brews">&larr; Back to shop</a>
-  <a class="logo" href="index.html" aria-label="Barely Brewing, home"><img src="https://barelybrewing.com/cdn/shop/files/Screenshot_2026-07-22_at_3.52.59_PM.png?width=360" alt="Barely Brewing"></a>
+  <a class="logo" href="index.html" aria-label="Barely Brewing, home"><img src="img/logo.webp" alt="Barely Brewing"></a>
   <span class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure checkout</span></span>
 </div></header>
-<p class="pnote-demo">Design prototype: payment is simulated and nothing is charged or sent. Orders are saved in this browser only.</p>
+<p class="pnote-demo" id="demoNote">Design prototype: payment is simulated and nothing is charged or sent. Orders are saved in this browser only.</p>
 
 <main class="pwrap">
   <div class="co" id="co">
     <section>
       <span class="script" id="coKick">Almost there</span>
       <h1 class="display" id="coH">Checkout</h1>
-      <p class="lead" id="coLead">No account needed. Delivery is free.</p>
+      <p class="lead" id="coLead">No account and no subscription. Delivery is free.</p>
+
+      <!-- Pune only: the pincode is checked before anything else is filled in -->
+      <div class="gate" id="gate">
+        <div class="gate-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><div><b>We deliver only in Pune</b><span>Check your pincode first, so you know before you fill in the rest.</span></div></div>
+        <div class="fld" id="wPin"><label for="pin">Delivery pincode</label><input id="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="e.g. 411036"><p class="err">Please enter your 6-digit Pune pincode.</p></div>
+        <div class="pinres" id="pinRes" aria-live="polite"></div>
+        <div id="outBox" hidden>
+          <div class="fld" id="wWl"><label for="wl">Your mobile number</label><div class="pre"><span>+91</span><input id="wl" inputmode="tel" maxlength="10"></div><p class="err">Please enter a 10-digit mobile number.</p></div>
+          <button class="pill" type="button" id="wlGo">Tell me when you deliver here</button>
+        </div>
+      </div>
+      <div id="steps">
 
       <!-- 1. contact -->
       <div class="step" id="s1" data-st="open">
@@ -32,7 +45,7 @@
           <div class="f">
             <div class="fld full" id="wPh"><label for="ph">Mobile number <small>for delivery updates</small></label><div class="pre"><span>+91</span><input id="ph" inputmode="tel" maxlength="10" autocomplete="tel-national" placeholder="98XXXXXXXX"></div><p class="err">Please enter a 10-digit mobile number.</p></div>
             <div class="fld" id="wNm"><label for="nm">Full name</label><input id="nm" autocomplete="name"><p class="err">Please enter your name.</p></div>
-            <div class="fld" id="wEm"><label for="em">Email <small>for your receipt and GST invoice</small></label><input id="em" type="email" autocomplete="email"><p class="err">Please enter a valid email.</p></div>
+            <div class="fld" id="wEm"><label for="em">Email <small>(optional)</small></label><input id="em" type="email" autocomplete="email"><p class="err">Please enter a valid email.</p></div>
           </div>
           <div class="rowbtn"><button class="dw-go" type="submit">Continue <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button></div>
         </form>
@@ -42,24 +55,18 @@
       <div class="step" id="s2" data-st="todo">
         <div class="step-h"><span class="n"><span>2</span></span><h2>Delivery</h2><span class="sum" id="s2sum"></span><button type="button" class="edit" data-edit="2">Edit</button></div>
         <form class="step-b" id="f2" novalidate>
-          <div class="pin">
-            <div class="fld" id="wPin"><label for="pin">Pincode</label><input id="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="411036"><p class="err">Please enter a 6-digit pincode.</p></div>
-          </div>
-          <div class="pinres" id="pinRes" aria-live="polite"></div>
           <div id="addrBox">
             <div class="f" style="margin-top:12px">
               <div class="fld full" id="wA1"><label for="a1">Flat, house no., building</label><input id="a1" autocomplete="address-line1"><p class="err">Please add your flat or house number.</p></div>
               <div class="fld full" id="wA2"><label for="a2">Street and area</label><input id="a2" autocomplete="address-line2" placeholder="e.g. Koregaon Park Annexe, Mundhwa"><p class="err">Please add your street and area.</p></div>
+              <p class="city full">City: <b>Pune</b> <span id="cityPin"></span></p>
               <div class="fld full"><label for="lm">Landmark or note for the rider <small>(optional)</small></label><input id="lm" placeholder="e.g. Gate 2, call when outside"></div>
             </div>
             <p class="sub-h">Delivery slot</p>
             <div class="slots" id="slots" role="radiogroup" aria-label="Delivery slot"></div>
+            <div id="bagBox"></div>
             <p class="hint" id="slotErr" style="color:var(--warn);display:none">Please pick a delivery slot.</p>
             <div class="rowbtn"><button class="dw-go" type="submit">Continue to payment <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button></div>
-          </div>
-          <div id="outBox" hidden>
-            <div class="pin" style="margin-top:10px"><div class="fld" id="wWl"><label for="wl">Your mobile number</label><div class="pre"><span>+91</span><input id="wl" inputmode="tel" maxlength="10"></div><p class="err">Please enter a 10-digit mobile number.</p></div></div>
-            <div class="rowbtn"><button class="pill" type="button" id="wlGo">Tell me when you deliver here</button></div>
           </div>
         </form>
       </div>
@@ -77,12 +84,12 @@
           <p class="hint" style="text-align:center">By paying you agree to our <a href="policies.html#terms">terms</a> and <a href="policies.html#refunds">refund policy</a>. All our beers are under 0.5% ABV.</p>
         </div>
       </div>
+      </div>
     </section>
 
     <aside class="osum" id="osum" aria-label="Order summary">
       <h2 class="display">Your order</h2>
       <div id="sumLines"></div>
-      <div id="mix"></div>
       <dl class="csum" id="sumTot"></dl>
       <form class="coupon" id="cpF" novalidate><label class="sr" for="cp">Coupon code</label><input id="cp" placeholder="Coupon code" autocomplete="off"><button type="submit">Apply</button></form>
       <p class="cmsg" id="cpMsg" aria-live="polite"></p>
@@ -117,36 +124,29 @@
 
 <script src="js/shop.js"></script>
 <script>
-(()=>{
+(async()=>{
+await Shop.ready;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const S=Shop.state,inr=Shop.inr,q=new URLSearchParams(location.search);
-const plan=Shop.PLANS[q.get('plan')]||null;
 S.draft=S.draft||{};const D=S.draft;
-let mixH=plan?plan.pints/2:0;
+const LV=Shop.live,PRACTICE=LV&&LV.practice;
+if(LV)$('#demoNote').hidden=!PRACTICE;if(PRACTICE)$('#demoNote').textContent='Practice mode: orders reach the dashboard, but no real money moves.';
+if(Shop.WEB&&(!LV||!LV.pay)){$('#demoNote').textContent='Online ordering is off for a moment. Nothing can be charged. Please try again soon, or message us on Instagram.';$('#payBtn').disabled=true}
 
-if(!plan&&!S.cart.length){$('#co').hidden=true;$('#empty').hidden=false}
-if(plan){$('#coKick').textContent='The pint club';$('#coH').textContent='Join the club';$('#coLead').textContent=plan.pints+' pints every month, delivered free. Pause or cancel any time.';$('.ptop .back').href='index.html#club';$('.ptop .back').innerHTML='&larr; Back to membership'}
+if(!S.cart.length){$('#co').hidden=true;$('#empty').hidden=false}
 
 /* ---- summary ---- */
 function sumRender(){
-  if(plan){
-    $('#sumLines').innerHTML=`<div class="cline"><div class="cimg" style="--bg:#F4F1E6"><img src="img/variety.webp" alt=""></div><div class="cinfo"><b>${plan.name}</b><span>${plan.pints} pints a month &middot; 330 ml</span></div><div class="cend"><b>${inr(plan.price)}</b></div></div>`;
-    $('#mix').innerHTML=`<div class="mix"><p>Choose your mix for the first box</p>
-      <div class="row"><span>Hazy Wit</span><div class="qty"><button type="button" data-m="-" aria-label="Less Hazy Wit">&minus;</button><span>${mixH}</span><button type="button" data-m="+" aria-label="More Hazy Wit">+</button></div></div>
-      <div class="row"><span>Juicy Lager</span><b>${plan.pints-mixH}</b></div></div>`;
-    $('#sumTot').innerHTML=`<div><dt>Delivery</dt><dd class="free">Free</dd></div><div class="tot"><dt>Today</dt><dd>${inr(plan.price)}</dd></div>`;
-    $('#cpF').hidden=true;$('#cpMsg').innerHTML='Then '+inr(plan.price)+' a month, charged two days before each delivery. You&rsquo;ll get a reminder first.';
-    $('#payAmt').textContent=inr(plan.price);$('#rzAmt').textContent=inr(plan.price);return}
   const t=Shop.totals();
-  $('#sumLines').innerHTML=S.cart.map(l=>{const c=Shop.CAT[l.id];return `<div class="cline"><div class="cimg" style="--bg:${c.bg}"><img src="${c.img}" alt=""></div><div class="cinfo"><b>${c.name}</b><span>${l.qty} &times; pack of ${l.pack}</span></div><div class="cend"><b>${inr(Shop.PRICES[l.pack]*l.qty)}</b></div></div>`}).join('')+
+  $('#sumLines').innerHTML=S.cart.map(l=>{const c=Shop.lineInfo(l);return `<div class="cline"><div class="cimg" style="--bg:${c.bg}"><img src="${c.img}" alt=""></div><div class="cinfo"><b>${c.name}</b><span>${l.qty>1?l.qty+' &times; ':''}${c.sub}</span></div><div class="cend"><b>${inr(Shop.PRICES[l.pack]*l.qty)}</b></div></div>`}).join('')+
     `<p style="margin:10px 0 0"><button type="button" class="edit-cart" data-cart-open>Edit cart</button></p>`;
-  $('#sumTot').innerHTML=`<div><dt>Subtotal (${t.bottles} bottles)</dt><dd>${inr(t.sub)}</dd></div>${t.couponOk?`<div class="ok"><dt>${t.coupon.code}</dt><dd>&minus;${inr(t.off)}</dd></div>`:''}<div><dt>Delivery</dt><dd class="free">Free</dd></div><div class="tot"><dt>Total</dt><dd>${inr(t.total)}</dd></div>`;
+  $('#sumTot').innerHTML=`<div><dt>Subtotal (${t.bottles} bottles)</dt><dd>${inr(t.sub)}</dd></div>${t.off?`<div class="ok"><dt>${t.offName}</dt><dd>&minus;${inr(t.off)}</dd></div>`:''}<div><dt>Delivery</dt><dd class="free">Free</dd></div><div class="tot"><dt>Total</dt><dd>${inr(t.total)}</dd></div>`;
+  $('#bagBox').innerHTML=Shop.bagRow();$('#rvBag')&&($('#rvBag').hidden=!t.bag);
   if(t.coupon)$('#cp').value=t.coupon.code;
   $('#payAmt').textContent=inr(t.total);$('#rzAmt').textContent=inr(t.total);
   if(!S.cart.length){$('#co').hidden=true;$('#empty').hidden=false}
 }
-$('#mix').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mixH=Math.max(0,Math.min(plan.pints,mixH+(b.dataset.m==='+'?1:-1)));sumRender()});
-$('#cpF').addEventListener('submit',e=>{e.preventDefault();const r=Shop.applyCoupon($('#cp').value);const m=$('#cpMsg');m.className='cmsg'+(r.ok?'':' bad');m.textContent=r.msg||'';sumRender()});
+$('#cpF').addEventListener('submit',async e=>{e.preventDefault();const r=LV?await Shop.useCoupon($('#cp').value):Shop.applyCoupon($('#cp').value);const m=$('#cpMsg');m.className='cmsg'+(r.ok?'':' bad');m.textContent=r.msg||'';sumRender()});
 Shop.on(sumRender);sumRender();
 
 /* ---- steps ---- */
@@ -157,63 +157,79 @@ const bad=(w,on)=>{$(w).classList.toggle('bad',on);return on};
 
 ['ph','nm','em','pin','a1','a2','lm'].forEach(k=>{if(D[k])$('#'+k).value=D[k]});
 $('#f1').addEventListener('submit',e=>{e.preventDefault();
+  if(!pinCheck()){if($('#pin').value.replace(/\D/g,'').length<6)bad('#wPin',true);$('#pin').focus();return}
   const ph=$('#ph').value.replace(/\D/g,''),nm=$('#nm').value.trim(),em=$('#em').value.trim();
-  const e1=bad('#wPh',!/^[6-9]\d{9}$/.test(ph)),e2=bad('#wNm',!nm),e3=bad('#wEm',!/^\S+@\S+\.\S+$/.test(em));
+  const e1=bad('#wPh',!/^[6-9]\d{9}$/.test(ph)),e2=bad('#wNm',!nm),e3=bad('#wEm',!!em&&!/^\S+@\S+\.\S+$/.test(em));
   if(e1||e2||e3){$('#f1 .bad input').focus();return}
   Object.assign(D,{ph,nm,em});Shop.save();$('#s1sum').textContent=nm+' · +91 '+ph;openStep(2)});
 
-/* PROTOTYPE RULE: Pune pincodes 411001-411062 count as inside the 20 km area.
-   The real site measures the distance from the Mundhwa brewery using the full address. */
-const inArea=p=>/^4110(0[1-9]|[1-5]\d|6[0-2])$/.test(p);
-function pinCheck(){const p=$('#pin').value.replace(/\D/g,''),r=$('#pinRes');
-  if(p.length<6){r.className='pinres';$('#addrBox').hidden=false;$('#outBox').hidden=true;return null}
+function pinCheck(){const p=$('#pin').value.replace(/\D/g,''),r=$('#pinRes'),out=v=>{$('#steps').hidden=v;$('#outBox').hidden=!v};
+  if(p.length<6){r.className='pinres';out(false);$('#cityPin').textContent='';return null}
   bad('#wPin',false);
-  if(inArea(p)){r.className='pinres ok';r.innerHTML='<span>&#10003;</span><span><b>We deliver to '+p+'</b>, free of charge.</span>';$('#addrBox').hidden=false;$('#outBox').hidden=true;return true}
-  r.className='pinres no';r.innerHTML='<b>We don&rsquo;t deliver to '+p+' yet.</b> We deliver within 20 km of our Mundhwa brewery. Leave your number and we&rsquo;ll message you when we reach you. Nothing is charged.';
-  $('#addrBox').hidden=true;$('#outBox').hidden=false;$('#wl').value=$('#wl').value||D.ph||'';return false}
+  if(Shop.inArea(p)){r.className='pinres ok';r.innerHTML='<span>&#10003;</span><span><b>Yes, we deliver to '+p+'</b>, free of charge.</span>';$('#cityPin').textContent=p;out(false);return true}
+  r.className='pinres no';r.innerHTML='<b>Sorry, we don&rsquo;t deliver to '+p+'.</b> We deliver only in Pune, within 20 km of our Mundhwa brewery. Leave your number and we&rsquo;ll message you if we reach you. Nothing is charged.';
+  $('#wl').value=$('#wl').value||D.ph||'';out(true);return false}
+if($('#pin').value)pinCheck();
 $('#pin').addEventListener('input',pinCheck);
 $('#wlGo').onclick=()=>{const ph=$('#wl').value.replace(/\D/g,'');if(bad('#wWl',!/^[6-9]\d{9}$/.test(ph)))return;
-  S.waitlist.push({pin:$('#pin').value,phone:ph,at:Date.now()});Shop.save();$('#pinRes').innerHTML='<b>Thanks, you&rsquo;re on the list.</b> We&rsquo;ll message you when we deliver to '+$('#pin').value+'.';$('#outBox').hidden=true};
+  if(LV)Shop.api('/api/waitlist',{phone:ph,pin:$('#pin').value}).catch(()=>{});else{S.waitlist.push({pin:$('#pin').value,phone:ph,at:Date.now()});Shop.save()}$('#pinRes').innerHTML='<b>Thanks, you&rsquo;re on the list.</b> We&rsquo;ll message you when we deliver to '+$('#pin').value+'.';$('#outBox').hidden=true};
 
 /* SAMPLE delivery slots: the real windows come from the team's settings */
 const WIN=[['11am','2pm'],['4pm','8pm']];
 const days=[1,2,3].map(i=>{const d=new Date();d.setDate(d.getDate()+i);return d});
 let slot=D.slot||null;
-$('#slots').innerHTML=days.flatMap((d,i)=>WIN.map(w=>{const lbl=(i===0?'Tomorrow':d.toLocaleDateString('en-IN',{weekday:'long'}));const key=d.toDateString()+'|'+w.join('-');
+$('#slots').innerHTML=LV?LV.slots.map(s=>`<button type="button" class="slot" role="radio" aria-checked="${!!slot&&slot.key===s.key}" data-key="${s.key}" data-day="${s.day}" data-win="${s.win}"><b>${s.label}</b><span>${s.short} &middot; ${s.win}</span></button>`).join(''):days.flatMap((d,i)=>WIN.map(w=>{const lbl=(i===0?'Tomorrow':d.toLocaleDateString('en-IN',{weekday:'long'}));const key=d.toDateString()+'|'+w.join('-');
   return `<button type="button" class="slot" role="radio" aria-checked="${slot&&slot.key===key}" data-key="${key}" data-day="${lbl}, ${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}" data-win="${w[0]}–${w[1]}"><b>${lbl}</b><span>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} &middot; ${w[0]}–${w[1]}</span></button>`})).join('');
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;$$('.slot').forEach(x=>x.setAttribute('aria-checked',x===b));slot={key:b.dataset.key,day:b.dataset.day,win:b.dataset.win};$('#slotErr').style.display='none'});
 if(slot&&!$$('.slot').some(x=>x.dataset.key===slot.key))slot=null;
 
 $('#f2').addEventListener('submit',e=>{e.preventDefault();const p=$('#pin').value.replace(/\D/g,'');
-  if(bad('#wPin',p.length!==6)){$('#pin').focus();return}
-  if(!pinCheck())return;
+  if(!pinCheck()){bad('#wPin',p.length!==6);$('#pin').focus();return}
   const a1=$('#a1').value.trim(),a2=$('#a2').value.trim();const e1=bad('#wA1',!a1),e2=bad('#wA2',!a2);
   if(e1||e2){$('#f2 .bad input').focus();return}
   if(!slot){$('#slotErr').style.display='block';return}
   Object.assign(D,{pin:p,a1,a2,lm:$('#lm').value.trim(),slot});Shop.save();
   $('#s2sum').textContent=slot.day+', '+slot.win;
-  $('#review').innerHTML=`<div><dt>Deliver to</dt><dd>${esc(D.nm)}<br>${esc(a1)}, ${esc(a2)}, Pune ${p}${D.lm?'<br><small>'+esc(D.lm)+'</small>':''}</dd></div><div><dt>When</dt><dd>${slot.day}<br>${slot.win}</dd></div><div><dt>Updates to</dt><dd>+91 ${D.ph}<br>${esc(D.em)}</dd></div><div><dt>Delivery</dt><dd>Free</dd></div>`;
+  $('#review').innerHTML=`<div><dt>Deliver to</dt><dd>${esc(D.nm)}<br>${esc(a1)}, ${esc(a2)}, Pune ${p}${D.lm?'<br><small>'+esc(D.lm)+'</small>':''}</dd></div><div><dt>When</dt><dd>${slot.day}<br>${slot.win}</dd></div><div><dt>Updates to</dt><dd>+91 ${D.ph}${D.em?'<br>'+esc(D.em):''}</dd></div><div><dt>Delivery</dt><dd>Free</dd></div><div id="rvBag" ${S.bag?'':'hidden'}><dt>Your old bag</dt><dd>Keep it by the door for the rider</dd></div>`;
   openStep(3)});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---- 15-minute hold (dashboard rule: unpaid bottles go back on sale after 15 minutes) ---- */
 let holdEnd=0,hT=null;
-function startHold(){holdEnd=Date.now()+15*60*1000;$('#hold').classList.remove('gone');clearInterval(hT);tickHold();hT=setInterval(tickHold,1000)}
+function startHold(till){if(LV&&!till){$('#hold').hidden=true;return}$('#hold').hidden=false;holdEnd=till||Date.now()+15*60*1000;$('#hold').classList.remove('gone');clearInterval(hT);tickHold();hT=setInterval(tickHold,1000)}
 function tickHold(){const ms=holdEnd-Date.now();
   if(ms<=0){clearInterval(hT);$('#hold').classList.add('gone');$('#holdT').innerHTML='Your 15-minute hold ended and the bottles went back on sale. <b>Tap Pay</b> and we&rsquo;ll check they&rsquo;re still here.';return}
   const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;$('#holdT').innerHTML='We&rsquo;re holding your bottles for <b>'+m+':'+String(s).padStart(2,'0')+'</b> while you pay.'}
 
-/* ---- pay (simulated Razorpay) ---- */
-const rz=$('#rzp');
-$('#payBtn').onclick=()=>{if(Date.now()>holdEnd){startHold()}$('#payFail').classList.remove('on');$('#rzPay').textContent='Pay '+$('#payAmt').textContent;rz.hidden=false;$('#rzPay').focus()};
+/* ---- pay ---- */
+const rz=$('#rzp'),pb=$('#payBtn'),FAIL=$('#payFail').innerHTML;
+const say=m=>{$('#payFail').innerHTML=m;$('#payFail').classList.add('on')};
+const wait=on=>{pb.disabled=on;pb.setAttribute('aria-busy',on)};
+/* LIVE: the server holds the bottles and opens the payment; the order is only paid when Razorpay says so */
+let sdk;const loadRzp=()=>sdk||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=()=>{sdk=null;s.remove();no(new Error('The payment window didn’t load. Check your internet and try again. Nothing was charged.'))};document.head.append(s)});
+const finish=t=>{Shop.remember(t);S.cart=[];S.couponInfo=null;S.bag=false;S.pending=null;Shop.save();location.href='order.html?t='+t+'&new=1'};
+async function confirmPaid(o,r){wait(true);$('#payFail').classList.remove('on');
+  for(let i=0;i<4;i++){try{const x=await Shop.api('/api/orders/paid',{...r,token:o.token});if(['paid','cancelled'].includes(x.status))return finish(o.token)}catch(e){if(![0,202,500,502].includes(e.code))break}await new Promise(f=>setTimeout(f,2500))}
+  /* money may have left the bank: never ask them to pay again, show the tracking page, which updates by itself */
+  finish(o.token)}
+async function payLive(){wait(true);$('#payFail').classList.remove('on');let o;
+  try{const [x]=await Promise.all([Shop.api('/api/orders',{lines:Shop.cartLines(),name:D.nm,phone:D.ph,email:D.em,pin:D.pin,a1:D.a1,a2:D.a2,lm:D.lm,slot:D.slot.key,bag:!!S.bag,coupon:Shop.totals().couponOk?S.couponInfo.code:null,src:S.src,agree:$('#optin').checked,token:S.pending}),PRACTICE?0:loadRzp()]);o=x}
+  catch(e){say(esc(e.message));wait(false);if(e.code===409)Shop.refresh().catch(()=>{});return}
+  S.pending=o.token;Shop.save();$('#payAmt').textContent=inr(o.total);startHold(o.hold);
+  if(o.practice){$('#rzPay').textContent='Pay '+inr(o.total);$('#rzAmt').textContent=inr(o.total);rz.hidden=false;$('#rzPay').focus();wait(false);live=o;return}
+  let done=false;const w=new Razorpay({key:o.key,order_id:o.order,amount:o.total*100,currency:'INR',name:'Barely Brewing',description:'Order '+o.id,prefill:{name:D.nm,contact:'+91'+D.ph,email:D.em||undefined},theme:{color:'#224B2E'},handler:r=>{done=true;confirmPaid(o,r)},modal:{ondismiss:()=>{if(done)return;wait(false);say('You closed the payment window. If you haven’t paid, tap Pay to try again. If money has left your account, don’t pay again: <a href="order.html?t='+o.token+'">check this order</a>.')}}});
+  w.on('payment.failed',()=>say(FAIL));w.open()}
+let live=null;
+$('#payBtn').onclick=()=>{if(LV)return payLive();if(Shop.WEB)return;if(Date.now()>holdEnd){startHold()}$('#payFail').classList.remove('on');$('#rzPay').textContent='Pay '+$('#payAmt').textContent;rz.hidden=false;$('#rzPay').focus()};
 $('#rzX').onclick=()=>{rz.hidden=true;$('#payBtn').focus()};
 $('#rzFail').onclick=()=>{rz.hidden=true;$('#payFail').classList.add('on');$('#payBtn').focus()};
 addEventListener('keydown',e=>{if(!rz.hidden&&e.key==='Escape'){rz.hidden=true}});
 $('#rzPay').onclick=()=>{const b=$('#rzPay');b.textContent='Processing…';b.disabled=true;
+  if(live)return confirmPaid(live,{});
   setTimeout(()=>{
-    const t=plan?null:Shop.totals();
-    const lines=plan?[{plan:plan.id,name:plan.name,pints:plan.pints,mix:{hazy:mixH,juicy:plan.pints-mixH},price:plan.price}]:S.cart.map(l=>({id:l.id,name:Shop.CAT[l.id].name,pack:l.pack,qty:l.qty,price:Shop.PRICES[l.pack]}));
-    const id=Shop.placeOrder({lines,plan:!!plan,sub:plan?plan.price:t.sub,off:plan?0:t.off,coupon:plan?null:(t.couponOk?t.coupon.code:null),total:plan?plan.price:t.total,
+    const t=Shop.totals();
+    const lines=S.cart.map(l=>({id:l.id,name:Shop.lineInfo(l).name,pack:l.pack,qty:l.qty,mix:l.mix,price:Shop.PRICES[l.pack]}));
+    const id=Shop.placeOrder({lines,sub:t.sub,off:t.off,coupon:t.off?t.offName:null,bag:!!t.bag,total:t.total,
       contact:{name:D.nm,phone:D.ph,email:D.em},address:{a1:D.a1,a2:D.a2,lm:D.lm,pin:D.pin},slot:D.slot,optin:$('#optin').checked?Date.now():null});
     location.href='order.html?id='+id+'&new=1'},1100)};
 })();

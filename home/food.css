@@ -1,0 +1,98 @@
+/* PREVIEW: four phone designs for the food section, home-b.html?food=1 to 4. Keep one, delete the rest */
+.fcap,.fsl{display:none}
+@media(max-width:760px){
+.v-b .fcs{overflow:visible;padding:0;margin:0;display:block;position:relative}
+.v-b .fcd,.v-b .fcd:nth-child(even){margin:0;background:none;border-radius:0;overflow:visible;color:var(--mt)}
+.v-b .fft i{display:none}.v-b .fft p{margin:0}.fsl{display:block;position:absolute;pointer-events:none}
+.v-b .fcd:nth-child(1) video{object-position:50% 88%}
+/* 1. spin the bottle */
+[data-food="1"] .fdn,[data-food="2"] .fdn{padding-top:72px;padding-bottom:78px}
+[data-food="1"] .fdn h2{text-align:center}
+[data-food="1"] .fcd,[data-food="1"] .fcd:nth-child(even){position:absolute!important;display:block;left:var(--x);top:var(--y);width:var(--d);height:var(--d);translate:-50% -50%;transition:scale .5s cubic-bezier(.3,1.5,.5,1)}
+[data-food="1"] .fph{position:absolute;inset:0;border-radius:50%;aspect-ratio:auto;border:6px solid #FFF8EC;box-shadow:0 10px 22px rgba(15,42,27,.3);overflow:hidden;background:#FFF8EC;transition:border-color .3s}
+[data-food="1"] .fph img,[data-food="1"] .fph video{border-radius:50%}
+[data-food="1"] .fft{position:absolute;left:50%;bottom:-10px;translate:-50% 0;padding:0}[data-food="1"] .fft h3{font-size:19px;background:#FFF8EC;color:#0F2A1B;border-radius:99px;padding:7px 14px;white-space:nowrap;transition:background .3s,color .3s}[data-food="1"] .fft p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-food="1"] .op{scale:1.2;z-index:2}[data-food="1"] .op .fph{border-color:#0F2A1B}[data-food="1"] .op h3{background:#0F2A1B;color:#FFF8EC}
+[data-food="1"] .fcap{display:block;position:absolute;left:0;right:0;bottom:0;text-align:center;transition:opacity .25s,translate .35s;color:var(--mt)}.fcap b{display:block;font:900 min(7.4vw,33px)/1.05 var(--hf)}.fcap span{display:block;font-size:17px;line-height:1.3;margin-top:3px}.fcap.no{opacity:0;translate:0 8px}
+/* 2. photos dropped on the table */
+[data-food="2"] .fcs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr min(25vw,13svh) 1fr;gap:0 10px;padding:8px 14px 6px}
+[data-food="2"] .fcd,[data-food="2"] .fcd:nth-child(even){display:flex;flex-direction:column;background:#FFFDF6;color:#0F2A1B;padding:7px 7px 0;border-radius:5px;box-shadow:0 12px 24px rgba(15,42,27,.28);min-height:0;rotate:var(--r);opacity:0;transform:translateY(-90px) scale(1.35);transition:transform .55s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+[data-food="2"] .fcd:nth-child(1){--r:-5deg}[data-food="2"] .fcd:nth-child(2){--r:4deg;translate:0 12px}[data-food="2"] .fcd:nth-child(3){--r:4deg;grid-row:3}[data-food="2"] .fcd:nth-child(4){--r:-4deg;grid-row:3;translate:0 -8px}
+[data-food="2"] .in2 .fcd{opacity:1;transform:none}[data-food="2"] .in2 .fcd:nth-child(2){transition-delay:.16s}[data-food="2"] .in2 .fcd:nth-child(3){transition-delay:.32s}[data-food="2"] .in2 .fcd:nth-child(4){transition-delay:.48s}
+[data-food="2"] .fph{flex:1;min-height:0;aspect-ratio:auto;border-radius:3px}[data-food="2"] .fft{padding:8px 4px 10px;display:flex;flex-direction:column;gap:2px}[data-food="2"] .fft h3{font-size:24px}[data-food="2"] .fft p{font-size:15px;line-height:1.2}[data-food="2"] .fft b{font-weight:500}[data-food="2"] .fft span{display:none}
+/* 3. one big photo */
+[data-food="3"] .fcs{margin:12px 12px 0;border-radius:24px;overflow:hidden;background:#0F2A1B}
+[data-food="3"] .fcd,[data-food="3"] .fcd:nth-child(even){position:absolute!important;inset:0;display:block;opacity:0;transition:opacity .6s}[data-food="3"] .op{opacity:1!important;z-index:1}
+[data-food="3"] .fph{position:absolute;inset:0;aspect-ratio:auto}[data-food="3"] .fph>*{scale:1.02;transition:scale 3.2s linear}[data-food="3"] .op .fph>*{scale:1.14}[data-food="3"] .fcd::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(8,20,12,.88))}
+[data-food="3"] .fft{position:absolute;inset:auto 0 0;z-index:1;padding:0 18px 20px;color:#FFF8EC}[data-food="3"] .fft h3{font-size:min(21vw,92px);line-height:.86;margin-left:-3px}[data-food="3"] .fft p{font-size:18px;line-height:1.3;margin-top:12px}[data-food="3"] .fft b{display:inline-block;background:#F5CE5A;color:#0F2A1B;border-radius:99px;padding:8px 13px;font-weight:700;line-height:1;margin-right:6px}[data-food="3"] .fft span{display:block;margin-top:9px}
+[data-food="3"] .fcap{display:flex;position:absolute;left:18px;right:18px;top:16px;gap:6px;z-index:3}[data-food="3"] .fcap i{flex:1;height:4px;border-radius:9px;background:rgba(255,248,236,.4);transition:background .3s}[data-food="3"] .fcap i.o{background:#FFF8EC}
+/* 4. big words */
+[data-food="4"] .fdn h2{font-size:7vw}
+[data-food="4"] .fcs{display:flex;flex-direction:column;padding:6px 14px 0}
+[data-food="4"] .fcd,[data-food="4"] .fcd:nth-child(even){position:relative;flex:1 1 0!important;min-height:0;width:auto;display:flex;flex-direction:column;justify-content:center;border-top:2px solid var(--mt);transition:flex-grow .6s cubic-bezier(.3,.8,.25,1)}[data-food="4"] .op{flex-grow:1.9!important}
+[data-food="4"] .fft{padding:0;position:relative;z-index:1}[data-food="4"] .fft h3{font-size:min(16.6vw,11svh);line-height:.9;color:var(--m);-webkit-text-stroke:3.5px var(--mt);paint-order:stroke fill;transition:color .3s}[data-food="4"] .op h3{color:var(--mt)}
+[data-food="4"] .fft p{display:grid;grid-template-rows:0fr;width:60%;font-size:15.5px;line-height:1.25;opacity:0;height:0;transition:opacity .3s,height .5s}[data-food="4"] .fft span{display:none}[data-food="4"] .op p{opacity:1;height:22px}[data-food="4"] .fft p b::before{content:"with "}
+[data-food="4"] .fph{position:absolute;flex:none;right:2px;top:50%;width:35vw;height:min(37vw,19svh);aspect-ratio:auto;border-radius:16px;z-index:2;translate:0 -50%;rotate:5deg;scale:0;opacity:0;transition:scale .5s cubic-bezier(.3,1.5,.5,1),opacity .2s;box-shadow:0 10px 22px rgba(15,42,27,.3)}[data-food="4"] .op{z-index:3}[data-food="4"] .op .fph{scale:1;opacity:1}[data-food="4"] .fcd:nth-child(even) .fph{rotate:-5deg}
+}
+@media(max-width:760px){
+body.v-b:not([data-food="2"]) .fcd.juicy,body.v-b:not([data-food="2"]) .fcd.hazy{background:none;color:inherit}
+body.v-b[data-food="2"] .fcd.juicy,body.v-b[data-food="2"] .fcd.hazy{background:#FFFDF6;color:#0F2A1B}
+[data-food="3"] .fft{opacity:0;transition:opacity .15s}[data-food="3"] .op .fft{opacity:1;transition:opacity .4s .3s}
+}
+/* 5 to 7: more in the spirit of 1 and 2 */
+@media(max-width:760px){
+:is([data-food="5"],[data-food="6"]) .fdn{padding-top:72px;padding-bottom:78px}:is([data-food="5"],[data-food="6"]) .fdn h2{text-align:center}
+:is([data-food="5"],[data-food="6"]) .fcap{display:block;position:absolute;left:0;right:0;bottom:0;text-align:center;transition:opacity .25s,translate .35s;color:var(--mt)}
+/* 5. spin the bottle, with the tilted photos */
+[data-food="5"] .fcd,[data-food="5"] .fcd:nth-child(even){position:absolute!important;left:var(--x);top:var(--y);width:var(--d);height:var(--e);translate:-50% -50%;rotate:var(--r);display:flex;flex-direction:column;padding:6px 6px 0;border-radius:5px;box-shadow:0 10px 22px rgba(15,42,27,.28);transition:scale .5s cubic-bezier(.3,1.5,.5,1),rotate .5s,box-shadow .4s}
+body.v-b[data-food="5"] .fcd.juicy,body.v-b[data-food="5"] .fcd.hazy{background:#FFFDF6;color:#0F2A1B}
+[data-food="5"] .fcd:nth-child(1){--r:-7deg}[data-food="5"] .fcd:nth-child(2){--r:6deg}[data-food="5"] .fcd:nth-child(3){--r:5deg}[data-food="5"] .fcd:nth-child(4){--r:-6deg}
+[data-food="5"] .fph{flex:1;min-height:0;aspect-ratio:auto;border-radius:3px}[data-food="5"] .fft{padding:7px 3px 9px}[data-food="5"] .fft h3{font-size:21px}[data-food="5"] .fft p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-food="5"] .op{scale:1.2;rotate:0deg!important;z-index:2;box-shadow:0 18px 34px rgba(15,42,27,.42)}
+/* 6. the turning table: plates travel round the standing bottle, the front one is served */
+[data-food="6"] .fdn{z-index:auto}[data-food="6"] .fdn h2{position:relative;z-index:3}
+[data-food="6"] .ftb{position:absolute;left:50%;border-radius:50%;translate:-50% -50%;background:#FFF3DC;box-shadow:0 16px 0 -2px rgba(15,42,27,.16);z-index:0}
+[data-food="6"] .fcd,[data-food="6"] .fcd:nth-child(even){position:absolute!important;left:0;top:0;width:var(--d);height:var(--d);display:block;will-change:transform}
+[data-food="6"] .fph{position:absolute;inset:0;border-radius:50%;aspect-ratio:auto;border:6px solid #FFFDF6;box-shadow:0 10px 20px rgba(15,42,27,.35)}[data-food="6"] .fft{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[data-food="6"] .fcap{z-index:3}
+/* 7. photo pile: the top photo is tossed away and the next one is under it */
+[data-food="7"] .fcs{margin-top:6px}
+[data-food="7"] .fcd,[data-food="7"] .fcd:nth-child(even){position:absolute!important;inset:14px 34px 10px;display:flex;flex-direction:column;padding:10px 10px 0;border-radius:7px;box-shadow:0 12px 28px rgba(15,42,27,.3);transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+body.v-b[data-food="7"] .fcd.juicy,body.v-b[data-food="7"] .fcd.hazy{background:#FFFDF6;color:#0F2A1B}
+[data-food="7"] .fcd[data-p="0"]{z-index:4;transform:rotate(-2deg)}[data-food="7"] .fcd[data-p="1"]{z-index:3;transform:rotate(4deg) translate(5px,2px)}[data-food="7"] .fcd[data-p="2"]{z-index:2;transform:rotate(-6deg) translate(-5px,0)}[data-food="7"] .fcd[data-p="3"]{z-index:1;transform:rotate(8deg)}[data-food="7"] .fcd.fly{z-index:5;transform:translate(-118vw,-30px) rotate(-26deg);transition:transform .5s cubic-bezier(.5,0,.8,.6)}
+[data-food="7"] .fph{flex:1;min-height:0;aspect-ratio:auto;border-radius:4px}[data-food="7"] .fft{padding:12px 5px 14px}[data-food="7"] .fft h3{font-size:min(11vw,46px);line-height:.95}[data-food="7"] .fft p{font-size:16.5px;line-height:1.3;margin-top:5px}
+}
+@media(max-width:760px){[data-food="5"] .op{scale:1.13}[data-food="5"] .fcs{margin-top:16px}body.v-b[data-food="7"] .fft i{display:inline}}
+/* 8 to 10: built on number 5 */
+@media(max-width:760px){
+[data-food="8"] .fdn{padding-top:72px;padding-bottom:78px}[data-food="8"] .fdn h2{text-align:center}
+[data-food="8"] .fcap{display:block;position:absolute;left:0;right:0;bottom:0;text-align:center;transition:opacity .25s,translate .35s;color:var(--mt);z-index:6}
+:is([data-food="8"],[data-food="9"],[data-food="10"]) .fdn{z-index:auto}
+/* 8. spin the bottle, the winner comes to the middle, big */
+[data-food="8"] .fcd,[data-food="8"] .fcd:nth-child(even){position:absolute!important;left:var(--x);top:var(--y);width:var(--d);height:var(--e);translate:-50% -50%;rotate:var(--r);display:flex;flex-direction:column;padding:6px 6px 0;border-radius:5px;box-shadow:0 10px 22px rgba(15,42,27,.28);transition:scale .5s cubic-bezier(.3,1.5,.5,1),rotate .5s,box-shadow .4s}
+body.v-b[data-food="8"] .fcd.juicy,body.v-b[data-food="8"] .fcd.hazy{background:#FFFDF6;color:#0F2A1B}
+[data-food="8"] .fcd:nth-child(1){--r:-7deg}[data-food="8"] .fcd:nth-child(2){--r:6deg}[data-food="8"] .fcd:nth-child(3){--r:5deg}[data-food="8"] .fcd:nth-child(4){--r:-6deg}
+[data-food="8"] .fph{flex:1;min-height:0;aspect-ratio:auto;border-radius:3px}[data-food="8"] .fft{padding:7px 3px 9px}[data-food="8"] .fft h3{font-size:21px}[data-food="8"] .fft p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-food="8"] .op{scale:1.2;rotate:0deg!important;z-index:2;box-shadow:0 18px 34px rgba(15,42,27,.42)}
+[data-food="8"] .fcs{margin-top:12px}
+[data-food="8"] .fcd,[data-food="8"] .fcd:nth-child(even){transition:scale .55s cubic-bezier(.3,1.2,.5,1),rotate .5s,left .55s cubic-bezier(.3,.9,.3,1),top .55s cubic-bezier(.3,.9,.3,1),box-shadow .4s}
+[data-food="8"] .fcd.op{left:50%;top:var(--my);scale:1.95;rotate:-2deg!important;z-index:5}
+/* 9. the bottle wipes one dish away and leaves the next */
+[data-food="9"] .fdn{padding-top:72px;padding-bottom:0}
+[data-food="9"] .fcs{margin-top:54px;z-index:0;background:#0F2A1B}
+[data-food="9"] .fcd,[data-food="9"] .fcd:nth-child(even){position:absolute!important;inset:0;display:block;visibility:hidden}
+[data-food="9"] .fcd.op,[data-food="9"] .fcd.nx{visibility:visible}[data-food="9"] .fcd.nx{z-index:2}
+[data-food="9"] .fph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}[data-food="9"] .fcd::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(8,20,12,.9) 88%)}
+body.v-b[data-food="9"] .fcd .fft{position:absolute;inset:auto 0 0;z-index:1;padding:0 18px 92px;color:#FFF8EC}
+[data-food="9"] .fft h3{font-size:min(17vw,72px);line-height:.9;margin-left:-2px}[data-food="9"] .fft p{font-size:17px;line-height:1.35;margin-top:9px}[data-food="9"] .fft b{display:block;color:#F5CE5A;font-size:19px}[data-food="9"] .fft b::before{content:"with "}
+[data-food="9"] .fcap{display:flex;position:absolute;left:14px;right:14px;top:-50px;height:44px;justify-content:space-between}
+[data-food="9"] .fcap button{background:none;border:0;border-bottom:3px solid transparent;padding:0 2px;font-size:17px;font-weight:600;font-family:inherit;color:var(--mt);opacity:.62;transition:opacity .3s,border-color .3s}[data-food="9"] .fcap .o{opacity:1;border-color:var(--mt)}
+/* 10. moving grid: the bottle stands where the four photos meet and makes room for one at a time */
+[data-food="10"] .fdn{padding-top:72px;padding-bottom:80px}
+[data-food="10"] .fcs{margin:12px 12px 0;z-index:0}
+[data-food="10"] .fcd,[data-food="10"] .fcd:nth-child(even){position:absolute!important;display:block;border-radius:14px;overflow:hidden}
+[data-food="10"] .fph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}[data-food="10"] .fcd::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,20,12,.78),transparent 48%)}[data-food="10"] .fcd:nth-child(n+3)::after{background:linear-gradient(transparent 52%,rgba(8,20,12,.85))}
+body.v-b[data-food="10"] .fcd .fft{position:absolute;left:0;right:0;top:0;z-index:1;padding:13px 14px;color:#FFF8EC}body.v-b[data-food="10"] .fcd:nth-child(n+3) .fft{top:auto;bottom:0}[data-food="10"] .fcd:nth-child(even) .fft{text-align:right}
+[data-food="10"] .fft h3{font-size:22px;line-height:1;transition:font-size .6s}[data-food="10"] .op h3{font-size:38px}
+[data-food="10"] .fft p{font-size:16.5px;line-height:1.2;height:0;opacity:0;white-space:nowrap;transition:opacity .3s,height .6s}[data-food="10"] .op p{height:25px;padding-top:5px;opacity:1;transition-delay:.3s,0s}[data-food="10"] .fft b::before{content:"with "}[data-food="10"] .fft span{display:none}
+}
+@media(max-width:760px){body.fon[data-food="9"] .obr{background:#F5CE5A!important;color:#0F2A1B!important}}
