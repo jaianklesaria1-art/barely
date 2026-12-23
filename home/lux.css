@@ -1,0 +1,34 @@
+/* PREVIEW: premium colours on the same design. ?c=emerald, oxblood, olive, teal, cacao */
+body.v-b[data-pal=emerald]{--m:#F1EADB;--mt:#0D3B2E;--ms:#0D3B2E;--msr:13,59,46;--pill:#CDAF7A;--good:#E2D6BC;--fj:#1C5A47;--cta:#0D3B2E;--ctat:#F1EADB;--ac:#CDAF7A;--al:#E2D6BC;--jc:#1C5A47;--vc:#E2D6BC;--vt:#0D3B2E;--dg:#0D3B2E;--pp:#F1EADB;--cr:#F1EADB;--gr:#0D3B2E;--b1:#CDAF7A;--b2:#0D3B2E}
+body.v-b[data-pal=oxblood]{--m:#F3E9DA;--mt:#4A1420;--ms:#4A1420;--msr:74,20,32;--pill:#DDB892;--good:#EAD9C4;--fj:#17402F;--cta:#4A1420;--ctat:#F3E9DA;--ac:#DDB892;--al:#EAD9C4;--jc:#17402F;--vc:#EAD9C4;--vt:#4A1420;--dg:#4A1420;--pp:#F3E9DA;--cr:#F3E9DA;--gr:#4A1420;--b1:#DDB892;--b2:#4A1420}
+body.v-b[data-pal=olive]{--m:#EFE6D6;--mt:#2F3A22;--ms:#2F3A22;--msr:47,58,34;--pill:#C4B47C;--good:#DDD3B8;--fj:#5B1A2A;--cta:#2F3A22;--ctat:#EFE6D6;--ac:#C4B47C;--al:#DDD3B8;--jc:#5B1A2A;--vc:#DDD3B8;--vt:#2F3A22;--dg:#2F3A22;--pp:#EFE6D6;--cr:#EFE6D6;--gr:#2F3A22;--b1:#C4B47C;--b2:#2F3A22}
+body.v-b[data-pal=teal]{--m:#F4ECDD;--mt:#1B3B48;--ms:#1B3B48;--msr:27,59,72;--pill:#D3A24C;--good:#E4DAC5;--fj:#2C5767;--cta:#1B3B48;--ctat:#F4ECDD;--ac:#D3A24C;--al:#E4DAC5;--jc:#2C5767;--vc:#E4DAC5;--vt:#1B3B48;--dg:#1B3B48;--pp:#F4ECDD;--cr:#F4ECDD;--gr:#1B3B48;--b1:#D3A24C;--b2:#1B3B48}
+body.v-b[data-pal=cacao]{--m:#EFE4D2;--mt:#2E1C17;--ms:#2E1C17;--msr:46,28,23;--pill:#C99A66;--good:#DFCFB6;--fj:#1F4A37;--cta:#2E1C17;--ctat:#EFE4D2;--ac:#C99A66;--al:#DFCFB6;--jc:#1F4A37;--vc:#DFCFB6;--vt:#2E1C17;--dg:#2E1C17;--pp:#EFE4D2;--cr:#EFE4D2;--gr:#2E1C17;--b1:#C99A66;--b2:#2E1C17}
+body.v-b.lux main .shp{background:var(--ms);color:var(--m)}
+body.v-b.lux main .shp h2{color:var(--ac)}
+body.v-b.lux main .hero2 .pl.k{background:var(--ac);border-color:var(--ac);color:var(--ms)}
+body.v-b.lux main .c-hazy .pt{background:var(--ac)!important}
+body.v-b.lux main .c-hazy .pt svg{stroke:color-mix(in srgb,var(--ac) 88%,var(--ms))}
+body.v-b.lux main .c-hazy{--c:var(--ms)!important;--dk:var(--ms)!important;--on:var(--m)!important}
+body.v-b.lux main .c-juicy .pt{background:var(--jc)!important}
+body.v-b.lux main .c-juicy .pt svg{stroke:color-mix(in srgb,var(--jc) 86%,#fff)}
+body.v-b.lux main .c-juicy{--c:var(--m)!important;--dk:var(--m)!important;--on:var(--jc)!important}
+body.v-b.lux main .c-variety .pt{background:var(--vc)!important}
+body.v-b.lux main .c-variety .pt svg{stroke:color-mix(in srgb,var(--vc) 82%,var(--ac))}
+body.v-b.lux main .c-variety{--c:var(--vt)!important;--dk:var(--vt)!important;--on:var(--m)!important}
+body.v-b.lux main #box{background:var(--m)}
+body.v-b.lux main .t-bag{background:var(--ac);color:var(--ms)}
+body.v-b.lux main .t-size{background:var(--al);color:var(--ms)}
+body.v-b.lux main .t-size [aria-pressed=true]{background:var(--ms)!important;color:var(--m)!important;border-color:var(--ms)!important}
+body.v-b.lux main .t-hazy,.t-hazy .tq{background:color-mix(in srgb,var(--al) 55%,#fff)}
+body.v-b.lux main .t-juicy,.t-juicy .tq{background:var(--jc)}
+body.v-b.lux main .t-ret{background:var(--al);color:var(--ms)}
+body.v-b.lux main .t-ret .pc{color:var(--ms)}
+body.v-b.lux main .t-ret .ab4{background:var(--ms)!important;color:var(--m)!important}
+body.v-b.lux main .t-buy{background:var(--ms);color:var(--m)}
+body.v-b.lux main .t-buy [data-m][aria-pressed=true]{background:var(--m)!important;color:var(--ms)!important;border-color:var(--m)!important}
+body.v-b.lux main .t-buy .ab2{background:var(--ac)!important;color:var(--ms)!important}
+body.v-b.lux main .fqq{background-color:var(--ms)!important;color:var(--m)}
+body.v-b.lux main .fqq h2,.fqq a{color:var(--ac)}
+body.v-b.lux .nv.on{background:var(--m);color:var(--ms)}body.v-b.lux .obr.lt{background:var(--ac);color:var(--ms)}body.v-b.lux .cart{--ink:var(--ms);color:var(--ms)}body.page.v-b.lux .cart .dw-go{background:var(--ac);color:var(--ms)}
+@media(max-width:760px){body.v-b.lux main .tabs3 [aria-pressed=true]{background:var(--m);color:var(--ms)}body.v-b.lux .mm{background:var(--ms)}body.v-b.lux .mm a:last-child{background:var(--ac);color:var(--ms)}body.v-b.lux.mo .nv,body.v-b.lux.mo .nv.on{background:transparent;color:var(--m)}}

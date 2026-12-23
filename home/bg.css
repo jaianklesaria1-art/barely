@@ -1,0 +1,27 @@
+/* PREVIEW: backgrounds. ?bg=1..6, 7 is 1 + 2 + 6 together */
+body.v-b.lux[data-bg~="1"] main .cmp,body.v-b.lux[data-bg~="1"] main .rol,body.v-b.lux[data-bg~="1"] main #box,body.v-b.lux[data-bg~="1"] .lbl:not(.dim) .pin{background-image:url(bg/paper-d.webp);background-size:300px}
+body.v-b.lux[data-bg~="1"] main .t-bag,body.v-b.lux[data-bg~="1"] main .t-size,body.v-b.lux[data-bg~="1"] main .t-ret,body.v-b.lux[data-bg~="1"] main .t-hazy{background-image:url(bg/paper-d.webp);background-size:300px}
+body.v-b.lux[data-bg~="1"] main .shp,body.v-b.lux[data-bg~="1"] main .fqq,body.v-b.lux[data-bg~="1"] .lbl.dim .pin{background-image:url(bg/paper-l.webp);background-size:300px}
+body.v-b.lux[data-bg~="2"] main .shp{background-image:radial-gradient(75% 62% at 50% 52%,color-mix(in srgb,var(--jc) 70%,#fff 8%),transparent 100%)}
+body.v-b.lux[data-bg~="2"] main .fqq{background-image:radial-gradient(90% 60% at 20% 0%,color-mix(in srgb,var(--jc) 70%,#fff 8%),transparent 100%)}
+body.v-b.lux[data-bg~="2"] .lbl.dim .pin{background-image:radial-gradient(90% 55% at 50% 60%,color-mix(in srgb,var(--jc) 70%,#fff 8%),transparent 100%)}
+body.v-b.lux[data-bg~="2"] .lbl:not(.dim) .pin{background-image:radial-gradient(70% 55% at 50% 55%,#fff,transparent 100%)}
+body.v-b.lux[data-bg~="2"] main .cmp,body.v-b.lux[data-bg~="2"] main #box{background-image:radial-gradient(80% 60% at 50% 40%,#fffaf0,transparent 100%)}
+body.v-b.lux[data-bg~="3"] main .cmp,body.v-b.lux[data-bg~="3"] main .rol,body.v-b.lux[data-bg~="3"] main #box,body.v-b.lux[data-bg~="3"] .lbl:not(.dim) .pin{background-image:url(bg/hop-d.webp);background-size:460px}
+body.v-b.lux[data-bg~="3"] main .shp,body.v-b.lux[data-bg~="3"] main .fqq,body.v-b.lux[data-bg~="3"] .lbl.dim .pin{background-image:url(bg/hop-l.webp);background-size:460px}
+body.v-b.lux[data-bg~="4"] main .shp{background-image:linear-gradient(color-mix(in srgb,var(--ms) 38%,transparent),color-mix(in srgb,var(--ms) 80%,transparent)),url(bg/bar.webp);background-size:cover;background-position:50% 12%}
+body.v-b.lux[data-bg~="4"] main .fqq{background-image:linear-gradient(color-mix(in srgb,var(--ms) 38%,transparent),color-mix(in srgb,var(--ms) 80%,transparent)),url(bg/brew.webp);background-size:cover;background-position:50% 60%}
+body.v-b.lux[data-bg~="5"] main .shp::after{content:"";position:absolute;left:0;right:0;top:100%;height:24svh;pointer-events:none;background:linear-gradient(var(--ms),color-mix(in oklab,var(--ms) 62%,var(--m)) 38%,color-mix(in oklab,var(--ms) 18%,var(--m)) 74%,var(--m))}
+body.v-b.lux[data-bg~="5"] main .cmp{padding-top:25svh}
+body.v-b.lux[data-bg~="5"] main .fqq{padding-top:24svh;background:linear-gradient(var(--m),color-mix(in oklab,var(--ms) 18%,var(--m)) 6svh,color-mix(in oklab,var(--ms) 62%,var(--m)) 14svh,var(--ms) 23svh)!important}
+body.v-b.lux[data-bg~="6"] main .pt svg{display:none}
+body.v-b.lux[data-bg~="6"] main .c-hazy .pt{background:radial-gradient(75% 55% at 50% 38%,color-mix(in srgb,var(--ac) 72%,#fff),var(--ac) 100%)!important}
+body.v-b.lux[data-bg~="6"] main .c-juicy .pt{background:radial-gradient(75% 55% at 50% 38%,color-mix(in srgb,var(--jc) 72%,#fff),var(--jc) 100%)!important}
+body.v-b.lux[data-bg~="6"] main .c-variety .pt{background:radial-gradient(75% 55% at 50% 38%,color-mix(in srgb,var(--vc) 72%,#fff),var(--vc) 100%)!important}
+body.v-b.lux[data-bg~="1"][data-bg~="2"] main .shp{background-image:url(bg/paper-l.webp),radial-gradient(75% 62% at 50% 52%,color-mix(in srgb,var(--jc) 70%,#fff 8%),transparent 100%);background-size:300px,auto}
+body.v-b.lux[data-bg~="1"][data-bg~="2"] main .fqq{background-image:url(bg/paper-l.webp),radial-gradient(90% 60% at 20% 0%,color-mix(in srgb,var(--jc) 70%,#fff 8%),transparent 100%);background-size:300px,auto}
+body.v-b.lux[data-bg~="1"][data-bg~="2"] .lbl.dim .pin{background-image:url(bg/paper-l.webp),radial-gradient(90% 55% at 50% 60%,color-mix(in srgb,var(--jc) 70%,#fff 8%),transparent 100%);background-size:300px,auto}
+body.v-b.lux[data-bg~="1"][data-bg~="2"] .lbl:not(.dim) .pin{background-image:url(bg/paper-d.webp),radial-gradient(70% 55% at 50% 55%,#fff,transparent 100%);background-size:300px,auto}
+body.v-b.lux[data-bg~="1"][data-bg~="2"] main .cmp,body.v-b.lux[data-bg~="1"][data-bg~="2"] main #box{background-image:url(bg/paper-d.webp),radial-gradient(80% 60% at 50% 40%,#fffaf0,transparent 100%);background-size:300px,auto}
+.bgs{position:fixed;left:62px;top:50%;translate:0 -50%;z-index:45;display:grid;gap:4px;padding:6px;border-radius:99px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.3)}.bgs button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;text-align:center;font:700 15px/30px "Inter Tight",sans-serif;color:#222}.bgs [aria-pressed=true]{background:#222;color:#fff}.bgs button:focus-visible{outline:3px solid #000}
+@media(max-width:760px){.bgs{left:auto;right:10px;top:108px;translate:none;grid-auto-flow:column;padding:4px;gap:2px}.bgs button{width:27px;height:27px;line-height:27px}}
