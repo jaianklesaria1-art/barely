@@ -18,5 +18,6 @@ Notes
 
 - `home/build.py` and `home/more.py` make `index.html` and `home-b.html`. They need the full design folder, which is not all in this repo.
 - Food section on the phone: number 5 is the default. Compare others with `index.html?food=1` to `?food=10`.
+- Green and white colour pairings to compare: `index.html?c=lime`, `?c=honey`, `?c=pink`, `?c=mint`. `open.html` is a test page for the opening bottle and takes the same `?c=`.
 - The colour dots are a preview tool and will be removed once the colour is chosen.
 - Ordering and payment need the separate order server.

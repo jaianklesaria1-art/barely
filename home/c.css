@@ -102,3 +102,5 @@ body.v-b[data-pal=cream]{--m:#FFF3DC;--mt:#0F2A1B;--ms:#123A22;--msr:18,58,34;--
 @media(max-width:760px){.pals{left:auto;right:10px;top:66px;translate:none;grid-auto-flow:column;padding:5px;gap:5px}.pals button{width:26px;height:26px}}
 /* the bottle always passes behind the photos and shows only in the gap between the two rows */
 .grw{position:relative;z-index:2}
+/* held to the screen while it takes over from the label bottle, so the two never show side by side */
+.mvr.fx{position:fixed;inset:0 0 auto;height:100svh;pointer-events:none}

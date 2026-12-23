@@ -70,3 +70,7 @@
 @media(max-width:340px){.k{font-size:13.5px}}
 @media(max-width:760px){.v-b .lbl:not(.still){height:410svh}}
 @media(max-width:760px) and (max-height:620px){.v-b .fdn{min-height:0;padding-top:calc(66px + 15svh)}}
+/* calmer bottle: more room for the label zoom, and a shadow the phone does not have to redraw every frame */
+@media(max-width:760px){.v-b .lbl:not(.still){height:490svh}
+ .v-b .lb{filter:none}.v-b .lb::before,.v-b .lb::after{content:"";position:absolute;z-index:-1;box-shadow:calc(var(--len)*.045) 0 calc(var(--len)*.05) rgba(20,16,0,.42)}
+ .v-b .lb::before{left:9%;right:9%;top:42%;bottom:1.5%;border-radius:12px}.v-b .lb::after{left:36%;right:36%;top:3%;bottom:56%;border-radius:8px}.v-b .lb canvas{position:relative;display:block}}

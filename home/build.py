@@ -33,7 +33,7 @@ for v,s in (('a',A),('b',B)):
     open(f'home-{v}.html','w',encoding='utf-8',newline='\n').write(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Barely home, version {v.upper()}</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?{FONT[v]}family=Inter+Tight:wght@400;500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/shop.css"><link rel="stylesheet" href="like/l.css"><link rel="stylesheet" href="pop/p.css"><link rel="stylesheet" href="mix/m.css"><link rel="stylesheet" href="home/h.css"><link rel="stylesheet" href="home/{v}.css">{'<link rel="stylesheet" href="mix/label.css"><link rel="stylesheet" href="home/c.css"><link rel="stylesheet" href="home/phone.css"><link rel="stylesheet" href="home/food.css">' if v=="b" else ""}</head>
+<link rel="stylesheet" href="css/shop.css"><link rel="stylesheet" href="like/l.css"><link rel="stylesheet" href="pop/p.css"><link rel="stylesheet" href="mix/m.css"><link rel="stylesheet" href="home/h.css"><link rel="stylesheet" href="home/{v}.css">{'<link rel="stylesheet" href="mix/label.css"><link rel="stylesheet" href="home/c.css"><link rel="stylesheet" href="home/phone.css"><link rel="stylesheet" href="home/food.css"><link rel="stylesheet" href="home/pairs.css">' if v=="b" else ""}</head>
 <body class="page v-{v}" data-beer="hazy" data-top="66">
 {HERO if v=='a' else HB}
 {s}{MORE if v=='b' else ''}</main><a class="obr" href="#shop">Order now</a>

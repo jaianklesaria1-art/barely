@@ -9,8 +9,8 @@ if(k==='1'||k==='5'||k==='8'){const Q=k!=='1';let A=[],raf=0;const F={slot:sl,le
   A=P.map(([x,y])=>Math.atan2(y,x)*180/Math.PI);fc.style.setProperty('--my',h/2+'px');ds.forEach((g,j)=>{g.style.setProperty('--d',d+'px');g.style.setProperty('--e',e+'px');g.style.setProperty('--x',w/2+P[j][0]+'px');g.style.setProperty('--y',h/2+P[j][1]+'px')});
   sl.style.cssText=`left:${w/2-1}px;top:${h/2-1}px;width:2px;height:2px`;F.len=Q?Math.min(w*.58,2*Math.hypot(dx-d/2,dy-e/2)-4):Math.min(w*.62,2*(Math.hypot(dx,dy)-d*.62)-6)};
  lay();new ResizeObserver(lay).observe(fc);const seq=[1,2,0,3];let s=-1;
- const turn=()=>{s=(s+1)%4;const n=seq[s],a=F.rot,b=a+360+(((A[n]-a)%360)+360)%360,t0=performance.now(),T=1500;ds.forEach(d=>d.classList.remove('op'));cap.classList.add('no');
-  const f=q=>{const t=Math.min(1,(q-t0)/T);F.rot=a+(b-a)*(1-(1-t)**3);if(t<1&&on)raf=requestAnimationFrame(f);else if(on){op(n);say(n);tm=setTimeout(turn,k==='8'?1900:1500)}};raf=requestAnimationFrame(f)};
+ const turn=()=>{s=(s+1)%4;const n=seq[s],a=F.rot,g=(((A[n]-a)%360)+360)%360,b=a+g+(g<170?360:0),t0=performance.now(),T=2300;ds.forEach(d=>d.classList.remove('op'));cap.classList.add('no');
+  const f=q=>{const t=Math.min(1,(q-t0)/T);F.rot=a+(b-a)*t*t*t*(t*(t*6-15)+10);if(t<1&&on)raf=requestAnimationFrame(f);else if(on){op(n);say(n);tm=setTimeout(turn,k==='8'?1900:1500)}};raf=requestAnimationFrame(f)};
  start=()=>{if(calm){F.rot=A[1];op(1);say(1)}else turn()};stop=()=>{clearTimeout(tm);cancelAnimationFrame(raf)}}
 else if(k==='2'){const F={slot:sl,len:0,rot:-4};const lay=()=>{if(!ph()){window.FOOD=null;return}window.FOOD=F;const a=ds[0],b=ds[2],y=(a.offsetTop+a.offsetHeight+b.offsetTop)/2+4;sl.style.cssText=`left:50%;top:${y}px;width:2px;height:2px`;F.len=Math.min(innerWidth*.72,(b.offsetTop-a.offsetTop-a.offsetHeight)*3.1)};lay();new ResizeObserver(lay).observe(fc);start=()=>fc.classList.add('in2');if(calm)start()}
 else if(k==='6'){const F={slot:sl,len:200,rot:-90},tb=document.createElement('div');tb.className='ftb';fc.prepend(tb);let w,h,d,a0=0,raf=0;
@@ -37,5 +37,5 @@ else if(k==='10'){const F={slot:sl,len:200,rot:-104};let w=0,h=0,u=.64,v=.6;cons
 else if(k==='7'){let o=[0,1,2,3];const put=()=>o.forEach((j,p)=>ds[j].dataset.p=p);put();
  const toss=()=>{const j=o[0];ds[j].classList.add('fly');setTimeout(()=>{o=[...o.slice(1),j];put()},170);setTimeout(()=>{const e=ds[j];e.style.transition='none';e.classList.remove('fly');void e.offsetWidth;e.style.transition=''},560);tm=setTimeout(toss,2300)};if(!calm)start=()=>tm=setTimeout(toss,1700)}
 else{if(k==='3')cap.innerHTML='<i></i><i></i><i></i><i></i>';const go=n=>{op(n);if(k==='3')$$('i',cap).forEach((e,j)=>e.classList.toggle('o',j===n))};go(0);if(!calm)start=()=>{tm=setTimeout(function f(){go((i+1)%4);tm=setTimeout(f,k==='3'?2600:2000)},k==='3'?2400:1800)}}
-new IntersectionObserver(e=>{const v=e[e.length-1].intersectionRatio>=.6;if(v===on||!ph())return;on=v;document.body.classList.toggle('fon',v);stop();if(v)start()},{threshold:[0,.6]}).observe(fd);
+new IntersectionObserver(e=>{const v=e[e.length-1].intersectionRatio>=(on?.6:.72);if(v===on||!ph())return;on=v;document.body.classList.toggle('fon',v);stop();if(v)start()},{threshold:[0,.6,.72]}).observe(fd);
 })();

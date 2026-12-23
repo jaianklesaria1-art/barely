@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Barely, the bottle opens</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80,900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="home/pairs.css">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Inter Tight",sans-serif;background:#fff;color:var(--mt)}
+.opn{--h:min(76svh,820px);--w:calc(var(--h)*.2647);position:relative;height:100svh;min-height:540px;overflow:clip;background:#fff}
+.opn h2{position:absolute;left:clamp(16px,5vw,84px);top:clamp(24px,8svh,80px);z-index:2;font:900 clamp(46px,6.6vw,112px)/.88 Archivo,sans-serif;font-stretch:80%;letter-spacing:-.04em}
+.gw{position:absolute;left:50%;top:56%;width:calc(var(--h)*1.25);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,var(--ac) 0,var(--ac) 28%,transparent 100%);scale:.55;opacity:0;transition:scale 1.3s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.bo{position:absolute;left:50%;bottom:5svh;height:var(--h);width:var(--w);margin-left:calc(var(--w)/-2);rotate:9deg;translate:0 7%;transform-origin:50% 90%;transition:rotate 1s cubic-bezier(.3,1.2,.4,1),translate 1s cubic-bezier(.2,.8,.2,1)}
+.bo::before{content:"";position:absolute;left:4%;right:-60%;bottom:-.6%;height:3.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,40,22,.42),transparent);transform-origin:0 50%}
+.bo img{position:absolute;display:block}.bo .b{inset:0;width:100%;height:100%}.bo .c{left:26.7%;top:0;width:46.85%;transition:transform .8s cubic-bezier(.2,1.25,.35,1)}
+.fz i{position:absolute;left:50%;top:1%;width:var(--s);aspect-ratio:1;border-radius:50%;background:var(--ac);border:1.5px solid var(--mt);opacity:0}
+.opn ul{list-style:none;padding:0}
+.opn li{position:absolute;top:calc(41% + var(--i)*18%);width:calc(50% - var(--w)/2 - 3.4vw);opacity:0;transition:opacity .5s calc(.95s + var(--i)*.22s)}
+.opn li.l{left:clamp(14px,8vw,150px);width:calc(50% - var(--w)/2 - clamp(14px,8vw,150px) - 1.6vw)}.opn li.r{right:clamp(14px,8vw,150px);width:calc(50% - var(--w)/2 - clamp(14px,8vw,150px) - 1.6vw)}
+.opn li b{display:block;font:900 clamp(20px,2vw,34px)/1 Archivo,sans-serif;font-stretch:80%;letter-spacing:-.02em}.opn li span{display:block;font-size:clamp(14.5px,1.15vw,19px);line-height:1.25;margin-top:5px}
+.opn li::before{content:"";position:absolute;top:-14px;height:2px;width:100%;background:var(--mt);transform:scaleX(0);transition:transform .7s calc(.75s + var(--i)*.22s) cubic-bezier(.3,.7,.2,1)}.l::before{right:0;transform-origin:100% 0}.r::before{left:0;transform-origin:0 0}
+.opn li::after{content:"";position:absolute;top:-19px;width:12px;height:12px;border-radius:50%;background:var(--ac);border:2px solid var(--mt);scale:0;transition:scale .4s calc(.65s + var(--i)*.22s) cubic-bezier(.3,1.7,.5,1)}.l::after{right:-6px}.r::after{left:-6px}.opn li{opacity:1}.opn li b,.opn li span{opacity:0;translate:0 8px;transition:opacity .5s calc(1.05s + var(--i)*.22s),translate .5s calc(1.05s + var(--i)*.22s)}
+.go .gw{scale:1;opacity:.95}.go .bo{rotate:0deg;translate:0}.go .c{transform:translateY(-190%) rotate(-11deg);transition-delay:.55s}.go li::before{transform:none}.go li::after{scale:1}.go li b,.go li span{opacity:1;translate:0}
+.go .fz i{animation:fz 1.5s calc(.6s + var(--d)) ease-out both}@keyframes fz{0%{opacity:0;transform:translate(-50%,0) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(var(--h)*-.17)) scale(1)}}
+@media(max-width:760px){.opn{--h:min(70svh,600px,142vw)}.opn h2{font-size:19vw;top:20px}.opn h2 br{display:none}.opn h2{font-size:13.2vw;white-space:nowrap}.gw{width:118vw}.bo{bottom:max(18px,4svh)}
+.opn li,.opn li.l,.opn li.r{width:calc(50% - var(--w)/2 - 8px)}.opn li.l{left:12px}.opn li.r{right:4px;padding-left:4px}.opn li{top:calc(36% + var(--i)*19%)}.opn li b{font-size:min(4.7vw,20px)}.opn li span{font-size:14px}.opn li.l::after{right:-3px}.opn li.r{right:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body data-pal="lime">
+<section class="opn" aria-label="What is in the bottle"><h2>Nothing<br> to hide.</h2><div class="gw"></div><ul><li class="l" style="--i:0"><b>85 calories</b><span>in a 330 ml bottle</span></li><li class="l" style="--i:1"><b>0 g sugar</b><span>none in it, none added</span></li><li class="l" style="--i:2"><b>Under 0.5%</b><span>alcohol</span></li><li class="r" style="--i:0"><b>Real hops</b><span>and a real ferment</span></li><li class="r" style="--i:1"><b>No added preservatives</b><span>so keep it in the fridge</span></li><li class="r" style="--i:2"><b>Brewed in Pune</b><span>delivered in Pune</span></li></ul>
+<div class="bo"><img class="b" src="mix/img/open-hazy.webp" alt="An open bottle of Hazy Wit"><div class="fz"><i style="--s:9px;--x:-34px;--d:0s"></i><i style="--s:6px;--x:18px;--d:0.05s"></i><i style="--s:12px;--x:30px;--d:0.12s"></i><i style="--s:7px;--x:-12px;--d:0.18s"></i><i style="--s:5px;--x:44px;--d:0.22s"></i><i style="--s:10px;--x:-50px;--d:0.26s"></i><i style="--s:6px;--x:4px;--d:0.32s"></i></div><img class="c" src="mix/img/cap.webp" alt=""></div></section>
+<script>const q=new URLSearchParams(location.search).get('c');if(['lime','honey','pink','mint'].includes(q))document.body.dataset.pal=q;const s=document.querySelector('.opn');
+/* opens when you reach it, closes when you leave. Nothing to scroll through */
+new IntersectionObserver(e=>s.classList.toggle('go',e[e.length-1].intersectionRatio>=.55),{threshold:[0,.55]}).observe(s)</script></body></html>

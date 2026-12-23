@@ -2,28 +2,28 @@
 (()=>{const {$,$$,calm,G,ph,cl}=L;
 /* 3. words roll past the bottle, which turns */
 const rol=$('.rol'),stk=$('.stk'),mvr=$('.mvr'),fdn=$('.fdn'),fcs=$('.fcs'),gal=$('.gal'),ggp=$('.ggp'),grw=$$('.grw');
-let spin=0;
+let spin=0,turns=0;
 Promise.all(['hazy'].map(k=>L.turn($(`.l-${k} canvas`),k))).then(d=>{const f=()=>{
- const q=rol.getBoundingClientRect(),H=innerHeight,W=innerWidth;
+ const q=rol.getBoundingClientRect(),W=innerWidth,m=ph(),H=m?stk.offsetHeight:innerHeight,lg=L.lag(); /* phone: the height that does not change when the address bar hides */
  /* while the label section is still pinned, this bottle waits in the middle of the screen, on top of the label's own bottle */
- if(!calm){const up=Math.max(0,q.top),v=cl((stk.offsetHeight*.88-q.top)/(H*.06));stk.style.transform=up?`translateY(${-up.toFixed(1)}px)`:'';mvr.style.opacity=v}
+ if(!calm){const v=cl((stk.offsetHeight*.88-q.top-lg)/(H*.06));mvr.classList.toggle('fx',q.top>-H*.3);mvr.style.opacity=v}
  if(q.top>H||q.bottom<0)return;
- const m=ph(),t=L.ez(cl((H*.98-fdn.getBoundingClientRect().top)/(H*.6))),len=$('.lb').offsetHeight;
- const a=calm?0:(1-Math.cos(cl((stk.offsetHeight*.88-q.top)/(H*1.48))*Math.PI*2))/2*145*(1-t);
+ const t=L.ez(cl((H*(m?1.04:.98)-fdn.getBoundingClientRect().top-lg)/(H*(m?.8:.6)))),len=$('.lb').offsetHeight;
+ const a=calm?0:(1-Math.cos(cl((stk.offsetHeight*.88-q.top-lg)/(H*1.48))*Math.PI*2))/2*(m?80:145)*(1-t);
  /* laptop: the bottle stands up between the photos. Phone: it moves to the top, half of it showing */
  /* s: the gallery is coming up, so the bottle tips over again and rolls along the gap between the photos */
- const gt=gal.getBoundingClientRect().top,s=L.ez(cl((H*.95-gt)/(H*.8))),kr=stk.getBoundingClientRect(),pr=ggp.getBoundingClientRect(),gy=pr.top+pr.height/2-kr.top-kr.height/2,S1=Math.min(H*.7,W*.48)/len,S2=Math.min(W*(m?.72:.48)/len,ggp.offsetHeight*.8/(len*.263)),r=calm?.5:cl((H-gt)/(H*1.05));
+ const gt=gal.getBoundingClientRect().top,s=L.ez(cl((H*.95-gt-lg)/(H*.8))),kr=stk.getBoundingClientRect(),pr=ggp.getBoundingClientRect(),gy=pr.top+pr.height/2-kr.top-kr.height/2,S1=Math.min(H*.7,W*.48)/len,S2=Math.min(W*(m?.72:.48)/len,ggp.offsetHeight*.8/(len*.263)),r=calm?.5:cl((H-gt-lg)/(H*1.05));
  const mix=(u,v,k)=>u+(v-u)*k,a2=a+(calm?0:(1-Math.cos(spin*Math.PI/180))/2*139*t),gx=(calm?0:(.5-r)*W*.25)*s;
  if(m){let X=(W*.94-W/2-len/2)*t,Y=(72+Math.min(W*.32,H*.17)/2-H/2)*t,c0=1,rt=0;const fo=window.FOOD; /* FOOD: the food design can give the bottle its own place, size and direction */
-  if(fo){const q=fo.slot.getBoundingClientRect();X=(q.left+q.width/2-W/2)*t;Y=(q.top+q.height/2-kr.top-kr.height/2)*t;c0=mix(1,fo.len/len,t);rt=(((fo.rot+180)%360+360)%360-180)*t*(1-s)}
+  if(fo){const q=fo.slot.getBoundingClientRect();X=(q.left+q.width/2-W/2)*t;Y=(q.top+q.height/2-kr.top-kr.height/2)*t;c0=mix(1,fo.len/len,t);const k=t*(1-s);if(k>.999)turns=Math.round(fo.rot/360)*360;rt=(fo.rot-turns)*k}
   mvr.style.transform=`translate(${(mix(X,0,s)+gx).toFixed(1)}px,${mix(Y,gy,s).toFixed(1)}px) rotate(${rt.toFixed(2)}deg) scale(${mix(c0,S2,s).toFixed(4)})`}
  else if(s>0)mvr.style.transform=`translate(${gx.toFixed(1)}px,${mix(33,gy,s).toFixed(1)}px) rotate(${(-90-90*s).toFixed(2)}deg) scale(${mix(S1,S2,s).toFixed(4)})`;
  else mvr.style.transform=`translate(0,${(33*t).toFixed(1)}px) rotate(${(-90*t).toFixed(2)}deg) scale(${(1+(Math.min(H*.7,W*.48)/len-1)*t).toFixed(4)})`;
  d[0](a2)};
- L.onscroll(f);
+ L.soft(f);
  if(calm)return;
  /* beside the food and in the gallery the bottle never stands still: it keeps rolling between front and back, and scrolling or swiping rolls it faster */
- let on=false,l=0,x0=fcs.scrollLeft,y0=scrollY;const go=n=>{if(!on)return;if(fdn.getBoundingClientRect().top<innerHeight*.36){spin=(spin+Math.min(50,n-(l||n))*.05+Math.min(12,Math.abs(scrollY-y0)*.12))%360;f()}y0=scrollY;l=n;requestAnimationFrame(go)};
+ let on=false,l=0,x0=fcs.scrollLeft,y0=scrollY;const go=n=>{if(!on)return;if(fdn.getBoundingClientRect().top<innerHeight*.36){spin=(spin+Math.min(50,n-(l||n))*(ph()?.036:.05)+(ph()?Math.min(.9,Math.abs(scrollY-y0)*.02):Math.min(12,Math.abs(scrollY-y0)*.12)))%360;f()}y0=scrollY;l=n;requestAnimationFrame(go)};
  fcs.addEventListener('scroll',()=>{const x=fcs.scrollLeft;spin=(spin+Math.abs(x-x0)*.3)%360;x0=x},{passive:true});
  const io2=new IntersectionObserver(()=>{const w=[fdn,gal].some(q=>{const r=q.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});if(w!==on){on=w;l=0;if(on)requestAnimationFrame(go)}});io2.observe(fdn);io2.observe(gal)});
 if(G&&!calm)$$('.r1 p').forEach(p=>{if(p.matches('.so'))G.fromTo(p,{x:(p.closest('.rv')?-1:1)*(ph()?14:90)},{x:0,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'center center',scrub:.5}})});
