@@ -1,0 +1,10 @@
+/* PREVIEW: page background options on emerald. ?pg=white, sage, foam, light, now. Delete the unused ones once picked */
+body.v-b.lux[data-pg=white],body.v-b.lux[data-pg=light]{--m:#FFFFFF;--pp:#FFFFFF;--cr:#FFFFFF;--ctat:#FFFFFF;--vc:#ECE7DA;--al:#ECE7DA}
+body.v-b.lux[data-pg=sage]{--m:#DFE8DA;--pp:#DFE8DA;--cr:#DFE8DA;--ctat:#F4F8F1;--vc:#F4F8F1;--al:#F4F8F1}
+body.v-b.lux[data-pg=foam]{--m:#FFF8E3;--pp:#FFF8E3;--cr:#FFF8E3;--ctat:#FFF8E3;--vc:#F6E6BC;--al:#F6E6BC}
+body.v-b.lux[data-pg=light] main .shp{background:#fff;color:var(--ms)}
+body.v-b.lux[data-pg=light] main .shp h2{color:var(--ms)}
+.pgs{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:60;display:flex;gap:4px;padding:5px;border-radius:99px;background:#222;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.pgs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;font:600 15px/1 "Inter Tight",sans-serif;color:#fff;white-space:nowrap}
+.pgs [aria-pressed=true]{background:#fff;color:#222}.pgs button:focus-visible{outline:3px solid #CDAF7A}
+@media(max-width:760px){.pgs{bottom:auto;top:74px;padding:3px;gap:0}.pgs button{padding:8px 10px;font-size:14px}}

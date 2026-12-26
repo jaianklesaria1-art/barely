@@ -110,4 +110,8 @@
 !/home/bg/*.webp
 
 !/home/find.css
+!/home/bars/
+!/home/bars/*.webp
+!/home/pg.css
+!/home/bounce.css
 !/img/at-*.webp
