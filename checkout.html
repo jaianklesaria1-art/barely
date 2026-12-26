@@ -78,7 +78,7 @@
           <div class="hold" id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="holdT">We&rsquo;re holding your bottles for <b>15:00</b> while you pay.</span></div>
           <div class="payfail" id="payFail" role="alert">Your payment didn&rsquo;t go through and nothing was charged. Your bottles are still held, so you can try again.</div>
           <dl class="review" id="review"></dl>
-          <label class="chk"><input type="checkbox" id="optin"><span>Send me new brews and offers. <span style="color:var(--muted)">You can stop these any time.</span></span></label>
+          <p class="hint" id="waLine" style="font-size:15px;color:inherit;text-align:center">By ordering, you agree to get offers on WhatsApp. Reply STOP anytime.</p>
           <button class="dw-go" type="button" id="payBtn"><span>Pay <span id="payAmt"></span></span> <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button>
           <div class="trust"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Payments by Razorpay</span><span>UPI, cards, netbanking</span><span>We never store card details</span></div>
           <p class="hint" style="text-align:center">By paying you agree to our <a href="policies.html#terms">terms</a> and <a href="policies.html#refunds">refund policy</a>. All our beers are under 0.5% ABV.</p>
@@ -213,7 +213,7 @@ async function confirmPaid(o,r){wait(true);$('#payFail').classList.remove('on');
   /* money may have left the bank: never ask them to pay again, show the tracking page, which updates by itself */
   finish(o.token)}
 async function payLive(){wait(true);$('#payFail').classList.remove('on');let o;
-  try{const [x]=await Promise.all([Shop.api('/api/orders',{lines:Shop.cartLines(),name:D.nm,phone:D.ph,email:D.em,pin:D.pin,a1:D.a1,a2:D.a2,lm:D.lm,slot:D.slot.key,bag:!!S.bag,coupon:Shop.totals().couponOk?S.couponInfo.code:null,src:S.src,agree:$('#optin').checked,token:S.pending}),PRACTICE?0:loadRzp()]);o=x}
+  try{const [x]=await Promise.all([Shop.api('/api/orders',{lines:Shop.cartLines(),name:D.nm,phone:D.ph,email:D.em,pin:D.pin,a1:D.a1,a2:D.a2,lm:D.lm,slot:D.slot.key,bag:!!S.bag,coupon:Shop.totals().couponOk?S.couponInfo.code:null,src:S.src,agree:true,token:S.pending}),PRACTICE?0:loadRzp()]);o=x}
   catch(e){say(esc(e.message));wait(false);if(e.code===409)Shop.refresh().catch(()=>{});return}
   S.pending=o.token;Shop.save();$('#payAmt').textContent=inr(o.total);startHold(o.hold);
   if(o.practice){$('#rzPay').textContent='Pay '+inr(o.total);$('#rzAmt').textContent=inr(o.total);rz.hidden=false;$('#rzPay').focus();wait(false);live=o;return}
@@ -230,7 +230,7 @@ $('#rzPay').onclick=()=>{const b=$('#rzPay');b.textContent='Processing…';b.dis
     const t=Shop.totals();
     const lines=S.cart.map(l=>({id:l.id,name:Shop.lineInfo(l).name,pack:l.pack,qty:l.qty,mix:l.mix,price:Shop.PRICES[l.pack]}));
     const id=Shop.placeOrder({lines,sub:t.sub,off:t.off,coupon:t.off?t.offName:null,bag:!!t.bag,total:t.total,
-      contact:{name:D.nm,phone:D.ph,email:D.em},address:{a1:D.a1,a2:D.a2,lm:D.lm,pin:D.pin},slot:D.slot,optin:$('#optin').checked?Date.now():null});
+      contact:{name:D.nm,phone:D.ph,email:D.em},address:{a1:D.a1,a2:D.a2,lm:D.lm,pin:D.pin},slot:D.slot,optin:Date.now()});
     location.href='order.html?id='+id+'&new=1'},1100)};
 })();
 </script>

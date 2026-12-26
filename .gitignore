@@ -108,3 +108,6 @@
 !/home/bg.js
 !/home/bg/
 !/home/bg/*.webp
+
+!/home/find.css
+!/img/at-*.webp

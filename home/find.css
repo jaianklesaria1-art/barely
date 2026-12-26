@@ -1,0 +1,12 @@
+/* Where to find us: green section, one tap on a bar opens Google Maps */
+.fnd{background:#0D3B2E;color:#F1EADB;padding:clamp(56px,6vw,104px) var(--g);position:relative}
+.fnd h2{margin:0;color:#CDAF7A;font-size:clamp(50px,5.8vw,98px);line-height:.95;text-align:center}
+.fnd>p{margin:14px auto 0;text-align:center;font-size:19px;line-height:1.4}
+.fnd ul{list-style:none;margin:clamp(30px,3.4vw,56px) auto 0;padding:0;max-width:1320px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fnd a{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;height:100%;box-sizing:border-box;padding:26px 14px 18px;border:1px solid rgba(241,234,219,.24);border-radius:20px;background:#0D3B2E;color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+.fnd img{width:76%;max-width:150px;height:96px;object-fit:contain;filter:brightness(0) invert(.94) sepia(.12)}
+.fnd a span{font:600 16px/1.2 var(--bf);text-align:center}
+.fnd a:hover{background:#1C5A47;border-color:#CDAF7A}.fnd a:focus-visible{outline:3px solid #CDAF7A;outline-offset:3px}
+body.v-b.lux[data-bg~="3"] main .fnd{background-image:url(bg/hop-l.webp);background-size:460px}
+@media(max-width:1000px) and (min-width:761px){.fnd ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.fnd{padding:44px 14px 48px}.fnd h2{font-size:13vw}.fnd>p{font-size:17px;margin-top:10px}.fnd ul{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.fnd a{padding:14px 10px 12px;gap:9px;border-radius:16px}.fnd img{height:58px;max-width:120px}.fnd a span{font-size:15px}}

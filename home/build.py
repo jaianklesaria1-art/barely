@@ -23,9 +23,9 @@ B='<section class="shp" id="shop">'+TOP+'<div class="tabs3" role="group" aria-la
 LY='<div class="ly" aria-hidden="true"><canvas data-b="hazy"></canvas></div>\n'
 exec(compile(open('home/more.py',encoding='utf-8').read(),'home/more.py','exec'))
 HB=HERO.replace(LY,'').replace('<h1><span>Craft beer, </span><span>zero compromise.</span> <em>Made for the table.</em></h1>','<h1>Barely Brewing, non-alcoholic craft beer in Pune</h1>').replace('index.html#box','#box').replace('index.html#delivery','#bag').replace('Fill your bag','Build your bag').replace('<a href="index.html#bars">','<a href="#bag">Return the bag</a><a href="index.html#bars">')
-for _a,_b in (('<a class="pl" href="index.html#bars">Find a tap</a>','<a class="pl" href="#food">Food</a>'),('<a class="pl t" href="index.html#about">Our story</a>','<a class="pl t" href="#faq">Questions</a>'),('<a href="index.html#bars">Find a tap</a>','<a href="#food">Pair it with food</a>'),('<a href="index.html#about">Our story</a>',''),('index.html#faq','#faq')):
+for _a,_b in (('<a class="pl" href="index.html#bars">Find a tap</a>','<a class="pl" href="#food">Food</a><a class="pl t" href="#bars">Find us</a>'),('<a class="pl t" href="index.html#about">Our story</a>','<a class="pl t" href="#faq">Questions</a>'),('<a href="index.html#bars">Find a tap</a>','<a href="#food">Pair it with food</a><a href="#bars">Where to find us</a>'),('<a href="index.html#about">Our story</a>',''),('index.html#faq','#faq')):
     assert HB.count(_a)==1,_a
-    HB=HB.replace(_a,_b)  # the bars and our story sections are not in the new design yet
+    HB=HB.replace(_a,_b)  # our story is not in the new design yet
 assert 'index.html#' not in HB
 assert LY in HERO  # B has no travelling bottle (Jai, 23 Dec)
 FONT={'a':'family=Alfa+Slab+One&','b':'family=Archivo:wdth,wght@80,900&'}
@@ -33,7 +33,7 @@ for v,s in (('a',A),('b',B)):
     open(f'home-{v}.html','w',encoding='utf-8',newline='\n').write(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Barely home, version {v.upper()}</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?{FONT[v]}family=Inter+Tight:wght@400;500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/shop.css"><link rel="stylesheet" href="like/l.css"><link rel="stylesheet" href="pop/p.css"><link rel="stylesheet" href="mix/m.css"><link rel="stylesheet" href="home/h.css"><link rel="stylesheet" href="home/{v}.css">{'<link rel="stylesheet" href="mix/label.css"><link rel="stylesheet" href="home/c.css"><link rel="stylesheet" href="home/phone.css"><link rel="stylesheet" href="home/food.css"><link rel="stylesheet" href="home/lux.css"><link rel="stylesheet" href="home/bg.css">' if v=="b" else ""}</head>
+<link rel="stylesheet" href="css/shop.css"><link rel="stylesheet" href="like/l.css"><link rel="stylesheet" href="pop/p.css"><link rel="stylesheet" href="mix/m.css"><link rel="stylesheet" href="home/h.css"><link rel="stylesheet" href="home/{v}.css">{'<link rel="stylesheet" href="mix/label.css"><link rel="stylesheet" href="home/c.css"><link rel="stylesheet" href="home/phone.css"><link rel="stylesheet" href="home/food.css"><link rel="stylesheet" href="home/lux.css"><link rel="stylesheet" href="home/bg.css"><link rel="stylesheet" href="home/find.css">' if v=="b" else ""}</head>
 <body class="page v-{v}" data-beer="hazy" data-top="66">
 {HERO if v=='a' else HB}
 {s}{MORE if v=='b' else ''}</main><a class="obr" href="#shop">Order now</a>

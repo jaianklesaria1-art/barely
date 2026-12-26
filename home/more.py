@@ -40,4 +40,7 @@ _f=open('pop-10.html',encoding='utf-8').read()
 FAQ=_re.search(r'<section class="fqq".*?</section>',_f,_re.S)[0].replace('index.html#box','#box').replace('Fill your bag','Build your bag').replace('<details>','<details open>',1)  # delivery answer is already open
 assert '<details open>' in FAQ
 ROL=ROL.replace('@@FOOD@@',FOOD).replace('@@GAL@@',GAL)
-MORE='\n'.join([CMP,LBL.replace(' id="about"',' id="label"'),ROL,BOX,FAQ])
+from urllib.parse import quote_plus as _q
+BARS=[('Murphies','Koregaon Park','murphies'),('BNTR','Koregaon Park','bntr'),('Malaka Spice','Koregaon Park','malaka'),('Santé','Koregaon Park','sante'),('Trooh','Kalyani Nagar','trooh'),('Oi Brewing Co.','Kalyani Nagar','oi'),('Grove','Baner','grove'),('Layers','Baner','layers'),('Le Plaisir','Deccan','leplaisir'),('Gulp Beer Garden','FC Road','gulp')]
+FIND='<section class="fnd" id="bars" aria-labelledby="fnT"><h2 id="fnT">Where to find us</h2><p>Tap a place to open it in Google Maps.</p><ul>'+''.join(f'<li><a href="https://www.google.com/maps/search/?api=1&amp;query={_q(n+" "+a+" Pune")}" target="_blank" rel="noopener" aria-label="{n}, {a}. Open in Google Maps"><img src="img/at-{f}.webp" alt="" loading="lazy"><span>{a}</span></a></li>' for n,a,f in BARS)+'</ul></section>'
+MORE='\n'.join([CMP,LBL.replace(' id="about"',' id="label"'),ROL,FIND,BOX,FAQ])
