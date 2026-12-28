@@ -1,0 +1,11 @@
+/* comparison: both bottles shown whole, cap to base, standing straight beside their numbers */
+.vs{height:clamp(460px,min(41vw,74svh),680px)}
+.vb1,.rg1{height:87%;top:6.5%;transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1);-webkit-user-drag:none}
+.vb1{left:8%}.rg1{left:auto;right:8%}.vs.pre .vb1{transform:translateY(110%)}
+.vt{inset:0 18%;gap:clamp(18px,2.4vw,40px)}.vr>:first-child,.vr>:last-child{text-align:center}
+.vr b{font-size:clamp(56px,7vw,120px)}.vh strong{font-size:clamp(24px,2.3vw,38px)}
+@media(max-width:1080px) and (min-width:761px){.vb1{left:4%}.rg1{left:auto;right:4%}.vr{grid-template-columns:1fr 112px 1fr}.vh{grid-template-columns:1fr 1fr;gap:112px}.vr b{font-size:6.6vw}}
+/* phones: whole bottle on top, numbers below it */
+@media(max-width:760px){.vs{height:auto;padding:22px 0 20px}.vb1{position:relative;display:block;top:0;left:calc(25% - 43px);height:326px}.rg1{position:absolute;top:22px;left:auto;right:calc(25% - 43px)}
+.vt{position:relative;inset:auto;margin-top:20px;gap:12px}.vt::before{display:none}.vh strong{font-size:23px}.vr b{font-size:12.4vw}}
+@media(prefers-reduced-motion:reduce){.vb1,.rg1{transition:none}}
