@@ -1,0 +1,18 @@
+/* Comparison: our bottles in one green column, every other beer a plain shape beside it */
+.cx{background:var(--al);color:var(--ms);padding:clamp(72px,7.5vw,120px) var(--g) clamp(60px,6vw,96px);font:500 17px/1.4 var(--bf);overflow:clip}
+.cx-h{text-align:center}.v-b main .cx h2{font:800 clamp(56px,7vw,116px)/.92 var(--hf);letter-spacing:-.025em;color:var(--ms);margin:0}.cx h2 em{font:400 1.06em/.8 Yellowtail,cursive;letter-spacing:0;color:#86662F;margin-left:.08em}.cx-h p{margin:26px auto 0;max-width:31em;font-size:clamp(18px,1.45vw,22px);line-height:1.45;text-wrap:balance}
+.cx-t{display:block;max-width:1360px;margin:clamp(110px,10vw,150px) auto 0}.cx-t :is(thead,tbody){display:block}.cx-t tr{display:grid;grid-template-columns:.95fr 1fr 1fr 1.5fr 1fr 1fr}
+.cx-t :is(td,th){padding:17px 8px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600}.cx-t tbody :is(td,th){border-top:1px solid rgba(13,59,46,.2)}
+.cx-t tbody th{justify-content:flex-start;text-align:left;padding-left:0;font-weight:500}
+.cx-t thead th{flex-direction:column;justify-content:flex-end;gap:16px;padding-bottom:22px;font:800 clamp(18px,1.6vw,24px)/1.1 var(--hf)}
+.cx-t svg{height:clamp(170px,18vw,265px);width:auto;fill:var(--ms);opacity:.88}
+.cx-t .me{background:var(--ms);color:#fff;font:800 clamp(24px,2.1vw,34px)/1.08 var(--hf)}.cx-t tbody .me{border-color:rgba(255,255,255,.2)}.cx-t thead .me{color:var(--ac);font-size:clamp(28px,2.5vw,40px);border-radius:30px 30px 0 0}.cx-t tbody tr:last-child .me{border-radius:0 0 30px 30px;padding-bottom:26px}.cx-t tbody tr:first-child .me{font-size:clamp(19px,1.55vw,25px);line-height:1.2}
+.cx-b{display:flex;height:clamp(250px,27vw,390px);margin-top:-90px}.cx-b img{height:100%;width:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}.cx-b img+img{transition-delay:.1s}.pre .cx-b img{transform:translateY(60px);opacity:0}
+.cx-f{max-width:60em;margin:28px auto 0;text-align:center;font-size:15px;line-height:1.5;opacity:.85;text-wrap:balance}
+@media(max-width:1000px){.cx{padding:64px 14px 60px}.v-b main .cx h2{font-size:clamp(52px,15vw,96px)}.cx-h p{margin-top:20px}
+ .cx-t{margin-top:36px;max-width:680px}.cx-t tr{grid-template-columns:repeat(4,1fr)}.cx-t .me{grid-column:1/-1;order:-1}.cx-t thead td{display:none}
+ .cx-t thead th{font-size:15px;padding:0 2px 16px;gap:10px}.cx-t svg{height:clamp(96px,25vw,170px)}.cx-b{height:clamp(270px,72vw,420px);margin:0}.cx-t thead .me{background:none;color:var(--ms);font-size:34px;padding-bottom:26px}
+ .cx-t tbody tr{border-top:1px solid rgba(13,59,46,.2);padding:18px 0;row-gap:12px}.cx-t tbody th{grid-column:1/-1;order:-2;padding:0 4px;font-size:18px;font-weight:700}.cx-t tbody :is(td,th){border:0}
+ .cx-t tbody td{flex-direction:column;justify-content:flex-start;gap:3px;padding:0 3px;font-size:16px;line-height:1.25}.cx-t tbody td:not(.me)::before{content:attr(data-n);font-size:14px;font-weight:500;opacity:.8}
+ .cx-t tbody .me,.cx-t tbody tr:last-child .me,.cx-t tbody tr:first-child .me{display:block;border-radius:16px;padding:16px;font-size:27px}.cx-t tbody tr:first-child .me{font-size:22px}.cx-t tbody tr:first-child .me br{display:none}.cx-f{padding:0 4px}}
+@media(prefers-reduced-motion:reduce){.cx-b img{transition:none}}

@@ -117,3 +117,22 @@
 !/home/bottles.css
 !/home/card.css
 !/img/at-*.webp
+
+# 28 Dec: new menu bar, comparison, gallery, reviews, shop page, club page
+!/shop.html
+!/club.html
+!/home/nav.css
+!/home/cmp.css
+!/home/new.css
+!/home/pages.css
+!/mix/img/1310.webp
+!/mix/img/1621.webp
+!/mix/img/2522.webp
+!/mix/img/4023.webp
+!/mix/img/4041.webp
+!/mix/img/4274.webp
+!/mix/img/4386.webp
+!/img/ice.webp
+!/img/eat/
+/img/eat/*
+!/img/eat/*.webp

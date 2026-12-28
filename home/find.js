@@ -1,6 +1,6 @@
-/* Where to find us: area buttons and the logos arriving on scroll */
-(()=>{const L=document.getElementById('fwL');if(!L)return;const B=[...document.querySelectorAll('.fw-f button')],I=[...L.children];
-B.forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.area;B.forEach(x=>x.setAttribute('aria-pressed',x===b));L.classList.toggle('pick',!!a);I.forEach(l=>l.classList.toggle('hit',!!a&&l.dataset.area===a));
-b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}));
-if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-L.classList.add('wait');new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();L.classList.replace('wait','come')}},{rootMargin:'0px 0px -12% 0px'}).observe(L)})();
+/* Where to find us: point at a bar and the photo, dish and beer change. On touch the first tap changes the photo, a second tap opens Maps */
+(()=>{const L=document.getElementById('feL');if(!L)return;const A=[...L.querySelectorAll('a')],P=[...document.getElementById('feP').children],T=!matchMedia('(hover:hover)').matches;
+const pick=i=>{A.forEach((a,k)=>a.classList.toggle('on',k===i));P.forEach((p,k)=>p.classList.toggle('on',k===i))};
+A.forEach((a,i)=>{if(!T){a.addEventListener('mouseenter',()=>pick(i));a.addEventListener('focus',()=>pick(i))}
+else a.addEventListener('click',e=>{if(!a.classList.contains('on')){e.preventDefault();pick(i)}})});
+if(T)document.querySelector('.fe-t').textContent='Tap a bar'})();

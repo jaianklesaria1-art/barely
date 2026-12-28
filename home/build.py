@@ -27,26 +27,35 @@ def card(k,bg,ln,c,dk,on,p):
 B='<section class="shp" id="shop">'+TOP+'<div class="tabs3" role="group" aria-label="Beers"><button type="button">Hazy Wit</button><button type="button">Juicy Lager</button><button type="button">Variety</button></div><div class="row">'+card('hazy','#F5CE5A','#EFC143','#0F2A1B','#0F2A1B','#F5CE5A','arcs')+card('juicy','#1F5A34','#2A6A40','#DDE36A','#0B2415','#0B2415','waves')+card('variety','#7A2230','#882D3B','#F9C6D3','#2E0A10','#2E0A10','rays')+'</div></section>'
 LY='<div class="ly" aria-hidden="true"><canvas data-b="hazy"></canvas></div>\n'
 exec(compile(open('home/more.py',encoding='utf-8').read(),'home/more.py','exec'))
-HB=HERO.replace(LY,'').replace('<h1><span>Craft beer, </span><span>zero compromise.</span> <em>Made for the table.</em></h1>','<h1>Barely Brewing, non-alcoholic craft beer in Pune</h1>').replace('index.html#box','#box').replace('index.html#delivery','#bag').replace('Fill your bag','Build your bag').replace('<a href="index.html#bars">','<a href="#bag">Return the bag</a><a href="index.html#bars">')
-for _a,_b in (('<a class="pl" href="index.html#bars">Find a tap</a>','<a class="pl" href="#food">Food</a><a class="pl t" href="#bars">Find us</a>'),('<a class="pl t" href="index.html#about">Our story</a>','<a class="pl t" href="#faq">Questions</a>'),('<a href="index.html#bars">Find a tap</a>','<a href="#food">Pair it with food</a><a href="#bars">Where to find us</a>'),('<a href="index.html#about">Our story</a>',''),('index.html#faq','#faq')):
-    assert HB.count(_a)==1,_a
-    HB=HB.replace(_a,_b)  # our story is not in the new design yet
-assert 'index.html#' not in HB
+# menu bar for every page in the new design. cur = the page we are on
+_ro=lambda t:f'<span class="kx-o" data-alt="{t}"><span>{t}</span></span>'
+def NAV(cur=''):
+    h='' if cur=='home' else 'index.html'
+    a=lambda u,t,k='',c='':f'<a class="kx-a {c}" href="{u}"{" aria-current=page" if k==cur else ""}>{_ro(t)}</a>'
+    order='#shop' if cur in('home','shop') else 'shop.html'
+    return f"""<header class="kx{'' if cur=='home' else ' kx-p'}" id="nv"><nav class="kx-l" aria-label="Main"><button type="button" class="kx-m" aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>{a('shop.html','Our beers','shop')}{a('club.html','The club','club')}{a(h+'#bars','Find us')}</nav><a class="kx-g" href="{'#top' if cur=='home' else 'index.html'}"><img src="img/logo-cream.webp" alt="Barely Brewing, home"></a><div class="kx-r">{a('order.html','Track order','','kx-t')}<button type="button" class="kx-a" data-cart-open>{_ro('Cart')}<span class="kx-n" data-cart-count>0</span></button><a class="kx-b" href="{order}">{_ro('Order now')}<i>{AR}</i></a></div></header>
+<dialog class="kw-m" aria-label="Menu"><div class="kw-t0"><img src="img/logo-cream.webp" alt="Barely Brewing"><button type="button" class="kw-x" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><nav class="kw-n" aria-label="Main"><a href="shop.html">Our beers</a><a href="{h}#box">Build your bag</a><a href="club.html">The club</a><a href="club.html#story">Our story</a><a href="{h}#bars">Find us</a><a href="{h}#faq">Questions</a></nav><div class="kw-e"><a href="{order}">Order now</a><a href="order.html">Track order</a></div></dialog>"""
+FOOT='<footer class="ft"><div><img src="img/logo-cream.webp" alt="Barely Brewing"><nav aria-label="Footer"><a href="shop.html">Our beers</a><a href="club.html">The club</a><a href="index.html#bars">Find us</a><a href="order.html">Track order</a><a href="policies.html">Policies</a><a href="https://instagram.com/barelybrewingco" target="_blank" rel="noopener">Instagram</a></nav><p>Brewed in Mundhwa, Pune. Under 0.5% ABV.</p></div></footer>'
+HB=NAV('home')+HERO[HERO.index('</nav>')+6:]
+for _a,_b in ((LY,''),('<h1><span>Craft beer, </span><span>zero compromise.</span> <em>Made for the table.</em></h1>','<h1>Barely Brewing, non-alcoholic craft beer in Pune</h1>'),('index.html#box','#box'),('Fill your bag','Build your bag')):
+    assert _a in HB,_a
+    HB=HB.replace(_a,_b)
 assert LY in HERO  # B has no travelling bottle (Jai, 23 Dec)
 FONT={'a':'family=Alfa+Slab+One&','b':'family=Archivo:wdth,wght@80,900&'}
 for v,s in (('a',A),('b',B)):
     open(f'home-{v}.html','w',encoding='utf-8',newline='\n').write(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Barely home, version {v.upper()}</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?{FONT[v]}family=Inter+Tight:wght@400;500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/shop.css"><link rel="stylesheet" href="like/l.css"><link rel="stylesheet" href="pop/p.css"><link rel="stylesheet" href="mix/m.css"><link rel="stylesheet" href="home/h.css"><link rel="stylesheet" href="home/{v}.css">{'<link rel="stylesheet" href="mix/label.css"><link rel="stylesheet" href="home/c.css"><link rel="stylesheet" href="home/phone.css"><link rel="stylesheet" href="home/food.css"><link rel="stylesheet" href="home/lux.css"><link rel="stylesheet" href="home/pg.css"><link rel="stylesheet" href="home/bottles.css"><link rel="stylesheet" href="home/find.css"><link rel="stylesheet" href="home/hero.css"><link rel="stylesheet" href="home/card.css">' if v=="b" else ""}</head>
+<link rel="stylesheet" href="css/shop.css"><link rel="stylesheet" href="like/l.css"><link rel="stylesheet" href="pop/p.css"><link rel="stylesheet" href="mix/m.css"><link rel="stylesheet" href="home/h.css"><link rel="stylesheet" href="home/{v}.css">{'<link rel="stylesheet" href="mix/label.css"><link rel="stylesheet" href="home/c.css"><link rel="stylesheet" href="home/phone.css"><link rel="stylesheet" href="home/lux.css"><link rel="stylesheet" href="home/pg.css"><link rel="stylesheet" href="home/bottles.css"><link rel="stylesheet" href="home/find.css"><link rel="stylesheet" href="home/hero.css"><link rel="stylesheet" href="home/card.css"><link rel="stylesheet" href="home/nav.css"><link rel="stylesheet" href="home/cmp.css"><link rel="stylesheet" href="home/new.css">' if v=="b" else ""}</head>
 <body class="page v-{v}{' lux' if v=='b' else ''}"{' data-pal="emerald" data-pg="white"' if v=='b' else ''} data-beer="hazy" data-top="66">
 {HERO if v=='a' else HB}
-{s}{MORE if v=='b' else ''}</main><a class="obr" href="#shop">Order now</a>
+{s}{MORE if v=='b' else ''}</main>{FOOT if v=="b" else ""}<a class="obr" href="#shop">Order now</a>
 <script src="js/shop.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="like/l.js"></script><script src="pop/p.js"></script><script src="mix/turn-data.js"></script><script src="mix/m.js"></script><script src="home/h.js"></script>{'<script src="mix/label.js"></script><script src="home/c.js"></script><script src="home/phone.js"></script><script src="home/find.js"></script><script src="home/food.js"></script>' if v=="b" else ""}
+<script src="like/l.js"></script><script src="pop/p.js"></script><script src="mix/turn-data.js"></script><script src="mix/m.js"></script><script src="home/h.js"></script>{'<script src="mix/label.js"></script><script src="home/c.js"></script><script src="home/phone.js"></script><script src="home/find.js"></script><script src="home/nav.js"></script><script src="home/new.js"></script>' if v=="b" else ""}
 </body></html>
 ''')
 h=open('home-b.html',encoding='utf-8').read();a='<title>Barely home, version B</title>';assert h.count(a)==1
 open('index.html','w',encoding='utf-8',newline='\n').write(h.replace(a,'<title>Barely Brewing · Non alcoholic craft beer, delivered in Pune</title><meta name="description" content="Barely Brewing: India’s 1st non alcoholic craft brewery. Brewed in Pune, delivered in Pune."><meta name="theme-color" content="#0F2A1B">'))
-print('home-a.html home-b.html index.html')
+exec(compile(open('home/pages.py',encoding='utf-8').read(),'home/pages.py','exec'))
+print('home-a.html home-b.html index.html shop.html club.html')

@@ -1,0 +1,24 @@
+/* gallery: photos hang around one line of type and drift at different speeds */
+.gx{position:relative;background:var(--m);color:var(--ms);height:clamp(1300px,132vw,2350px);overflow:clip}
+.gx-t{position:sticky;top:0;height:100svh;display:grid;place-items:center;text-align:center;z-index:1;pointer-events:none}.v-b main .gx h2{margin:0;font:800 clamp(64px,11.5vw,210px)/.84 var(--hf);letter-spacing:-.03em;color:var(--ms)}.gx h2 em{display:block;font:400 .72em/1 Yellowtail,cursive;letter-spacing:0;color:#8A6A33;margin-top:.12em}
+.gx figure{position:absolute;margin:0;left:var(--x);top:calc(16% + var(--y)*.84);z-index:2;width:var(--w);aspect-ratio:var(--r);border-radius:22px;overflow:hidden;will-change:transform}.gx figure.fr{z-index:2}.gx :is(img,video){width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.gx figure:hover :is(img,video){scale:1.05}}
+@media(max-width:760px){.gx{height:340vw}.gx figure{left:var(--px);top:calc(15% + var(--py)*.85);width:var(--pw);border-radius:16px}.gx figure.d{display:none}.v-b main .gx h2{font-size:21vw}}
+/* what people say */
+.sy{background:var(--ms);color:#fff;padding:clamp(72px,8vw,130px) 0;font-family:var(--bf);overflow:clip}
+.sy-h{padding:0 var(--g);max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap;gap:22px 60px;align-items:flex-end;justify-content:space-between}.v-b main .sy h2{margin:0;font:800 clamp(52px,7vw,118px)/.9 var(--hf);color:var(--ac);letter-spacing:-.02em}
+.sy-r{display:flex;align-items:center;gap:18px;margin:0;font-size:17px;line-height:1.35}.sy-r b{font:800 clamp(56px,5vw,84px)/.85 var(--hf);color:#fff}.st5{display:inline-block;width:5.2em;height:1em;background:linear-gradient(90deg,var(--ac) var(--p),rgba(205,175,122,.3) var(--p));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 25'%3E%3Cpath d='M12.500 1l3.500 7.600 8.300 1-6.100 5.700 1.600 8.200-7.300-4-7.300 4 1.600-8.200L.7 9.600l8.300-1z'/%3E%3C/svg%3E") left/1.04em 1em repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 25'%3E%3Cpath d='M12.500 1l3.500 7.600 8.300 1-6.100 5.700 1.600 8.200-7.300-4-7.300 4 1.600-8.200L.7 9.600l8.300-1z'/%3E%3C/svg%3E") left/1.04em 1em repeat-x;font-size:22px;vertical-align:-.12em}
+.sy-l{display:flex;gap:14px;list-style:none;margin:clamp(34px,4vw,64px) 0 0;padding:4px var(--g);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.sy-l::-webkit-scrollbar{display:none}.sy-l:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+.sy-l li{flex:none;height:clamp(380px,29vw,440px);border-radius:28px;overflow:hidden}.sy-l .q{width:clamp(290px,27vw,410px);box-sizing:border-box;padding:28px;display:flex;flex-direction:column;background:var(--al);color:var(--ms)}.sy-l .q.j{background:var(--jc);color:#fff}.sy-l .q.g{background:var(--ac)}.sy-l .q.j .st5{--c:0}.q:not(.j) .st5{background:linear-gradient(90deg,var(--ms) var(--p),rgba(13,59,46,.22) var(--p))}
+.sy-l blockquote{margin:24px 0 auto;font:800 clamp(31px,2.9vw,46px)/1.06 var(--hf);letter-spacing:-.012em;text-wrap:pretty}.sy-l .q p{margin:18px 0 0;font-size:17px;line-height:1.35}.sy-l .q p b{display:block;font-size:19px}
+.sy-l .p{aspect-ratio:3/4}.sy-l .p img{width:100%;height:100%;object-fit:cover;display:block}
+.sy-b{display:flex;gap:10px;justify-content:flex-end;padding:22px var(--g) 0;max-width:1480px;margin:0 auto}.sy-b button{all:unset;cursor:pointer;width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:background .2s,color .2s}.sy-b button:first-child svg{rotate:180deg}.sy-b svg{width:20px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}.sy-b button:hover{background:#fff;color:var(--ms)}.sy-b button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+@media(max-width:760px){.sy-l li{height:360px;border-radius:22px}.sy-l .q{width:78vw;padding:24px}.sy-b{display:none}}
+/* label section with three facts instead of four, words section without food and gallery */
+.v-b .lbl:not(.still){height:517svh}.v-b .rol{padding-bottom:12svh}
+/* build your bag without the bag return tile */
+@media(min-width:1081px){.tg4 .t-size{grid-column:3/5}}@media(max-width:1080px) and (min-width:761px){.tg4 .t-size{grid-column:1/3}}
+@media(max-width:760px){.v-b .lbl:not(.still){height:480svh}}
+/* only the fact in the light can be read, not the nutrition table around it */
+.lbl[data-facts] .spot{box-shadow:0 0 0 3px var(--ac),0 0 46px 14px rgba(205,175,122,.5),0 0 60px 4000px rgba(var(--d),.93)}
+body.v-b.lux main .fqq{max-width:none;margin:0;padding-inline:max(var(--g),calc(50vw - 640px))}

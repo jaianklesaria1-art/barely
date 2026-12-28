@@ -7,6 +7,8 @@ const KEY='barely-shop-1';
 const PRICES={4:799,6:1149,12:2298};
 /* BAG RETURN OFFER: Barely said 15 to 20% off. Change this one number and every page follows. */
 let BAG=15;
+/* false hides the bag return everywhere. Set to true to bring it back */
+const BAG_ON=false;
 const CAT={
   hazy:{id:'hazy',name:'Hazy Wit',style:'Witbier',tag:'The hazy one',img:'img/hazy-art.webp',bg:'#EFCB85'},
   juicy:{id:'juicy',name:'Juicy Lager',style:'Lager',tag:'The crisp one',img:'img/juicy-art.webp',bg:'#A7B884'},
@@ -21,6 +23,7 @@ const START_STOCK={hazy:96,juicy:30};
 const fresh=()=>({cart:[],stock:{...START_STOCK},coupon:null,src:null,orders:{},seq:1040,waitlist:[]});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(!BAG_ON)S.bag=false;
 if(new URLSearchParams(location.search).has('reset')){S=fresh()}
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));subs.forEach(f=>f())};
 const subs=[];
@@ -72,7 +75,7 @@ const inArea=p=>/^4110(0[1-9]|[1-5]\d|6[0-2])$/.test(p);
 function setPin(p){S.draft=S.draft||{};S.draft.pin=p;save()}
 
 /* the "I'm returning a bag" switch, same one in the cart and at checkout */
-const bagRow=()=>`<label class="bagrow"><input type="checkbox" data-bag ${S.bag?'checked':''}><img src="img/tote-mini.svg" alt="" width="40" height="46"><span><b>I’m returning a Barely bag</b><small>Hand it to the rider and get ${BAG}% off this order</small></span></label>`;
+const bagRow=()=>!BAG_ON?'':`<label class="bagrow"><input type="checkbox" data-bag ${S.bag?'checked':''}><img src="img/tote-mini.svg" alt="" width="40" height="46"><span><b>I’m returning a Barely bag</b><small>Hand it to the rider and get ${BAG}% off this order</small></span></label>`;
 document.addEventListener('change',e=>{if(e.target.matches('[data-bag]')){S.bag=e.target.checked;save();const x=document.activeElement===document.body&&document.querySelector('.cart.open [data-bag],main [data-bag]');x&&x.focus({preventScroll:true})}});
 
 /* ---------- LIVE connection to the order server ---------- */
@@ -88,7 +91,7 @@ async function refresh(){const d=await api('/api/shop');LIVE=true;Object.assign(
 /* tracking links of orders made in this browser, newest first */
 const remember=t=>{S.mine=[t,...(S.mine||[]).filter(x=>x!==t)].slice(0,10);save()};
 
-window.Shop={get BAG(){return BAG},WEB,live:null,api,refresh,remember,useCoupon,cartLines,bagRow,CAT,PRICES,lineInfo,inArea,setPin,COUPONS,inr,get state(){return S},save,add,setQty,totals,applyCoupon,count,canAdd,stockLabel,placeOrder,
+window.Shop={BAG_ON,get BAG(){return BAG},WEB,live:null,api,refresh,remember,useCoupon,cartLines,bagRow,CAT,PRICES,lineInfo,inArea,setPin,COUPONS,inr,get state(){return S},save,add,setQty,totals,applyCoupon,count,canAdd,stockLabel,placeOrder,
   on:f=>subs.push(f),remove:i=>{S.cart.splice(i,1);save()},need};
 
 /* ---------- cart drawer (built here so every page gets the same one) ---------- */
