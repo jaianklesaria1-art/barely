@@ -8,13 +8,17 @@ _h=HOME.index('<h2>Pick your beer</h2>');NSHOP=HOME.replace('<section class="hs"
 _AR={}
 for n,a,f in BARS:_AR.setdefault(a,[]).append(n)
 assert len(_AR)==5
-POUR='<section class="po" id="bars" aria-labelledby="poT"><h2 id="poT"><span>Where we&rsquo;re</span> <b class="ol">pouring</b></h2><ul>'+''.join(f'<li class="po-{i}" style="--i:{i-1}"><s aria-hidden="true"></s><h3>{a}</h3><p>{len(b)} {"bar" if len(b)==1 else "bars"}</p>{_k(f"p{i}","",480,696,chr(108)+"oading=\"lazy\"")}<div>'+''.join(f'<a {_mp(n,a)} aria-label="{n}, {a}. Opens Google Maps">{n}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a>' for n in b)+'</div></li>' for i,(a,b) in enumerate(_AR.items(),1))+'</ul></section>'
+# bar logos: file number, zoom (some have a lot of empty space round them)
+_LG={'Murphies':(0,1),'BNTR':(1,1.5),'Grove':(2,1.25),'Layers':(3,1.3),'Trooh':(4,1.6),'Oi Brewing Co.':(5,1),'Le Plaisir':(6,1.06),'Malaka Spice':(7,1.1),'Santé':(8,1),'Gulp Beer Garden':(9,1.6)}
+POUR='<section class="po" id="bars" aria-labelledby="poT"><h2 id="poT"><span>Where we&rsquo;re</span> <b class="ol">pouring</b></h2><ul>'+''.join(f'<li class="po-{i}" style="--i:{i-1}"><s aria-hidden="true"></s><h3>{a}</h3><p>{len(b)} {"bar" if len(b)==1 else "bars"}</p>{_k(f"p{i}","",480,696,chr(108)+"oading=\"lazy\"")}<div>'+''.join(f'<a {_mp(n,a)} aria-label="{n}, {a}. Opens Google Maps"><span><img src="img/bar-{_LG[n][0]}.webp" width="200" height="200" alt="" loading="lazy" style="scale:{_LG[n][1]}"></span>{n}</a>' for n in b)+'</div></li>' for i,(a,b) in enumerate(_AR.items(),1))+'</ul></section>'
 def _r(a,b):
     global _n
     assert _n.count(a)==1,(_n.count(a),a[:60]);_n=_n.replace(a,b)
 _n=_n[:_i]+OPEN+_n[_j:]
 _r(FIND,POUR);_r(HOME,NSHOP)
 _r('<title>Barely home, version B</title>','<title>Barely home, new version</title>')
-_r('</head>','<link rel="stylesheet" href="home/kettle.css"></head>')
-_r('<script src="home/h.js"></script>','<script src="home/h.js"></script><script src="home/kettle.js"></script>')
+exec(compile(open('home/sticker.py',encoding='utf-8').read(),'home/sticker.py','exec'))
+assert _n.count(FOOT)==3;_n=_n.replace(FOOT,SFOOT)
+_r('</head>','<link rel="stylesheet" href="home/kettle.css"><link rel="stylesheet" href="home/sticker.css"></head>')
+_r('<script src="home/h.js"></script>','<script src="home/h.js"></script><script src="home/kettle.js"></script><script src="home/sticker.js"></script>')
 open('home-new.html','w',encoding='utf-8',newline='\n').write(_n)

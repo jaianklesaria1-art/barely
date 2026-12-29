@@ -1,0 +1,4 @@
+/* Footer: the line writes itself in the first time it is seen, Copy and Back to top */
+document.querySelectorAll('.sf').forEach(f=>{f.classList.add('wait');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();document.fonts.ready.then(()=>f.classList.remove('wait'))}},{threshold:.35}).observe(f.querySelector('.sf-h'));
+f.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){const t='Copy';navigator.clipboard.writeText(c.dataset.copy).then(()=>c.textContent='Copied',()=>c.textContent='Try again').then(()=>setTimeout(()=>c.textContent=t,1800))}
+if(e.target.closest('[data-top]')){const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,d=f.closest('dialog');if(d)[d,...d.querySelectorAll('*')].filter(x=>x.scrollTop>0).forEach(x=>x.scrollTo({top:0,behavior:calm?'auto':'smooth'}));else if(window.lenis&&!calm)lenis.scrollTo(0);else scrollTo(0,0)}})});
