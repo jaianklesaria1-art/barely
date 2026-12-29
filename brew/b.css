@@ -1,0 +1,13 @@
+/* How we brew: four working versions to pick from (D1 to D4). Shared look */
+*{box-sizing:border-box}body{margin:0;background:#EFEDE5;color:#204B2E;font:19px/1.45 var(--bf);overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--hf);line-height:1;letter-spacing:-.02em}img,video{display:block}
+.sw{position:fixed;z-index:50;left:50%;bottom:16px;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:99px;background:#12301D;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.sw a{min-width:52px;height:44px;display:grid;place-items:center;border-radius:99px;color:#fff;text-decoration:none;font-weight:600;font-size:17px}.sw a[aria-current]{background:#A8B893;color:#204B2E}.sw a:focus-visible{outline:3px solid #fff}
+.st{position:relative}.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.pin>*,.abs{position:absolute}
+.b{left:0;top:0;height:var(--bh);aspect-ratio:397/1500;will-change:transform;transform-origin:50% 50%}.b>*{position:absolute;inset:0;width:100%;height:100%}.b .cap{inset:auto;left:26.4%;top:0;width:47.1%;height:auto;will-change:transform}
+.it{position:absolute;left:0;top:0;will-change:transform}.it img{width:100%;height:auto}
+.ph{overflow:hidden;border-radius:18px;background:#12301D;box-shadow:0 24px 50px -24px rgba(18,48,29,.6)}.ph>*{width:100%;height:100%;object-fit:cover}
+.end{min-height:60svh;display:grid;place-content:center;text-align:center;gap:14px;padding:60px 20px 120px;background:#FFFEFA}.end h2{font-size:clamp(30px,3.6vw,56px)}.end a{color:inherit}
+.big{font:700 clamp(56px,14vw,260px)/.86 var(--hf);letter-spacing:-.03em;white-space:nowrap}
+.hint{left:50%;bottom:84px;translate:-50% 0;font-weight:600;white-space:nowrap}
