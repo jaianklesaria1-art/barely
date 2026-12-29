@@ -1,9 +1,9 @@
 # home-new.html: the home page with the hero, about, shop and "where we're pouring" movements of the free Loud Kettle template (21st.dev), rebuilt with Barely's colours, fonts and photos. (Jai, 29 Dec)
 _k=lambda f,a='',w=300,h=300,x='':f'<img src="img/kettle/{f}.webp" width="{w}" height="{h}" alt="{a}" {x}>'
-# the video hero stays as it is (Jai, 29 Dec): it is pinned, a green circle grows over it and becomes About us
+# the video hero stays as it is, no scroll animation on it (Jai, 29 Dec). About us comes right after
 _n=open('home-b.html',encoding='utf-8').read();_i=_n.index('<section class="hero2');_j=_n.index('</section>',_i)+10
-OPEN='<div class="op"><div class="op-t"><div class="op-b">'+_n[_i:_j]+'<div class="op-o" aria-hidden="true">'+''.join(f'<i>{_k(f)}</i>' for f in('hops','grain','orange'))+'</div><div class="op-d" aria-hidden="true"></div></div></div><div class="op-1" data-hero></div>'
-OPEN+='<section class="op-2" id="about"><h2 class="sr">About us</h2><p class="op-m">We brew real beer in Pune, with malt from Germany <i>'+_k('c1','',420,210,'loading="lazy"')+'</i> and hops from Europe. Then we pour it <i>'+_k('c2','',420,210,'loading="lazy"')+'</i> with almost no alcohol, so tomorrow is still yours.</p><p class="op-s">India&rsquo;s first non alcoholic craft brewery. <a href="club.html#story">Read our story</a></p></section></div>'
+OPEN=_n[_i:_j]
+OPEN+='<section class="op-2" id="about"><h2 class="sr">About us</h2><p class="op-m">We brew real beer in Pune, with malt from Germany <i>'+_k('c1','',420,210,'loading="lazy"')+'</i> and hops from Europe. Then we pour it <i>'+_k('c2','',420,210,'loading="lazy"')+'</i> with almost no alcohol, so tomorrow is still yours.</p><p class="op-s">India&rsquo;s first non alcoholic craft brewery. <a href="club.html#story">Read our story</a></p></section>'
 _h=HOME.index('<h2>Pick your beer</h2>');NSHOP=HOME.replace('<section class="hs"','<section class="hs ks"').replace('<h2>Pick your beer</h2>','<h2>Pick your <span class="ol">beer</span></h2>')
 _AR={}
 for n,a,f in BARS:_AR.setdefault(a,[]).append(n)

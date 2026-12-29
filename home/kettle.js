@@ -1,15 +1,5 @@
-/* home-new.html: a green circle grows over the video and becomes About us, the cards fill like a glass, the big word slides in */
-(()=>{const {$,$$,G,calm}=L,op=$('.op'),hero=$('.op .hero2'),v=$('video[data-v]',hero);
-if(!G||calm)return;op.classList.add('live');
-const d=$('.op-d'),cover=()=>{const w=innerWidth/2,h=$('.op-b').offsetHeight,cy=h*.62;return(Math.hypot(w,Math.max(cy,h-cy))+10)/(d.offsetWidth/2)};
-/* once the circle covers it, the video rests */
-const gone=g=>{hero.style.visibility=g?'hidden':'';if(g)v.pause();else if(!v.dataset.off)v.play().catch(()=>{})};
-/* hops, grain and orange ride on the edge of the circle */
-const ph3=$$('.op-o i'),at=[-158,-88,-22],ride=()=>{const k=G.getProperty(d,'scaleX'),r=k*d.offsetWidth/2,p=Math.min(1,r/(d.offsetWidth*.9));ph3.forEach((e,i)=>{const t=(at[i]+k*3)*Math.PI/180;G.set(e,{x:Math.cos(t)*r,y:Math.sin(t)*r,xPercent:-50,yPercent:-50,scale:p,rotation:k*9})})};
-G.timeline({scrollTrigger:{trigger:op,start:'top top',end:()=>'+='+innerHeight*.9,scrub:true,invalidateOnRefresh:true,onLeave:()=>gone(1),onEnterBack:()=>gone(0)}})
- .fromTo(d,{scale:0},{scale:cover,ease:'power1.inOut',duration:1},0).eventCallback('onUpdate',ride);
-/* the About words wait until the circle is behind them */
-G.fromTo(['.op-m','.op-s'],{opacity:0},{opacity:1,ease:'none',scrollTrigger:{trigger:op,start:()=>'top+='+innerHeight*.58+' top',end:()=>'top+='+innerHeight*.8+' top',scrub:true,invalidateOnRefresh:true}});
+/* home-new.html: photos pop up inside the About sentence, the beer cards fill like a glass, the big words slide in */
+(()=>{const {$$,G,calm}=L;if(!G||calm)return;
 $$('.op-m i').forEach((e,i)=>G.from(e,{scale:0,rotation:i?20:-20,ease:'back.out(1.6)',scrollTrigger:{trigger:e,start:'top 88%',end:'top 50%',scrub:true}}));
 G.from('.ks h2 .ol',{xPercent:26,ease:'none',scrollTrigger:{trigger:'.ks h2',start:'top bottom',end:'top 25%',scrub:true}});
 G.from('.po h2 b',{xPercent:16,ease:'none',scrollTrigger:{trigger:'.po h2',start:'top bottom',end:'top 15%',scrub:true}});
