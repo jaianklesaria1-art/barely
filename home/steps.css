@@ -1,0 +1,7 @@
+/* brewing steps: big words slide behind the bottle, which lies still in the middle and turns */
+.stp{list-style:none;margin:-78svh 0 0;padding:0 clamp(20px,5vw,84px) 34svh;position:relative;z-index:0;color:var(--mt);font-family:var(--bf)}
+.stp li{width:max-content;max-width:100%;margin:0 0 20svh}.stp li:last-child{margin:0}.stp li:nth-child(even){margin-left:auto;text-align:right}
+.v-b main .stp h3{margin:0;font:800 clamp(72px,11.5vw,200px)/.95 var(--hf);letter-spacing:-.02em!important;color:var(--mt)}
+.v-b main .stp li:nth-child(odd) h3{color:var(--m);-webkit-text-stroke:5px var(--mt);paint-order:stroke fill}
+.stp p{margin:14px 0 0;font-size:clamp(19px,1.6vw,25px);line-height:1.35;max-width:11em;text-wrap:balance}.stp li:nth-child(even) p{margin-left:auto}
+@media(max-width:760px){.stp{margin-top:-84svh;padding:0 18px 30svh}.stp li{margin-bottom:17svh}.v-b main .stp h3{font-size:19.5vw}.v-b main .stp li:nth-child(odd) h3{-webkit-text-stroke-width:4px}.stp p{font-size:19px;margin-top:8px;max-width:15em}}

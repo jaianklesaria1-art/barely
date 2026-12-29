@@ -17,8 +17,4 @@ const s=$('.sy-l');if(s){const O=[...s.children];
  new IntersectionObserver(([e])=>{const was=see;see=e.isIntersecting;if(see&&!was){l=performance.now();requestAnimationFrame(f)}}).observe(s);
  const go=d=>{wait(1600);const w=W();if(d<0&&s.scrollLeft<s.clientWidth)s.scrollLeft+=w;else if(d>0&&s.scrollLeft>=w)s.scrollLeft-=w;s.scrollBy({left:d*(O[0].offsetWidth+14),behavior:calm?'auto':'smooth'})};
  $$('.sy-b button:not(.sy-x)').forEach((b,i)=>b.onclick=()=>go(i?1:-1))}
-/* tall videos: tap one to play it, the others stop */
-const vb=$$('.vy button');vb.forEach(b=>{const v=b.querySelector('video'),n=b.getAttribute('aria-label').replace('Play: ','');
- v.onplay=()=>{vb.forEach(o=>o!==b&&o.querySelector('video').pause());b.classList.add('on');b.setAttribute('aria-label','Pause: '+n)};v.onpause=()=>{b.classList.remove('on');b.setAttribute('aria-label','Play: '+n)};
- b.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause()}).observe(b)});
 })();
