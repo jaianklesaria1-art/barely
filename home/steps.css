@@ -10,3 +10,6 @@
 .ing i{position:absolute;left:0;top:0;display:block;will-change:transform}.ing img{width:100%;display:block}.ing .hop img,.ing .orange img{filter:drop-shadow(0 14px 16px rgba(18,48,29,.26))}
 .ing .bub{border-radius:50%;aspect-ratio:1;background:radial-gradient(circle at 34% 30%,#FFF3CF 0 9%,#F2CB72 26%,#DD9F35 78%,#C98A22)}
 @media(max-width:760px){.v-b .rol{--len:min(88vw,420px)}}
+/* the heading, before the first step. It slides behind the bottle like the words do */
+.v-b main .stp-h{position:relative;z-index:0;margin:-78svh 0 0;padding:0 20px;text-align:center;font:800 clamp(46px,6.6vw,120px)/1 var(--hf);color:var(--mt)}.stp-h+.stp{margin-top:26svh}
+@media(max-width:760px){.v-b main .stp-h{margin-top:-84svh;font-size:12.4vw}.stp-h+.stp{margin-top:34svh}}

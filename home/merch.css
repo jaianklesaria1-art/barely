@@ -1,5 +1,0 @@
-/* merch, coming soon: one small row under the beers */
-.mch{max-width:1380px;margin:clamp(34px,4vw,60px) auto 0;padding:clamp(20px,2.2vw,32px) clamp(20px,3vw,44px);box-sizing:border-box;border-radius:24px;background:#2A5939;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px 40px;font-family:var(--bf)}
-.v-b main .mch h3{margin:0;text-align:left;font:800 clamp(30px,3vw,48px)/1.05 var(--hf);color:#fff}.mch h3 em{display:block;font:400 1.02em/1.1 Yellowtail,cursive;color:var(--ac);letter-spacing:0}
-.mch ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(18px,3.4vw,56px)}.mch li{text-align:center;font-size:19px}.mch svg{display:block;width:clamp(120px,12vw,176px);height:auto;filter:drop-shadow(0 8px 10px rgba(9,26,15,.35))}.mch b{display:block;margin-top:8px;font-weight:600}
-@media(max-width:760px){.mch{order:99;display:block;margin:26px 14px 0;padding:22px 14px 18px;text-align:center}.v-b main .mch h3{font-size:30px;text-align:center}.mch h3 em{display:inline}.mch ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.mch svg{width:100%}.mch li{font-size:18px}}

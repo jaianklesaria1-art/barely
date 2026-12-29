@@ -13,7 +13,8 @@ const CAT={
   hazy:{id:'hazy',name:'Hazy Wit',style:'Witbier',tag:'The hazy one',img:'img/cart-hazy.webp',bg:'#A8B893'},
   juicy:{id:'juicy',name:'Juicy Lager',style:'Lager',tag:'The crisp one',img:'img/cart-juicy.webp',bg:'#819382'},
   variety:{id:'variety',name:'Variety Pack',style:'Hazy Wit + Juicy Lager',tag:'Can’t pick a favourite?',img:'img/cart-variety.webp',bg:'#FFFEFA'},
-  box:{id:'box',name:'Your bag',style:'Hazy Wit + Juicy Lager',tag:'Your own mix',img:'img/tote-mini.svg',bg:'#E6EBD8'}
+  box:{id:'box',name:'Your bag',style:'Hazy Wit + Juicy Lager',tag:'Your own mix',img:'img/tote-mini.svg',bg:'#E6EBD8'},
+  pr:{id:'pr',name:'PR box',style:'Hazy Wit + Juicy Lager',tag:'Our carry box',img:'img/pr/cart.webp',bg:'#A8B893'}
 };
 /* SAMPLE coupon for the prototype only. Real coupons are made by the owner in the dashboard. */
 const COUPONS={WELCOME100:{code:'WELCOME100',off:100,min:799,label:'₹100 off your first order'}};
@@ -37,7 +38,7 @@ if(q.get('c')&&COUPONS[q.get('c').toUpperCase()])S.coupon=q.get('c').toUpperCase
 localStorage.setItem(KEY,JSON.stringify(S));
 
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const need=(id,pack,mix)=>id==='box'?{hazy:mix.hazy,juicy:mix.juicy}:id==='variety'?{hazy:pack/2,juicy:pack/2}:{[id]:pack};
+const need=(id,pack,mix)=>id==='box'||id==='pr'?{hazy:mix.hazy,juicy:mix.juicy}:id==='variety'?{hazy:pack/2,juicy:pack/2}:{[id]:pack};
 function used(except){const u={hazy:0,juicy:0};S.cart.forEach((l,i)=>{if(i===except)return;const n=need(l.id,l.pack,l.mix);for(const k in n)u[k]+=n[k]*l.qty});return u}
 /* how many more packs of this kind can go in the cart */
 function canAdd(id,pack,except,mix){const u=used(except),n=need(id,pack,mix);let m=99;for(const k in n)if(n[k]>0)m=Math.min(m,Math.floor((S.stock[k]-u[k])/n[k]));return Math.max(0,m)}
@@ -70,7 +71,7 @@ function placeOrder(o){const id='BB-'+(++S.seq);const now=Date.now();
 /* how a cart or order line reads everywhere (cart, checkout, order page) */
 function lineInfo(l){const c=CAT[l.id]||CAT.variety;
   const mix=l.mix?[l.mix.hazy&&l.mix.hazy+' Hazy Wit',l.mix.juicy&&l.mix.juicy+' Juicy Lager'].filter(Boolean).join(', '):'';
-  return{name:l.id==='box'?'Bag of '+l.pack:c.name,sub:mix||(l.pack===1?'1 bottle':'Pack of '+l.pack),img:c.img,bg:c.bg}}
+  return{name:l.id==='box'?'Bag of '+l.pack:l.id==='pr'?'PR box, '+l.pack+' bottles':c.name,sub:mix||(l.pack===1?'1 bottle':'Pack of '+l.pack),img:c.img,bg:c.bg}}
 /* PROTOTYPE RULE: Pune pincodes 411001-411062 count as inside the delivery area.
    The real site measures the distance from the Mundhwa brewery (20 km) using the full address. */
 const inArea=p=>/^4110(0[1-9]|[1-5]\d|6[0-2])$/.test(p);

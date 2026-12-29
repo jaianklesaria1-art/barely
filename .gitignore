@@ -169,3 +169,10 @@
 # beers: panels, popup, shop page
 !/home/shop2.css
 !/home/welcome.css
+!/home/pop.css
+!/home/foot.css
+!/home/store.css
+!/img/pr/
+!/img/pr/*
+!/img/merch/
+!/img/merch/*

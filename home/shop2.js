@@ -1,12 +1,21 @@
-/* beers: small tabs, details popup, fruit that floats as you scroll, panels that rise like steps */
+/* beers: details popup, fruit that floats as you scroll, panels that rise like steps */
 (()=>{const {$,$$,calm,ph}=L;
-$$('[data-tabs]').forEach(t=>{const b=$$('[role=tab]',t),p=$$('[role=tabpanel]',t),go=(i,f)=>{b.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);x.tabIndex=i===j?0:-1});p.forEach((x,j)=>x.classList.toggle('on',i===j));f&&b[i].focus()};
- b.forEach((x,i)=>{x.onclick=()=>go(i);x.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go((i+d+b.length)%b.length,1)}}})});
 /* click a beer: the popup opens on the same pack size, and hands it back when it closes */
-$$('[data-pop]').forEach(b=>{const k=b.dataset.pop,d=$('#pop-'+k),c=b.closest('.pn'),same=(a,z)=>{const n=$('[data-n][aria-pressed=true]',a);n&&$(`[data-n="${n.dataset.n}"]`,z).click()};
- b.onclick=()=>{same(c,d);d.showModal();d.scrollTop=0;window.lenis&&lenis.stop()};
- d.addEventListener('close',()=>{same(d,c);window.lenis&&lenis.start()});
- d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-add]'))d.close()},true)}); /* capture: the popup is gone before the cart slides in */
+const same=(a,z)=>{const n=$('[data-n][aria-pressed=true]',a);n&&$(`[data-n="${n.dataset.n}"]`,z).click()},one=u=>u.pathname.replace(/index\.html$/,'');
+const open=(k,from)=>{const d=$('#pop-'+k);same(from,d);d.showModal();d.scrollTop=0;window.lenis&&lenis.stop()};
+$$('[data-pop]').forEach(b=>{b.onclick=()=>open(b.dataset.pop,b.closest('.pn,.it'))});
+$$('.pop').forEach(d=>{const k=d.id.slice(4),bot=$('.k1>.bot',d),h=$$('.k1 h3 span',d);
+ d.addEventListener('close',()=>{same(d,$('#'+k));window.lenis&&lenis.start()});
+ /* capture: the popup is gone before the cart slides in, or before the page moves to a link on it */
+ d.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),a=e.target.closest('a[href]');
+  if(g){const o=g.dataset.go;d.close();return open(o,$('#'+o))}
+  if(e.target===d||e.target.closest('[data-add]'))return d.close();
+  if(a&&!a.target&&one(a)===one(location)&&a.search===location.search){const t=a.hash?$(a.hash):$('#top');if(!t)return;d.close();if(a.getAttribute('href')==='#box')return;e.preventDefault();setTimeout(()=>{const y=t.getBoundingClientRect().top+scrollY-90;window.lenis?lenis.scrollTo(a.hash?y:0):scrollTo(0,a.hash?y:0)},60)}},true);
+ if(calm)return;
+ const R=$$('.k2-t,.k2-n,.k3-t,.k3-r,.k4 h4,.k4 li,.k5 h4,.k5 li',d);R.forEach(e=>{e.classList.add('rv');if(e.matches('li'))e.style.setProperty('--rd',[...e.parentElement.children].indexOf(e)*.08+'s')});
+ const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:d,rootMargin:'0px 0px -8% 0px'});R.forEach(e=>io.observe(e));
+ /* the words part and the bottle leans as you scroll down */
+ d.addEventListener('scroll',()=>{const p=d.scrollTop/d.clientHeight;if(p>1.1)return;bot.style.transform=`translateY(${(p*22).toFixed(2)}%) rotate(${(p*-10).toFixed(2)}deg)`;h[0].style.transform=`translateX(${(-p*18).toFixed(2)}%)`;h[1].style.transform=`translateX(${(p*18).toFixed(2)}%)`},{passive:true})});
 if(calm)return;
 const F=$$('.fy').map(e=>({e,s:+e.dataset.s,h:e.parentElement})),P=$$('.pn');let mx=0,my=0,tx=0,ty=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5}},{passive:true});
