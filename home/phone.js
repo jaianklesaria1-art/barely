@@ -14,7 +14,7 @@ const ui=()=>{const n=Shop.state.cart.reduce((a,l)=>a+l.pack*l.qty,0);ob.dataset
  ob.innerHTML=n?`<span>View cart, ${n} bottle${n>1?'s':''}</span><b>${Shop.inr(Shop.totals().total)}</b>`:`<span>Order now</span><b>from ${Shop.inr(Shop.PRICES[1])}</b>`};
 Shop.on(ui);ui();
 ob.addEventListener('click',e=>{if(ob.dataset.full){e.preventDefault();e.stopPropagation();Shop.openCart()}});
-const lb=$('.lbl'),fq=$('.fqq'),sh=$('#shop'),dk=$$('.sy'),fb=$('.fnd'),over=(e,y)=>{const r=e.getBoundingClientRect();return r.top<y&&r.bottom>y};
+const lb=$('.lbl'),fq=$('.fqq'),sh=$('#shop'),dk=$$('.sy'),fb=$('.fm'),over=(e,y)=>{const r=e.getBoundingClientRect();return r.top<y&&r.bottom>y};
 L.onscroll(()=>{if(!ph())return;const y=innerHeight-40;ob.classList.toggle('show',sh.getBoundingClientRect().bottom<innerHeight*.62&&!(fb&&over(fb,y)));ob.classList.toggle('lt',lb.classList.contains('dim')&&lb.getBoundingClientRect().top<y&&lb.getBoundingClientRect().bottom>y||fq.getBoundingClientRect().top<y||dk.some(e=>over(e,y)))});
 /* "Shop the brews" in an empty cart stays on this page */
 document.addEventListener('click',e=>{const a=e.target.closest('.cart-empty a');if(!a)return;e.preventDefault();

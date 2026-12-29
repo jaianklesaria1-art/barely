@@ -56,7 +56,7 @@ for v,s in (('a',A),('b',B)):
 {s}{MORE if v=='b' else ''}</main>{FOOT if v=="b" else ""}<a class="obr" href="#shop">Order now</a>
 <script src="js/shop.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="like/l.js"></script><script src="pop/p.js"></script><script src="mix/turn-data.js"></script><script src="mix/m.js"></script><script src="home/h.js"></script>{'<script src="mix/label.js"></script><script src="home/bag.js"></script><script src="home/phone.js"></script><script src="home/find.js"></script><script src="home/nav.js"></script><script src="home/new.js"></script>' if v=="b" else ""}
+<script src="like/l.js"></script><script src="pop/p.js"></script><script src="mix/turn-data.js"></script><script src="mix/m.js"></script><script src="home/h.js"></script>{'<script src="mix/label.js"></script><script src="home/bag.js"></script><script src="home/phone.js"></script><script src="home/nav.js"></script><script src="home/new.js"></script>' if v=="b" else ""}
 </body></html>
 ''')
 h=open('home-b.html',encoding='utf-8').read();a='<title>Barely home, version B</title>';assert h.count(a)==1
