@@ -1,0 +1,14 @@
+/* new shop designs: small tabs, fruit that floats as you scroll, panels that rise like steps */
+(()=>{const {$,$$,calm,ph}=L;
+$$('[data-tabs]').forEach(t=>{const b=$$('[role=tab]',t),p=$$('[role=tabpanel]',t),go=(i,f)=>{b.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);x.tabIndex=i===j?0:-1});p.forEach((x,j)=>x.classList.toggle('on',i===j));f&&b[i].focus()};
+ b.forEach((x,i)=>{x.onclick=()=>go(i);x.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go((i+d+b.length)%b.length,1)}}})});
+if(calm)return;
+const F=$$('.fy').map(e=>({e,s:+e.dataset.s,h:e.parentElement})),P=$$('.pn');let mx=0,my=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5}},{passive:true});
+const wrap=$('.pns');
+const run=()=>{mx+=(tx-mx)*.07;my+=(ty-my)*.07;const H=innerHeight,t=performance.now()/1000;
+ for(const o of F){const r=o.h.getBoundingClientRect();if(r.bottom<-200||r.top>H+200)continue;const d=r.top+r.height/2-H/2,w=o.s*46;
+  o.e.style.transform=`translate3d(${(mx*w*2).toFixed(1)}px,${(d*o.s*.5+my*w*2+Math.sin(t*.8+o.s*40)*5).toFixed(1)}px,0) rotate(calc(var(--r) + ${(d*o.s*.12).toFixed(2)}deg))`}
+ if(wrap&&!ph()){const q=Math.max(0,Math.min(1,scrollY/(H*.42)));P.forEach((p,i)=>p.style.transform=q<1?`translateY(${(i*74*(1-q)).toFixed(1)}px)`:'')}else P.forEach(p=>p.style.transform='');
+ requestAnimationFrame(run)};run();
+})();

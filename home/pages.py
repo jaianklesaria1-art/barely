@@ -1,16 +1,16 @@
 # shop.html and club.html. Run by home/build.py. All facts come from barelybrewing.com (read 28 Dec 2026).
 # TO CONFIRM WITH BARELY: ingredients and nutrition are from the new labels (29 Dec 2026). The Hazy label lists barley and oats as allergens but its nutrition table says Contains: Wheat, so the page names all three.
-def shell(f,title,desc,cur,body,js=''):
+def shell(f,title,desc,cur,body,js='',css=()):
     open(f,'w',encoding='utf-8',newline='\n').write(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex"><meta name="theme-color" content="#204B2E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
-{''.join(f'<link rel="stylesheet" href="{c}">' for c in ('css/shop.css','like/l.css','home/h.css','home/b.css','home/phone.css','home/lux.css','home/pg.css','home/nav.css','home/new.css','home/card.css','home/pages.css','home/bag.css','home/brand.css'))}</head>
+{''.join(f'<link rel="stylesheet" href="{c}">' for c in ('css/shop.css','like/l.css','home/h.css','home/b.css','home/phone.css','home/lux.css','home/pg.css','home/nav.css','home/new.css','home/card.css','home/pages.css','home/bag.css','home/brand.css')+tuple(css))}</head>
 <body class="page v-b lux" data-pal="brand" data-pg="white" data-top="84">
 {NAV(cur)}
 <main id="top">{body}</main>{FOOT}
 <script src="js/shop.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="like/l.js"></script><script src="home/nav.js"></script>{'<script src="home/bag.js"></script>' if 'id="box"' in body else ''}<script src="home/pages.js"></script>
+<script src="like/l.js"></script><script src="home/nav.js"></script>{'<script src="home/bag.js"></script>' if 'id="box"' in body else ''}<script src="home/pages.js"></script>{js}
 </body></html>
 ''')
 V={
@@ -46,3 +46,4 @@ CLUB=f'''<section class="ch"><img src="mix/img/2697.webp" alt="Two friends toast
 <form class="cj-f" novalidate><h3>Tell us where to find you</h3><p>We&rsquo;ll message you to set up your first delivery. No payment now.</p><div class="cj-i"><fieldset><legend>Plan</legend><label><input type="radio" name="plan" value="Single"><span>Single, 6</span></label><label><input type="radio" name="plan" value="Double" checked><span>Double, 12</span></label></fieldset><label>WhatsApp number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required></label><label>Pincode<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required></label><button type="submit">Join the club</button></div><label class="cj-ok"><input type="checkbox" name="ok"><span>Yes, Barely can message me on WhatsApp about the club. I can reply STOP any time.</span></label><p class="cj-m" role="status" aria-live="polite"></p></form></section>
 <section class="cq"><h2>Club questions</h2><div>{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in (('Can I mix the beers?','Yes. Split your bottles between Hazy Wit and Juicy Lager any way you like, and change it every cycle.'),('When am I charged?','On the same date every month, two days before your delivery. You get a reminder first.'),('What are exclusive drops?','New and small batch beers that members can order before anyone else.'),('Can I pause or cancel?','Any time, from one link. No calls, no forms.')))}</div></section>'''
 shell('club.html','The Barely Club · Barely Brewing','Join the Barely Club: fresh non alcoholic craft beer delivered every month in Pune, and new beers first.','club',CLUB)
+exec(compile(open('home/shop2.py',encoding='utf-8').read(),'home/shop2.py','exec'))
