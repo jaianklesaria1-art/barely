@@ -9,7 +9,7 @@ const STEPS=[
  {t:'Peel the oranges',d:'Hazy Wit gets real orange peel, done by hand at our table in Mundhwa.',i:'4023',j:'4023',k:'orange',s:'Orange'},
  {t:'Let it ferment',d:'Yeast does the slow part. We check on it under the microscope.',i:'4386',j:'4253',k:'peel',s:'Ferment'},
  {t:'Bottle, cap, chill',d:'Real beer, under 0.5% alcohol. Ready for tonight.',i:'3243',v2:'2993',k:'hop',s:'Bottle'}];
-const PIC={grain:'brew/m/grain.svg',hop:'img/hop.webp',orange:'brew/m/orange.webp',peel:'brew/m/peel.svg'};
+const PIC={grain:'brew/m/grain.svg',hop:'brew/m/hop.webp',orange:'brew/m/orange.webp',peel:'brew/m/peel.svg'};
 const med=(s,alt=1)=>s.v&&alt?`<video src="mix/clips/${s.v}.mp4" poster="mix/clips/${s.v}.jpg" muted loop playsinline preload="metadata"></video>`:`<img src="brew/m/${s.i}.webp" alt="${s.t}">`;
 const run=(el,f)=>{let c=-1,on=0;const tick=()=>{if(!on)return;const r=el.getBoundingClientRect(),t=cl(-r.top/(r.height-innerHeight));if(c<0||calm)c=t;else c+=(t-c)*.16;if(Math.abs(t-c)<.00005)c=t;f(c,performance.now()/1000);requestAnimationFrame(tick)};
  new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on&&!w){c=-1;tick()}},{rootMargin:'20%'}).observe(el);
