@@ -103,7 +103,7 @@ function build(){
   el.innerHTML=`<div class="cart-scrim" data-cclose></div>
   <aside class="cart-sheet" role="dialog" aria-modal="true" aria-labelledby="cartH">
     <div class="cart-top"><h2 id="cartH" class="display">Your cart <span id="cartN"></span></h2><button type="button" class="cart-x" data-cclose aria-label="Close cart">&times;</button></div>
-    <div class="cart-free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Free delivery, only in Pune</b></span></div>
+    ${BAG_ON?'<div class="cart-bag" id="cartBag"></div>':''}<div class="cart-free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Free delivery, only in Pune</b></span></div>
     <div class="cart-body" id="cartBody"></div>
     <div class="cart-foot" id="cartFoot"></div>
   </aside>`;
@@ -122,6 +122,7 @@ let last=null;
 function render(){
   document.querySelectorAll('[data-cart-count]').forEach(x=>{const n=count();x.textContent=n;x.toggleAttribute('data-empty',n===0)});
   const body=document.getElementById('cartBody');if(!body)return;
+  const cb=document.getElementById('cartBag');if(cb)cb.innerHTML=`<img src="img/tote-mini.svg" alt="" width="34" height="39"><span><b>${S.bag?BAG+'% off is on':'Return a bag, get '+BAG+'% off'}</b><small>${S.bag?'Give your old Barely bag to the rider.':'Tell us at checkout and give it to the rider.'}</small></span>`;
   const n=count();document.getElementById('cartN').textContent=n?'('+n+')':'';
   if(!S.cart.length){body.innerHTML=`<div class="cart-empty"><span class="script">Nothing here yet</span><p>Pick a brew and it lands here.</p><a class="pill" href="index.html#shop" data-cclose>Shop the brews</a></div>`;document.getElementById('cartFoot').innerHTML='';return}
   body.innerHTML=S.cart.map((l,i)=>{const c=lineInfo(l);return `<div class="cline">
@@ -130,7 +131,7 @@ function render(){
       <div class="qty" aria-label="Quantity"><button type="button" data-q="-" data-i="${i}" aria-label="One less">&minus;</button><span aria-live="polite">${l.qty}</span><button type="button" data-q="+" data-i="${i}" aria-label="One more">+</button></div></div>
     <div class="cend"><b>${inr(PRICES[l.pack]*l.qty)}</b><button type="button" class="crm" data-q="x" data-i="${i}">Remove</button></div></div>`}).join('');
   const t=totals();
-  document.getElementById('cartFoot').innerHTML=`${bagRow()}<dl class="csum"><div><dt>Subtotal</dt><dd>${inr(t.sub)}</dd></div>
+  document.getElementById('cartFoot').innerHTML=`<dl class="csum"><div><dt>Subtotal</dt><dd>${inr(t.sub)}</dd></div>
     ${t.off?`<div class="ok"><dt>${t.offName}</dt><dd>&minus;${inr(t.off)}</dd></div>`:''}
     <div><dt>Delivery</dt><dd class="free">Free</dd></div><div class="tot"><dt>Total</dt><dd>${inr(t.total)}</dd></div></dl>
     ${t.coupon&&!t.couponOk?`<p class="cnote">Add ${inr(t.coupon.min-t.sub)} more to use ${t.coupon.code}.</p>`:''}

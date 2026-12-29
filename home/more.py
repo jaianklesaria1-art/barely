@@ -35,6 +35,7 @@ FAQ=_re.search(r'<section class="fqq".*?</section>',_f,_re.S)[0].replace('index.
 assert '<details open>' in FAQ
 # bag return is back on (Jai, 29 Dec): BAG_ON in js/shop.js
 FAQ=FAQ.replace('No. Order whenever you like, as much or as little as you like. There&rsquo;s nothing to cancel.','No. Order whenever you like. If you want beer every month, look at <a href="club.html">the Barely Club</a>.')
+FAQ=FAQ.replace('in your cart. Hand it to the rider','at checkout. Hand it to the rider');assert 'at checkout. Hand it' in FAQ
 assert 'returning a Barely bag' in FAQ and 'club.html' in FAQ
 from urllib.parse import quote_plus as _q
 BARS=[('Murphies','Koregaon Park','murphies'),('BNTR','Koregaon Park','bntr'),('Malaka Spice','Koregaon Park','malaka'),('Santé','Koregaon Park','sante'),('Trooh','Kalyani Nagar','trooh'),('Oi Brewing Co.','Kalyani Nagar','oi'),('Grove','Baner','grove'),('Layers','Baner','layers'),('Le Plaisir','Deccan','leplaisir'),('Gulp Beer Garden','FC Road','gulp')]
