@@ -8,9 +8,10 @@ _h=HOME.index('<h2>Pick your beer</h2>');NSHOP=HOME.replace('<section class="hs"
 _AR={}
 for n,a,f in BARS:_AR.setdefault(a,[]).append(n)
 assert len(_AR)==5
-# bar logos: file number, zoom (some have a lot of empty space round them)
-_LG={'Murphies':(0,1),'BNTR':(1,1.5),'Grove':(2,1.25),'Layers':(3,1.3),'Trooh':(4,1.6),'Oi Brewing Co.':(5,1),'Le Plaisir':(6,1.06),'Malaka Spice':(7,1.1),'Santé':(8,1),'Gulp Beer Garden':(9,1.6)}
-POUR='<section class="po" id="bars" aria-labelledby="poT"><h2 id="poT"><span>Where we&rsquo;re</span> <b class="ol">pouring</b></h2><ul>'+''.join(f'<li class="po-{i}" style="--i:{i-1}"><s aria-hidden="true"></s><h3>{a}</h3><p>{len(b)} {"bar" if len(b)==1 else "bars"}</p>{_k(f"p{i}","",480,696,chr(108)+"oading=\"lazy\"")}<div>'+''.join(f'<a {_mp(n,a)} aria-label="{n}, {a}. Opens Google Maps"><span><img src="img/bar-{_LG[n][0]}.webp" width="200" height="200" alt="" loading="lazy" style="scale:{_LG[n][1]}"></span>{n}</a>' for n in b)+'</div></li>' for i,(a,b) in enumerate(_AR.items(),1))+'</ul></section>'
+# the green logo wall on white from 27 Dec (git 0a268e4), under the big "pouring" heading. Jai: only the logos
+_LG={'murphies':(124,400,400),'bntr':(164,520,294),'malaka':(156,506,400),'sante':(88,275,400),'trooh':(98,306,400),'oi':(112,374,400),'grove':(150,519,400),'layers':(170,520,345),'leplaisir':(172,520,304),'gulp':(152,520,379)}
+from urllib.parse import quote_plus as _q
+POUR='<section class="fnd po" id="bars" aria-labelledby="fnT"><div class="fw"><h2 id="fnT" class="po-t"><span>Where we&rsquo;re</span> <b class="ol">pouring</b></h2><p class="fw-s">Ask for Barely at these 10 bars in Pune. Tap one to open it in Maps.</p><div class="fw-f" role="group" aria-label="Show bars by area"><button type="button" aria-pressed="true">All <i>10</i></button>'+''.join(f'<button type="button" data-area="{a}" aria-pressed="false">{a} <i>{sum(x[1]==a for x in BARS)}</i></button>' for a in _AR)+'</div><ul class="fw-l" id="fwL">'+''.join(f'<li data-area="{a}"><a style="--n:{i}" href="https://www.google.com/maps/search/?api=1&amp;query={_q(n+" "+a+" Pune")}" target="_blank" rel="noopener" aria-label="{n}, {a}. Open in Google Maps"><span class="fw-g"><i style="-webkit-mask-image:url(img/at-{f}.webp);mask-image:url(img/at-{f}.webp);--w:{_LG[f][0]}px;--r:{_LG[f][1]}/{_LG[f][2]}"></i></span><span class="fw-c" aria-hidden="true"><span>{a}</span><span>Open in Maps</span></span></a></li>' for i,(n,a,f) in enumerate(BARS))+'</ul></div></section>'
 def _r(a,b):
     global _n
     assert _n.count(a)==1,(_n.count(a),a[:60]);_n=_n.replace(a,b)
@@ -19,6 +20,6 @@ _r(FIND,POUR);_r(HOME,NSHOP)
 _r('<title>Barely home, version B</title>','<title>Barely home, new version</title>')
 exec(compile(open('home/sticker.py',encoding='utf-8').read(),'home/sticker.py','exec'))
 assert _n.count(FOOT)==3;_n=_n.replace(FOOT,SFOOT)
-_r('</head>','<link rel="stylesheet" href="home/kettle.css"><link rel="stylesheet" href="home/sticker.css"></head>')
-_r('<script src="home/h.js"></script>','<script src="home/h.js"></script><script src="home/kettle.js"></script><script src="home/sticker.js"></script>')
+_r('</head>','<link rel="stylesheet" href="home/find.css"><link rel="stylesheet" href="home/kettle.css"><link rel="stylesheet" href="home/sticker.css"></head>')
+_r('<script src="home/h.js"></script>','<script src="home/h.js"></script><script src="home/find.js"></script><script src="home/kettle.js"></script><script src="home/sticker.js"></script>')
 open('home-new.html','w',encoding='utf-8',newline='\n').write(_n)

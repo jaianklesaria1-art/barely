@@ -17,5 +17,4 @@ G.from('.po h2 b',{xPercent:16,ease:'none',scrollTrigger:{trigger:'.po h2',start
 const pour=(li,trigger,start,end)=>{const g=G.timeline({scrollTrigger:{trigger,start,end,scrub:true}});g.fromTo(li,{'--f':'100%'},{'--f':'0%',duration:1,ease:'power1.inOut'},0).fromTo(li,{'--s':0},{'--s':1,duration:.4,ease:'none'},.5)};
 const side=()=>innerWidth>760;
 $$('.ks .pn').forEach((e,i)=>side()?pour(e,'.ks .pns',`top ${88-i*8}%`,`top ${46-i*10}%`):pour(e,'.ks .pns','top 88%','top 48%'));
-$$('.po li').forEach((e,i)=>innerWidth>1100?pour(e,'.po ul',`top ${88-i*12}%`,`top ${54-i*12}%`):pour(e,e,'top 92%','top 55%'));
 })();
