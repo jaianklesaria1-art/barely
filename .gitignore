@@ -166,7 +166,5 @@
 !/home/merch.css
 !/home/merch.py
 
-# shop page previews H1 and H2 (waiting for pick)
+# beers: panels, popup, shop page
 !/home/shop2.css
-!/shop-h1.html
-!/shop-h2.html

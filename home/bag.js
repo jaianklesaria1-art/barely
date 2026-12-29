@@ -16,9 +16,9 @@ bx.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  else if(d.d){const o=d.b==='hazy'?'juicy':'hazy';m[d.b]=Math.max(0,Math.min(n,m[d.b]+ +d.d));m[o]=n-m[d.b];upd()}
  else if(b.matches('.ab2')){if(Shop.add('box',n,1,{...m}))Shop.openCart();else Shop.toast('That\u2019s all we have of this mix right now.')}});
 Shop.on(ui);upd();
-/* on the home page the bag is the last beer card: go to the beers, and on phones slide to it */
-const row=$('.row');if(!row)return;
-const go=now=>{const y=$('#shop').getBoundingClientRect().top+scrollY-(ph()?58:66);window.lenis?lenis.scrollTo(y,{immediate:now}):scrollTo(0,y);if(ph())row.scrollTo({left:row.scrollWidth,behavior:now||calm?'auto':'smooth'})};
+/* on the home page the bag is the last panel: go to the beers, and on phones slide to it */
+const row=$('.pns');if(!row)return;
+const go=now=>{const y=$(ph()?'#shop':'.pns').getBoundingClientRect().top+scrollY-(ph()?58:84);window.lenis?lenis.scrollTo(y,{immediate:now}):scrollTo(0,y);if(ph())row.scrollTo({left:row.scrollWidth,behavior:now||calm?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#box"]');if(!a)return;e.preventDefault();e.stopPropagation();const d=a.closest('dialog');if(d&&d.open)d.close();setTimeout(go,60)},true);
 if(location.hash==='#box')addEventListener('load',()=>setTimeout(()=>go(true),120));
 })();

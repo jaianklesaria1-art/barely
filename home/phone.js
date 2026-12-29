@@ -1,5 +1,5 @@
 /* Phone version of home-b: beer tabs, the bottom button that knows your cart, and one-tap colour preview */
-(()=>{const {$,$$,calm,ph}=L,row=$('.row'),cd=$$('.cd',row),tb=$$('.tabs3 button'),ob=$('.obr');
+(()=>{const {$,$$,calm,ph}=L,row=$('.pns'),cd=$$('.pn',row),tb=$$('.tabs3 button'),ob=$('.obr');
 /* tabs follow the swipe, and a tap slides to that beer */
 const left=c=>c.offsetLeft-cd[0].offsetLeft;
 const mark=()=>{let n=0;cd.forEach((c,i)=>{if(Math.abs(left(c)-row.scrollLeft)<Math.abs(left(cd[n])-row.scrollLeft))n=i});
