@@ -16,8 +16,6 @@ body.v-b,body.v-b .lbl{--g:max(clamp(28px,5vw,80px),calc(50vw - 620px));--h2:cla
 .v-b .st:first-child{width:44vw}.v-b .st h2{font-size:clamp(56px,5.8vw,92px);line-height:.95}.v-b .st:first-child p,.st p{font-size:18px;margin-top:16px}.sts{width:min(32vw,440px)}.v-b .st h3,.v-b .st:last-child h3{font-size:clamp(34px,3.4vw,52px)}
 /* how we brew */
 .v-b .rol{--len:min(46vw,740px)}.v-b main .stp-h{font-size:var(--h2)}.stp{padding-inline:var(--g)}.v-b main .stp h3{font-size:clamp(60px,7vw,116px)}.v-b main .stp li:nth-child(odd) h3{-webkit-text-stroke-width:4px}.stp p{font-size:18px;margin-top:8px}
-/* gallery: the wall opens to the column, under the menu bar */
-.ow-s{box-sizing:border-box;padding:92px var(--g) 36px}
 /* pouring */
 .fnd{padding-block:88px}.fnd .fw{max-width:none}.v-b main .fnd .po-t{font-size:var(--h2);line-height:1}.v-b main .fnd .po-t :is(span,b){display:inline;font-size:inherit}.fnd .fw-s{font-size:18px}.fw-l{margin-top:32px}.fw-l a{padding:22px 14px 16px;border-radius:18px}.fw-g{height:104px}.fw-g i{width:calc(var(--w)*.82)}.fw-c{margin-top:14px}
 /* what people say */
