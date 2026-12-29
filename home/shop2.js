@@ -10,6 +10,9 @@ $$('[data-pop]').forEach(b=>{const k=b.dataset.pop,d=$('#pop-'+k),c=b.closest('.
 if(calm)return;
 const F=$$('.fy').map(e=>({e,s:+e.dataset.s,h:e.parentElement})),P=$$('.pn');let mx=0,my=0,tx=0,ty=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5}},{passive:true});
+/* 3D hover: the nearer a piece is, the more it follows the mouse */
+P.forEach(p=>{let x=0,y=0,a=0,b=0,on=0;const tick=()=>{x+=(a-x)*.1;y+=(b-y)*.1;p.style.setProperty('--mx',x.toFixed(3));p.style.setProperty('--my',y.toFixed(3));if(on||Math.abs(x)+Math.abs(y)>.004)requestAnimationFrame(tick);else on=0};
+ p.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=p.getBoundingClientRect();a=(e.clientX-r.left)/r.width*2-1;b=(e.clientY-r.top)/r.height*2-1;if(!on){on=1;tick()}});p.addEventListener('pointerleave',()=>{a=b=on=0})});
 const wrap=$('.pns');
 const run=()=>{mx+=(tx-mx)*.07;my+=(ty-my)*.07;const H=innerHeight,t=performance.now()/1000;
  for(const o of F){const r=o.h.getBoundingClientRect();if(r.bottom<-200||r.top>H+200)continue;const d=r.top+r.height/2-H/2,w=o.s*46;

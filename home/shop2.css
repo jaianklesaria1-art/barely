@@ -59,3 +59,15 @@ main .pop-x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-i
 .pn-b{margin:8px 0 12px}.pn .yb{gap:8px;margin-bottom:14px}main .pn .yb-a{height:58px;padding:0 22px}.hs .mch{width:calc(100% - 28px)}
 html:has(.pop[open]){overflow:hidden}.pop{width:100%;max-width:none;margin:auto 0 0;max-height:92dvh;border-radius:26px 26px 0 0}.pop[open]{display:block}.pop-p{position:absolute;right:0;top:0;width:46%;height:172px}.pop-p .bot{left:32%;top:14px;height:175%}.pop-p .fb{translate:-26px 0}.pop-p .ff{display:none}
 .pop-d{padding:26px 14px 18px;gap:14px}.pop-d .pn-f{padding-top:4px}.v-b main .pop h3{font-size:12vw;max-width:54%;min-height:2em;padding-bottom:10px}.pop-d>:not(.pn-f,h3){position:relative;z-index:3}main .pop .tbx-b{gap:0}main .pop .tbx-b button{padding:0 min(2.1vw,11px);font-size:16px}.pop .tbx{padding:6px}.pop .tbx-p dl{gap:0 16px}.pop .tbx-p dl div{font-size:16px;gap:4px}main .pop .yb-c button{height:46px}}
+/* 3D hover, mouse only: the ingredients fly out over the edges, the bottle steps forward, the fruit behind it grows */
+.zz{display:none}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+.pns{overflow-x:clip}.pn{overflow:visible}.pn-b{clip-path:inset(-200px 0)}.pn:is(:hover,:has(.pn-o:focus-visible)){z-index:5}
+.zz{display:block;position:absolute;inset:0;z-index:6;pointer-events:none;perspective:900px}
+.zz i{position:absolute;display:block;transform:translate3d(calc(var(--mx,0)*var(--z)*26px),calc(var(--my,0)*var(--z)*26px),0)}
+.zz img{display:block;width:100%;opacity:0;transform:translate(var(--sx),var(--sy)) rotate(calc(var(--r) + 150deg)) scale(0);transition:transform .4s cubic-bezier(.5,0,.8,.4),opacity .1s .3s;filter:drop-shadow(0 22px 18px rgba(9,26,15,.42))}
+.pn:is(:hover,:has(.pn-o:focus-visible)) .zz img{opacity:1;transform:perspective(700px) rotateX(var(--tx)) rotateY(var(--ty)) rotate(var(--r));transition:transform .75s cubic-bezier(.3,1.5,.5,1) var(--d),opacity .1s var(--d)}
+.pn .fy{transition:scale .7s cubic-bezier(.2,.8,.2,1),filter .5s}.pn:hover .fy{scale:1.16;filter:blur(3px)}
+.pn-b .bot{transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}.pn:is(:hover,:has(.pn-o:focus-visible)) .pn-b .bot{transform:perspective(900px) translate3d(calc(var(--mx,0)*14px),6px,0) rotateY(calc(var(--mx,0)*16deg)) rotate(-4deg)}
+.pn.n-bag .bga{transition:transform .7s cubic-bezier(.3,1.5,.5,1)}.pn.n-bag:hover .bga{transform:perspective(900px) translate3d(0,-6px,50px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.zz{display:none!important}.pn .bot,.pn .bga,.pn .fy{transition:none!important;transform:none!important;scale:1!important}}
