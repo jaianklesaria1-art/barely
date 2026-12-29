@@ -3,16 +3,16 @@
    Opened as a file it is a DESIGN PROTOTYPE: everything stays in this browser only (localStorage). */
 (()=>{
 const KEY='barely-shop-1';
-/* 12 = two 6-packs. No multi-buy discount is set: Barely has not given one. */
-const PRICES={4:799,6:1149,12:2298};
+/* From Jai, 29 Dec 2026: 1 bottle is the MRP, then packs of 3, 6 and 12 */
+const PRICES={1:200,3:599,6:999,12:1799};
 /* BAG RETURN OFFER: Barely said 15 to 20% off. Change this one number and every page follows. */
 let BAG=15;
 /* false hides the bag return everywhere. Set to true to bring it back */
 const BAG_ON=false;
 const CAT={
-  hazy:{id:'hazy',name:'Hazy Wit',style:'Witbier',tag:'The hazy one',img:'img/hazy-art.webp',bg:'#EFCB85'},
-  juicy:{id:'juicy',name:'Juicy Lager',style:'Lager',tag:'The crisp one',img:'img/juicy-art.webp',bg:'#A7B884'},
-  variety:{id:'variety',name:'Variety Pack',style:'Hazy Wit + Juicy Lager',tag:'Can’t pick a favourite?',img:'img/variety-green.webp',bg:'#F4F1E6'},
+  hazy:{id:'hazy',name:'Hazy Wit',style:'Witbier',tag:'The hazy one',img:'img/cart-hazy.webp',bg:'#A8B893'},
+  juicy:{id:'juicy',name:'Juicy Lager',style:'Lager',tag:'The crisp one',img:'img/cart-juicy.webp',bg:'#819382'},
+  variety:{id:'variety',name:'Variety Pack',style:'Hazy Wit + Juicy Lager',tag:'Can’t pick a favourite?',img:'img/cart-variety.webp',bg:'#FFFEFA'},
   box:{id:'box',name:'Your bag',style:'Hazy Wit + Juicy Lager',tag:'Your own mix',img:'img/tote-mini.svg',bg:'#E6EBD8'}
 };
 /* SAMPLE coupon for the prototype only. Real coupons are made by the owner in the dashboard. */
@@ -24,6 +24,8 @@ const fresh=()=>({cart:[],stock:{...START_STOCK},coupon:null,src:null,orders:{},
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 if(!BAG_ON)S.bag=false;
+/* a saved cart may hold a pack size we no longer sell */
+const tidy=()=>{S.cart=S.cart.filter(l=>PRICES[l.pack])};tidy();
 if(new URLSearchParams(location.search).has('reset')){S=fresh()}
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));subs.forEach(f=>f())};
 const subs=[];
@@ -39,8 +41,8 @@ const need=(id,pack,mix)=>id==='box'?{hazy:mix.hazy,juicy:mix.juicy}:id==='varie
 function used(except){const u={hazy:0,juicy:0};S.cart.forEach((l,i)=>{if(i===except)return;const n=need(l.id,l.pack,l.mix);for(const k in n)u[k]+=n[k]*l.qty});return u}
 /* how many more packs of this kind can go in the cart */
 function canAdd(id,pack,except,mix){const u=used(except),n=need(id,pack,mix);let m=99;for(const k in n)if(n[k]>0)m=Math.min(m,Math.floor((S.stock[k]-u[k])/n[k]));return Math.max(0,m)}
-function stockLabel(id){const n=need(id,4);let packs=99;for(const k in n)packs=Math.min(packs,Math.floor(S.stock[k]/n[k]));
-  if(packs<=0)return{state:'out',text:'Sold out'};if(packs<=5)return{state:'low',text:'Only '+packs+' four-packs left'};return{state:'in',text:'In stock'}}
+function stockLabel(id){const n=need(id,6);let packs=99;for(const k in n)packs=Math.min(packs,Math.floor(S.stock[k]/n[k]));
+  if(packs<=0)return{state:'out',text:'Sold out'};if(packs<=5)return{state:'low',text:'Only '+packs+' six-packs left'};return{state:'in',text:'In stock'}}
 
 /* a box line also carries its mix, e.g. {hazy:4,juicy:2} */
 const sameMix=(a,b)=>(!a&&!b)||(a&&b&&a.hazy===b.hazy&&a.juicy===b.juicy);
@@ -68,7 +70,7 @@ function placeOrder(o){const id='BB-'+(++S.seq);const now=Date.now();
 /* how a cart or order line reads everywhere (cart, checkout, order page) */
 function lineInfo(l){const c=CAT[l.id]||CAT.variety;
   const mix=l.mix?[l.mix.hazy&&l.mix.hazy+' Hazy Wit',l.mix.juicy&&l.mix.juicy+' Juicy Lager'].filter(Boolean).join(', '):'';
-  return{name:l.id==='box'?'Bag of '+l.pack:c.name,sub:mix||'Pack of '+l.pack,img:c.img,bg:c.bg}}
+  return{name:l.id==='box'?'Bag of '+l.pack:c.name,sub:mix||(l.pack===1?'1 bottle':'Pack of '+l.pack),img:c.img,bg:c.bg}}
 /* PROTOTYPE RULE: Pune pincodes 411001-411062 count as inside the delivery area.
    The real site measures the distance from the Mundhwa brewery (20 km) using the full address. */
 const inArea=p=>/^4110(0[1-9]|[1-5]\d|6[0-2])$/.test(p);
@@ -86,7 +88,7 @@ async function api(url,data){let r,j;
   catch(e){throw Object.assign(new Error('We can’t reach our shop right now. Check your internet and try again.'),{code:0})}
   if(r.status!==200)throw Object.assign(new Error(j.error||'Something went wrong. Please try again.'),{code:r.status});return j}
 const cartLines=()=>S.cart.map(l=>({id:l.id,pack:l.pack,qty:l.qty,mix:l.mix}));
-async function refresh(){const d=await api('/api/shop');LIVE=true;Object.assign(PRICES,d.prices);BAG=d.bag;S.stock={...d.can};Shop.live=d;
+async function refresh(){const d=await api('/api/shop');LIVE=true;for(const k in PRICES)delete PRICES[k];Object.assign(PRICES,d.prices);tidy();BAG=d.bag;S.stock={...d.can};Shop.live=d;
   document.querySelectorAll('[data-bagpct]').forEach(e=>e.textContent=BAG);save();return d}
 /* tracking links of orders made in this browser, newest first */
 const remember=t=>{S.mine=[t,...(S.mine||[]).filter(x=>x!==t)].slice(0,10);save()};

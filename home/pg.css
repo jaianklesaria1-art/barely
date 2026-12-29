@@ -1,5 +1,5 @@
 /* PREVIEW: page background options on emerald. ?pg=white, sage, foam, light, now. Delete the unused ones once picked */
-body.v-b.lux[data-pg=white],body.v-b.lux[data-pg=light]{--m:#FFFFFF;--pp:#FFFFFF;--cr:#FFFFFF;--ctat:#FFFFFF;--vc:#ECE7DA;--al:#ECE7DA}
+body.v-b.lux[data-pg=white],body.v-b.lux[data-pg=light]{--m:#FFFEFA;--pp:#FFFEFA;--cr:#FFFEFA;--ctat:#FFFEFA;--vc:#EFEDE5;--al:#EFEDE5}
 body.v-b.lux[data-pg=sage]{--m:#DFE8DA;--pp:#DFE8DA;--cr:#DFE8DA;--ctat:#F4F8F1;--vc:#F4F8F1;--al:#F4F8F1}
 body.v-b.lux[data-pg=foam]{--m:#FFF8E3;--pp:#FFF8E3;--cr:#FFF8E3;--ctat:#FFF8E3;--vc:#F6E6BC;--al:#F6E6BC}
 body.v-b.lux[data-pg=light] main .shp{background:#fff;color:var(--ms)}

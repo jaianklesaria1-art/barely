@@ -23,7 +23,7 @@ $$('canvas.turn').forEach(async c=>{const n=c.dataset.b,b=B[n];c.width=b.w*Q;c.h
   if(c.dataset.spin&&!calm){let on=0;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(c);let l=0;const f=t=>{if(on&&t-l>32){a+=(t-(l||t))/1000*+c.dataset.spin;draw();l=t}else if(!on)l=t;requestAnimationFrame(f)};requestAnimationFrame(f)}});
 
 /* any block with data-buy="hazy|juicy|variety|box": pack buttons, price and add to cart */
-$$('[data-buy]').forEach(r=>{const id=r.dataset.buy;let n=+(r.dataset.n||4);const mix=()=>id==='box'?{hazy:n/2,juicy:n/2}:undefined;
+$$('[data-buy]').forEach(r=>{const id=r.dataset.buy;let n=+(r.dataset.n||6);const mix=()=>id==='box'?{hazy:n/2,juicy:n/2}:undefined;
   const ui=()=>{$$('[data-n]',r).forEach(b=>{if(b!==r)b.setAttribute('aria-pressed',+b.dataset.n===n)});$$('[data-price]',r).forEach(p=>p.textContent=Shop.inr(Shop.PRICES[n]));$$('[data-per]',r).forEach(p=>p.textContent=Shop.inr(Shop.PRICES[n]/n));const no=Shop.canAdd(id,n,undefined,mix())<1;$$('[data-add]',r).forEach(b=>b.toggleAttribute('data-out',no))};
   r.addEventListener('click',e=>{const p=e.target.closest('button[data-n]');if(p){n=+p.dataset.n;ui()}if(e.target.closest('[data-add]')){if(Shop.add(id,n,1,mix()))Shop.openCart();else Shop.toast('That’s all we have of this one right now.')}});Shop.on(ui);ui()});
 

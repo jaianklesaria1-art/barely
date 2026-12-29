@@ -11,7 +11,7 @@ row.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});ma
 const q0=['hazy','juicy','variety'].indexOf(new URLSearchParams(location.search).get('b'));if(q0>-1&&ph())requestAnimationFrame(()=>row.scrollTo({left:left(cd[q0])}));
 /* bottom button */
 const ui=()=>{const n=Shop.state.cart.reduce((a,l)=>a+l.pack*l.qty,0);ob.dataset.full=n?1:'';
- ob.innerHTML=n?`<span>View cart, ${n} bottles</span><b>${Shop.inr(Shop.totals().total)}</b>`:`<span>Order now</span><b>from ${Shop.inr(Shop.PRICES[4])}</b>`};
+ ob.innerHTML=n?`<span>View cart, ${n} bottle${n>1?'s':''}</span><b>${Shop.inr(Shop.totals().total)}</b>`:`<span>Order now</span><b>from ${Shop.inr(Shop.PRICES[1])}</b>`};
 Shop.on(ui);ui();
 ob.addEventListener('click',e=>{if(ob.dataset.full){e.preventDefault();e.stopPropagation();Shop.openCart()}});
 const lb=$('.lbl'),fq=$('.fqq'),sh=$('#shop'),dk=$$('.sy'),fb=$('.fnd'),over=(e,y)=>{const r=e.getBoundingClientRect();return r.top<y&&r.bottom>y};

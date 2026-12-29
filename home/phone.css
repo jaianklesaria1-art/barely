@@ -13,8 +13,8 @@
  .shp{display:flex;flex-direction:column;padding:20px 0 34px!important;scroll-margin-top:58px}
  .shp h2{font-size:min(11.4vw,54px)!important;line-height:1;white-space:nowrap}
  .tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:14px 14px 0;padding:4px;border-radius:99px;background:rgba(255,248,236,.12);position:relative;z-index:7}
- main .tabs3 button{height:44px;border-radius:99px;font:600 15.5px/1 var(--bf);color:#FFF8EC;white-space:nowrap;transition:background .2s,color .2s}
- main .tabs3 [aria-pressed=true]{background:#FFF8EC;color:#0F2A1B}
+ main .tabs3 button{height:44px;border-radius:99px;font:600 15.5px/1 var(--bf);color:#FFFEFA;white-space:nowrap;transition:background .2s,color .2s}
+ main .tabs3 [aria-pressed=true]{background:#FFFEFA;color:#204B2E}
  .row{--h:clamp(400px,calc(100svh - 246px),600px)!important;--bh:calc(var(--h) - 176px)!important;margin:0!important;padding:42px 14px 4px!important}
  .bo{bottom:206px!important}.cd{flex-basis:86vw!important}
  main .pk button{height:50px;font-size:16px}main .bu{min-height:56px;font-size:18px}
@@ -37,19 +37,19 @@
  .v-b .fqq{padding:44px 18px 112px;gap:12px}.v-b .fqq h2{font-size:13vw}.fqq summary{min-height:56px;align-items:center;padding:8px 0;font-size:18px}
  /* bottom button: shows the price, then your cart. Turns yellow on dark sections so you always see it */
  .obr{justify-content:space-between!important;min-height:58px;padding:0 24px;font:700 18px/1 var(--bf);transition:translate .3s,visibility .3s,background .25s,color .25s}.obr b{font-weight:600;font-size:17px}
- .v-b .obr.lt{background:#F5CE5A;color:#0F2A1B}
+ .v-b .obr.lt{background:#A8B893;color:#204B2E}
  body.mo .pals{visibility:hidden}
  /* menu: big rows, tracking gets its own button at the thumb */
  .mm{justify-content:flex-start;gap:0;padding:82px 20px max(20px,env(safe-area-inset-bottom));overflow-y:auto}
  .mm a{font-size:min(9.4vw,42px);min-height:clamp(48px,8.6svh,66px);display:flex;align-items:center;flex:none;border-bottom:1px solid rgba(255,248,236,.18)}
- .mm a:last-child{margin-top:auto;border:0;border-radius:99px;justify-content:center;background:#F5CE5A;color:#0F2A1B;font:700 18.5px/1 var(--bf);min-height:60px}
+ .mm a:last-child{margin-top:auto;border:0;border-radius:99px;justify-content:center;background:#A8B893;color:#204B2E;font:700 18.5px/1 var(--bf);min-height:60px}
  /* cart: comes up from the bottom, near the thumb */
  .cart-sheet{top:auto;width:100%;height:min(88svh,680px);border-radius:26px 26px 0 0;transform:translateY(100%);overflow:hidden}
  .cart-top{padding:16px 18px 10px}.cart-top h2{font-size:29px;text-transform:none;letter-spacing:-.02em}.cart-free{margin:0 18px;background:#E3EBCB}.cart-body{padding:2px 18px;overscroll-behavior:contain}
  .cinfo b{text-transform:none;font-size:18px}.cinfo>span{font-size:14.5px}.qty button{width:44px;height:42px;font-size:20px}.qty span{font-size:17px}
  .crm{min-height:44px;display:inline-flex;align-items:center;font-size:15px;margin:0}.cend b{font-size:18px}
  .cart-foot{padding:12px 18px max(14px,env(safe-area-inset-bottom))}.csum{margin-bottom:10px}.csum div{font-size:16px}.csum .tot{font-size:21px}.cart .cnote{font-size:13.5px;margin-top:8px}
- .page .cart .dw-go{background:#F5CE5A;color:#0F2A1B;text-transform:none;letter-spacing:0;font-size:19px;box-shadow:none;padding:6px 6px 6px 24px}.page .cart .dw-go .ar{background:#0F2A1B;color:#F5CE5A}
+ .page .cart .dw-go{background:#A8B893;color:#204B2E;text-transform:none;letter-spacing:0;font-size:19px;box-shadow:none;padding:6px 6px 6px 24px}.page .cart .dw-go .ar{background:#204B2E;color:#A8B893}
  .page .cart .pill{text-transform:none;letter-spacing:0;font-size:17px;min-height:52px;padding:0 26px}
  /* preview only: one dot, tap for the next colour */
  .pals{top:auto;bottom:86px;right:12px;padding:4px}.pals button{display:none;width:34px;height:34px}.pals [aria-pressed=true]{display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
@@ -60,7 +60,7 @@
  /* bottom button shows as soon as the beer cards have gone up, see phone.js */
  .obr.off.show{translate:none;visibility:visible}.obr:not(.show){translate:0 90px;visibility:hidden}
  /* menu open: dark bar, light logo, and the lines turn into a cross */
- body.mo .nv,body.mo .nv.on{background:transparent;color:#FFF8EC}.bg3::before,.bg3::after{transition:rotate .25s}
+ body.mo .nv,body.mo .nv.on{background:transparent;color:#FFFEFA}.bg3::before,.bg3::after{transition:rotate .25s}
  body.mo .bg3::before{top:21px;height:0;border-bottom:0;rotate:45deg}body.mo .bg3::after{rotate:-45deg}
  .bagrow{padding-block:9px!important}
  .pals{top:8px!important;bottom:auto!important;left:58px!important;right:auto!important;box-shadow:none;background:none}.pals [aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px rgba(0,0,0,.45)!important}

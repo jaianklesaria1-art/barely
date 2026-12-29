@@ -30,3 +30,7 @@ main .kd .kd-b:active{transform:scale(.98)}
 @media(max-width:760px){.cd .kd{left:16px;right:16px;bottom:16px}.cd .kd-f{margin:0}.kd-r{margin:9px 0 10px;padding-top:9px}main .kd-c button{width:50px;height:50px}.kd-w,.cd .kd-e{font-size:16px}main .kd .kd-b{height:60px;padding-right:6px;font-size:19px}.kd-b i{width:48px;height:48px}
 .row{--bh:calc(var(--h) - 208px)!important}.bo{bottom:236px!important}}
 @media(prefers-reduced-motion:reduce){.kd-c svg,.kd-b,.kd-b *,.kd-b i::before{transition:none!important}}
+/* four pack sizes (1, 3, 6, 12): smaller caps on narrow cards, and the price for each drops away when there is no room */
+@container (max-width:318px){.kd-r{gap:6px}main .kd-c button{width:46px;height:46px}.kd-c b{font-size:20px}}
+@container (max-width:270px){.kd-c{gap:2px}main .kd-c button{width:44px;height:44px}.cd:not(.c-variety) .kd-e{display:none}}
+@container (max-width:200px){.kd-c{gap:0;margin-left:-5px}}

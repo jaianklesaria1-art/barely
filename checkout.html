@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#224B2E">
+<meta name="theme-color" content="#204B2E">
 <title>Checkout · Barely Brewing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
@@ -217,7 +217,7 @@ async function payLive(){wait(true);$('#payFail').classList.remove('on');let o;
   catch(e){say(esc(e.message));wait(false);if(e.code===409)Shop.refresh().catch(()=>{});return}
   S.pending=o.token;Shop.save();$('#payAmt').textContent=inr(o.total);startHold(o.hold);
   if(o.practice){$('#rzPay').textContent='Pay '+inr(o.total);$('#rzAmt').textContent=inr(o.total);rz.hidden=false;$('#rzPay').focus();wait(false);live=o;return}
-  let done=false;const w=new Razorpay({key:o.key,order_id:o.order,amount:o.total*100,currency:'INR',name:'Barely Brewing',description:'Order '+o.id,prefill:{name:D.nm,contact:'+91'+D.ph,email:D.em||undefined},theme:{color:'#224B2E'},handler:r=>{done=true;confirmPaid(o,r)},modal:{ondismiss:()=>{if(done)return;wait(false);say('You closed the payment window. If you haven’t paid, tap Pay to try again. If money has left your account, don’t pay again: <a href="order.html?t='+o.token+'">check this order</a>.')}}});
+  let done=false;const w=new Razorpay({key:o.key,order_id:o.order,amount:o.total*100,currency:'INR',name:'Barely Brewing',description:'Order '+o.id,prefill:{name:D.nm,contact:'+91'+D.ph,email:D.em||undefined},theme:{color:'#204B2E'},handler:r=>{done=true;confirmPaid(o,r)},modal:{ondismiss:()=>{if(done)return;wait(false);say('You closed the payment window. If you haven’t paid, tap Pay to try again. If money has left your account, don’t pay again: <a href="order.html?t='+o.token+'">check this order</a>.')}}});
   w.on('payment.failed',()=>say(FAIL));w.open()}
 let live=null;
 $('#payBtn').onclick=()=>{if(LV)return payLive();if(Shop.WEB)return;if(Date.now()>holdEnd){startHold()}$('#payFail').classList.remove('on');$('#rzPay').textContent='Pay '+$('#payAmt').textContent;rz.hidden=false;$('#rzPay').focus()};

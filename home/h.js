@@ -1,5 +1,5 @@
 (()=>{const {$,calm,G,ph,cl,ez}=L,nv=$('#nv'),ly=$('.ly'),slot=$('[data-slot=hazy]'),im=$('.bot',slot),h1=$('.hero2 h1'),g1=$('.g1');
-const from=()=>$('[data-from]').textContent=Shop.inr(Shop.PRICES[4]);Shop.on(from);from();
+const from=()=>$('[data-from]').textContent=Shop.inr(Shop.PRICES[1]);Shop.on(from);from();
 L.onscroll(()=>{nv.classList.toggle('on',scrollY>16);nv.classList.toggle('mv',scrollY>24)});
 /* the bottle lies under the headline, turns on its way down, and lands in its own place in the shop */
 if(ly)L.turn($('canvas',ly),'hazy').then(turn=>{const f=()=>{const W=innerWidth,H=innerHeight,m=ph(),len=ly.offsetHeight,r=im.getBoundingClientRect(),y=scrollY,cy=r.top+r.height/2;

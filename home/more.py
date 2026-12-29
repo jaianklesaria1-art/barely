@@ -6,8 +6,8 @@ LBL=_re.sub(r'<div class="tbs">.*?</div>','',LBL,flags=_re.S)  # no fact boxes (
 LBL=_re.sub(r'<div class="two".*?</div>','',LBL,flags=_re.S)  # white bottle all the time (Jai, 23 Dec), so no beer switch here
 # ingredients, the 85 calories and preservatives (Jai, 28 Dec); no sugar, no nutrition table. The comparison and the shop page carry the numbers
 LBL=_re.sub(r'<div class="st"><h3>0 g sugar.*?</div>\n?','',LBL,flags=_re.S).replace('<section class="lbl"','<section class="lbl" data-facts="0,1,3"')
-LBL=LBL.replace('For the whole 330 ml bottle.','In a 330 ml bottle of Hazy Wit. Juicy Lager has 87.')
-assert LBL.count('<h')==4 and 'Juicy Lager has 87' in LBL and 'class="two"' not in LBL and 'tbs' not in LBL and 'to hide' in LBL
+LBL=LBL.replace('For the whole 330 ml bottle.','In a 330 ml bottle of Hazy Wit. Juicy Lager has 87.').replace('Water, malted barley, corn, hops and yeast. <span data-t="con">Contains wheat.</span>','Water, malted barley, oats, oranges, coriander, hops and yeast. <span data-t="con">Contains wheat, barley and oats.</span>')
+assert 'coriander' in LBL and LBL.count('<h')==4 and 'Juicy Lager has 87' in LBL and 'class="two"' not in LBL and 'tbs' not in LBL and 'to hide' in LBL
 ROL='''<section class="rol" data-k="hazy" aria-label="Stay out late, wake up great"><div class="stk"><div class="mvr"><div class="lb l-hazy"><canvas></canvas></div></div></div>
 <div class="go"><div class="r1"><p class="ol">Stay<br>out<br>late</p><p class="so">Wake<br>up<br>great</p></div></div></section>'''
 def step(k):
@@ -15,7 +15,7 @@ def step(k):
     return f'<div class="bxt t-{k}"><div class="tb0"><img src="mix/img/front-{k}.webp" alt="" loading="lazy"></div><div class="tq"><h3>{n}</h3><div class="ct"><button type="button" data-b="{k}" data-d="-1" aria-label="One less {n}">&minus;</button><output data-q="{k}">2</output><button type="button" data-b="{k}" data-d="1" aria-label="One more {n}">+</button></div></div></div>'
 BOX=f'''<section class="bxs" id="box" aria-labelledby="bxT"><div class="tg4">
 <div class="bxt t-bag"><h2 id="bxT">Build your bag</h2><p>Mix the two beers any way you like. <span class="lp">The tote is yours to keep.</span></p><div class="tt" aria-hidden="true"><img class="tb" src="img/tote-back.svg" alt=""><div class="cr"></div><div class="tf"><img src="img/tote-front.svg" alt=""><img class="lg" src="img/logo.webp" alt=""></div></div></div>
-<div class="bxt t-size"><h3>How many?</h3><div class="sz" role="group" aria-label="Number of bottles"><button type="button" data-z="4"></button><button type="button" data-z="6"></button><button type="button" data-z="12"></button></div></div>
+<div class="bxt t-size"><h3>How many?</h3><div class="sz" role="group" aria-label="Number of bottles"><button type="button" data-z="3"></button><button type="button" data-z="6"></button><button type="button" data-z="12"></button></div></div>
 {step('hazy')}{step('juicy')}
 <div class="bxt t-buy"><div class="qm" role="group" aria-label="Quick mixes"><button type="button" data-m="half">Half and half</button><button type="button" data-m="hazy">All Hazy</button><button type="button" data-m="juicy">All Juicy</button></div><p class="sum" aria-live="polite"></p><button type="button" class="ab2"><span>Add to cart</span><span class="pr"><s hidden></s><b></b></span></button></div>
 </div></section>'''

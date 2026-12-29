@@ -5,8 +5,8 @@ if(!S)return;
 const bt=$('.bt',S),cv=$('canvas',S),im=$('.bt img',S),ik=$('.bt .ink',S),sp=$('.spot',S),sc=$('.scr',S),st=$$('.st',S),tb=$$('.tbs button',S);
 /* where each thing is printed, as parts of the bottle lying on its side: left, right, top, bottom, zoom */
 const D={
- hazy:{cal:85,con:'Contains wheat.',r:1109/4242,p:[[.091,.197,.205,.335,1],[.086,.176,.365,.63,1],[.194,.287,.21,.6,1.12],[.091,.19,.7,.835,1]]},
- juicy:{cal:87,con:'Contains barley.',r:1176/4508,p:[[.111,.213,.285,.415,1],[.107,.194,.46,.705,1],[.212,.304,.282,.665,1.12],[.114,.21,.78,.9,1]]}
+ hazy:{cal:85,con:'Contains wheat, barley and oats.',r:1109/4242,p:[[0.089,0.200,0.201,0.357,1],[0.083,0.177,0.353,0.615,1],[0.194,0.291,0.474,0.541,1.12],[0.086,0.172,0.719,0.802,1]]},
+ juicy:{cal:87,con:'Contains barley.',r:1176/4508,p:[[0.113,0.221,0.200,0.323,1],[0.108,0.199,0.353,0.615,1],[0.217,0.312,0.474,0.541,1.12],[0.113,0.198,0.719,0.802,1]]}
 };
 /* A: turned to the back, Z: zoomed in, E: where each fact starts, V: how long the move between two facts takes. Phones get longer, calmer moves */
 /* data-facts="0,3" on the section shows only those facts (0 ingredients, 1 calories, 2 sugar, 3 preservatives) */
@@ -20,7 +20,7 @@ const ink=()=>{
  const d=Math.min(devicePixelRatio||1,ph()?2.2:3),l=Math.round(size()*d),w=Math.round(l*D[k].r),id=k+l;
  if(!pr||id===ps)return;
  ps=id;ik.width=w;ik.height=Math.round(l*.42);
- const x=ik.getContext('2d');x.translate(0,l*.49);x.rotate(-Math.PI/2);x.drawImage(pr,0,0,l,w);
+ ik.getContext('2d').drawImage(pr,0,0,ik.width,ik.height); /* print-*.webp is that part of the bottle: .51 to .93 of its height */
 };
 const set=async v=>{
  k=v;S.dataset.k=v;
@@ -30,7 +30,7 @@ const set=async v=>{
  const m=++n;draw=null;
  if(!T[v]){const c=document.createElement('canvas');T[v]={c,f:await L.turn(c,v+'-info')}}
  im.src=`mix/img/info-${v}${ph()?'-s':''}.webp`;
- const g=new Image;g.src=`mix/img/print-${v}.svg`;
+ const g=new Image;g.src=`mix/img/print-${v}.webp`;
  await Promise.all([im.decode().catch(()=>{}),g.decode().catch(()=>{})]);
  if(m!==n)return;
  pr=g;ps='';ink();
