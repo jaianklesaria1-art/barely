@@ -1,6 +1,6 @@
 /* Menu bar: floating copy after the hero (home), phone menu, and a button that leans to the mouse */
 (()=>{const nx=document.querySelector('.kx'),dl=document.querySelector('.kw-m');if(!nx)return;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=document.querySelector('.hero2,[data-hero]');let all=[nx];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=(document.querySelector('[data-hero]')||document.querySelector('.hero2'));let all=[nx];
 if(hero&&!nx.matches('.kx-p')){const f=nx.cloneNode(true);f.removeAttribute('id');f.classList.add('kx-f');f.inert=true;document.body.append(f);all.push(f);
  new IntersectionObserver(([e])=>{f.classList.toggle('on',!e.isIntersecting);f.inert=e.isIntersecting},{rootMargin:'-110px 0px 0px'}).observe(hero)}
 document.addEventListener('click',e=>{if(e.target.closest('.kx-m')){dl.showModal();window.lenis&&lenis.stop()}else if(e.target.closest('.kw-x,.kw-m a')){window.lenis&&lenis.start();dl.close()}},true); /* capture: scrolling must be back on before the link is followed */
