@@ -3,6 +3,7 @@
 !/index.html
 !/img/
 /img/*
+!/img/kettle/
 !/README.md
 !/.gitignore
 !/js/
@@ -17,9 +18,11 @@
 
 # new design (home-b.html): only the files it uses
 !/home-b.html
+!/home-new.html
 !/home/
 /home/*
 !/home/*.js
+!/home/kettle.css
 !/home/*.py
 !/mix/
 /mix/*

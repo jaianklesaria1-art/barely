@@ -63,4 +63,5 @@ for v,s in (('a',A),('b',B)):
 h=open('home-b.html',encoding='utf-8').read();a='<title>Barely home, version B</title>';assert h.count(a)==1
 open('index.html','w',encoding='utf-8',newline='\n').write(h.replace(a,'<title>Barely Brewing · Non alcoholic craft beer, delivered in Pune</title><meta name="description" content="Barely Brewing: India’s 1st non alcoholic craft brewery. Brewed in Pune, delivered in Pune."><meta name="theme-color" content="#204B2E">'))
 exec(compile(open('home/pages.py',encoding='utf-8').read(),'home/pages.py','exec'))
+exec(compile(open('home/kettle.py',encoding='utf-8').read(),'home/kettle.py','exec'))
 print('home-a.html home-b.html index.html shop.html club.html')
