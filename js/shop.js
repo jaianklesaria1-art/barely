@@ -8,7 +8,7 @@ const PRICES={1:200,3:599,6:999,12:1799};
 /* BAG RETURN OFFER: Barely said 15 to 20% off. Change this one number and every page follows. */
 let BAG=15;
 /* false hides the bag return everywhere. Set to true to bring it back */
-const BAG_ON=false;
+const BAG_ON=true;
 const CAT={
   hazy:{id:'hazy',name:'Hazy Wit',style:'Witbier',tag:'The hazy one',img:'img/cart-hazy.webp',bg:'#A8B893'},
   juicy:{id:'juicy',name:'Juicy Lager',style:'Lager',tag:'The crisp one',img:'img/cart-juicy.webp',bg:'#819382'},

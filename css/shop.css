@@ -363,10 +363,10 @@ body.page{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Jo
 }
 
 /* bag return switch: cart and checkout */
-.bagrow{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border:1.5px dashed var(--green);border-radius:16px;background:#FBEBC4;color:#17331F;cursor:pointer;min-height:64px;box-sizing:border-box}
+.bagrow{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border:1.5px dashed var(--green);border-radius:16px;background:#EFEDE5;color:#17331F;cursor:pointer;min-height:64px;box-sizing:border-box}
 .bagrow img{flex:none;width:36px;height:auto}.bagrow span{flex:1}.bagrow b{display:block;font:700 16.5px/1.2 Jost}.bagrow small{display:block;margin-top:2px;font:500 14.5px/1.3 Jost}
 .bagrow input{appearance:none;order:3;flex:none;width:52px;height:30px;margin:0;border-radius:999px;background:#fff;border:2px solid var(--green);position:relative;cursor:pointer;transition:background .2s}
 .bagrow input::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--green);transition:transform .25s}
-.bagrow input:checked{background:var(--green)}.bagrow input:checked::after{transform:translateX(22px);background:#F3B73F}
+.bagrow input:checked{background:var(--green)}.bagrow input:checked::after{transform:translateX(22px);background:#A8B893}
 .bagrow:has(input:checked){background:#DDE9C6;border-style:solid}.bagrow input:focus-visible{outline:3px solid #C9781E;outline-offset:3px}
 #bagBox{margin-top:22px}

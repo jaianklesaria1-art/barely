@@ -19,7 +19,7 @@ _n=_n[:_i]+OPEN+_n[_j:]
 _r(FIND,POUR);exec(compile(open('home/bento.py',encoding='utf-8').read(),'home/bento.py','exec'))
 _a=NSHOP.index('<article class="pn n-bag"');_b=NSHOP.index('</article>',_a)+10;NSHOP=NSHOP[:_a]+NSHOP[_b:];assert '<button type="button">Your bag</button>' in NSHOP
 NSHOP=NSHOP.replace('<button type="button">Your bag</button>','')
-_r(HOME,NSHOP+BENTO);_r('<script src="home/bag.js"></script>','<script src="home/bento.js"></script>')
+_r(HOME,NSHOP);_r(SAY,SAY+BENTO);_r('<script src="home/bag.js"></script>','<script src="home/bento.js"></script>')
 _r('<title>Barely home, version B</title>','<title>Barely home, new version</title>')
 exec(compile(open('home/sticker.py',encoding='utf-8').read(),'home/sticker.py','exec'))
 assert _n.count(FOOT)==3;_n=_n.replace(FOOT,SFOOT)

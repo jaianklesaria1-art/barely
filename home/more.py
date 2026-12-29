@@ -33,9 +33,9 @@ SAY='<section class="sy" id="say" aria-labelledby="syT"><div class="sy-h"><p cla
 _f=open('pop-10.html',encoding='utf-8').read()
 FAQ=_re.search(r'<section class="fqq".*?</section>',_f,_re.S)[0].replace('index.html#box','#box').replace('Fill your bag','Build your bag').replace('<details>','<details open>',1)  # delivery answer is already open
 assert '<details open>' in FAQ
-FAQ=_re.sub(r'<details><summary>What do I do with the bag\?.*?</details>','',FAQ,flags=_re.S)  # bag return is off for now
+# bag return is back on (Jai, 29 Dec): BAG_ON in js/shop.js
 FAQ=FAQ.replace('No. Order whenever you like, as much or as little as you like. There&rsquo;s nothing to cancel.','No. Order whenever you like. If you want beer every month, look at <a href="club.html">the Barely Club</a>.')
-assert 'returning' not in FAQ and 'club.html' in FAQ
+assert 'returning a Barely bag' in FAQ and 'club.html' in FAQ
 from urllib.parse import quote_plus as _q
 BARS=[('Murphies','Koregaon Park','murphies'),('BNTR','Koregaon Park','bntr'),('Malaka Spice','Koregaon Park','malaka'),('Santé','Koregaon Park','sante'),('Trooh','Kalyani Nagar','trooh'),('Oi Brewing Co.','Kalyani Nagar','oi'),('Grove','Baner','grove'),('Layers','Baner','layers'),('Le Plaisir','Deccan','leplaisir'),('Gulp Beer Garden','FC Road','gulp')]
 # logo: width on the page in px (set by eye so all ten look the same size), picture width, height
