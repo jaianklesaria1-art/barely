@@ -19,11 +19,12 @@ _n=_n[:_i]+OPEN+_n[_j:]
 _r(FIND,POUR);exec(compile(open('home/bento.py',encoding='utf-8').read(),'home/bento.py','exec'))
 _a=NSHOP.index('<article class="pn n-bag"');_b=NSHOP.index('</article>',_a)+10;NSHOP=NSHOP[:_a]+NSHOP[_b:];assert '<button type="button">Your bag</button>' in NSHOP
 NSHOP=NSHOP.replace('<button type="button">Your bag</button>','')
+exec(compile(open('home/open.py',encoding='utf-8').read(),'home/open.py','exec'));_r(GAL,WALL)
 _r(HOME,NSHOP);_r(SAY,SAY+BENTO);_r('<script src="home/bag.js"></script>','<script src="home/bento.js"></script>')
 _r('<title>Barely home, version B</title>','<title>Barely home, new version</title>')
 exec(compile(open('home/sticker.py',encoding='utf-8').read(),'home/sticker.py','exec'))
 assert _n.count(FOOT)==3;_n=_n.replace(FOOT,SFOOT)
-_r('</head>','<link rel="stylesheet" href="home/find.css"><link rel="stylesheet" href="home/kettle.css"><link rel="stylesheet" href="home/sticker.css"><link rel="stylesheet" href="home/bento.css"></head>')
-_r('<script src="home/h.js"></script>','<script src="home/h.js"></script><script src="home/find.js"></script><script src="home/kettle.js"></script><script src="home/sticker.js"></script>')
+_r('</head>','<link rel="stylesheet" href="home/find.css"><link rel="stylesheet" href="home/kettle.css"><link rel="stylesheet" href="home/sticker.css"><link rel="stylesheet" href="home/bento.css"><link rel="stylesheet" href="home/wall.css"><link rel="stylesheet" href="home/grid.css"></head>')
+_r('<script src="home/h.js"></script>','<script src="home/h.js"></script><script src="home/find.js"></script><script src="home/kettle.js"></script><script src="home/sticker.js"></script><script src="home/open.js"></script>')
 _n=_n.replace('href="index.html','href="home-new.html') # preview only: links stay on this page, drop when it becomes index.html
 open('home-new.html','w',encoding='utf-8',newline='\n').write(_n)

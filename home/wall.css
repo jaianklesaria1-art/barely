@@ -1,0 +1,7 @@
+/* Gallery: the photo wall opens from its middle photo while the page scrolls */
+.ow{background:#FFFEFA}.ow-s{display:grid;align-content:center;height:100svh;overflow:hidden}.ow.on{height:200svh}.ow.on .ow-s{position:sticky;top:0}
+.ow-g{height:100%}.ow-c{height:min(100%,72vw)}.ow.on .ow-c{will-change:clip-path}.ow.on .ow-g{will-change:transform}
+.ow-g{box-sizing:border-box;display:grid;gap:12px;grid-template-columns:1fr 1fr 1.72fr 1fr 1fr}
+.ow-g>div{display:grid;gap:12px;min-height:0;min-width:0;grid-template-rows:1fr 1fr}.ow-g>:nth-child(2){grid-template-rows:.8fr 1fr}.ow-g>:nth-child(3){grid-template-rows:repeat(3,1fr)}.ow-g>:nth-child(4){grid-template-rows:1fr .8fr}
+.ow figure{margin:0;min-height:0;min-width:0;border-radius:18px;overflow:hidden}.ow :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.ow-s{box-sizing:border-box;padding:72px 14px 88px}.ow-c{height:100%}.ow-g{gap:8px;grid-template:1.12fr .84fr 1.12fr/1fr 1fr}.ow-g>div{display:contents}.ow figure{border-radius:14px}.ow figure.d{display:none}.ow figure.m{grid-area:2/1/3/3}}
