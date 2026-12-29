@@ -1,0 +1,6 @@
+/* Barely brand fonts, from the brand book: Fahkwang Bold for headings, Jost for everything else.
+   Fahkwang is much wider than the font it replaced, so size-adjust brings it to the size the pages were drawn for. Font files come from Google Fonts. */
+@font-face{font-family:"Barely Head";font-weight:600 900;font-display:swap;size-adjust:82%;src:url(https://fonts.gstatic.com/s/fahkwang/v18/Noa26Uj3zpmBOgbNpOIznalWHCs.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2212}
+body.page{--hf:"Barely Head",Fahkwang,Jost,sans-serif!important;--bf:Jost,sans-serif!important}
+body.page .display,body.page .step-h h2,body.page .otrack h2,body.page .pol h2,body.page .osteps h3{font-family:var(--hf);text-transform:none;letter-spacing:-.015em}
+body.page.v-b :is(h1,h2,h3,b,p,blockquote){word-spacing:normal!important}

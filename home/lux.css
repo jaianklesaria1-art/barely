@@ -18,7 +18,6 @@ body.v-b.lux main .c-juicy{--c:var(--m)!important;--dk:var(--m)!important;--on:v
 body.v-b.lux main .c-variety .pt{background:var(--vc)!important}
 body.v-b.lux main .c-variety .pt svg{stroke:color-mix(in srgb,var(--vc) 82%,var(--ac))}
 body.v-b.lux main .c-variety{--c:var(--vt)!important;--dk:var(--vt)!important;--on:var(--m)!important}
-body.v-b.lux main #box{background:var(--m)}
 body.v-b.lux main .t-bag{background:var(--ac);color:var(--ms)}
 body.v-b.lux main .t-size{background:var(--al);color:var(--ms)}
 body.v-b.lux main .t-size [aria-pressed=true]{background:var(--ms)!important;color:var(--m)!important;border-color:var(--ms)!important}

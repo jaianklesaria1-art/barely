@@ -1,9 +1,9 @@
 /* gallery: photos hang around one line of type and drift at different speeds */
-.gx{position:relative;background:var(--m);color:var(--ms);height:clamp(1300px,132vw,2350px);overflow:clip}
+.gx{position:relative;background:var(--m);color:var(--ms);height:clamp(1150px,116vw,2100px);overflow:clip}
 .gx-t{position:sticky;top:0;height:100svh;display:grid;place-items:center;text-align:center;z-index:1;pointer-events:none}.v-b main .gx h2{margin:0;font:800 clamp(64px,11.5vw,210px)/.84 var(--hf);letter-spacing:-.03em;color:var(--ms)}.gx h2 em{display:block;font:400 .72em/1 Yellowtail,cursive;letter-spacing:0;color:#6B7F58;margin-top:.12em}
-.gx figure{position:absolute;margin:0;left:var(--x);top:calc(16% + var(--y)*.84);z-index:2;width:var(--w);aspect-ratio:var(--r);border-radius:22px;overflow:hidden;will-change:transform}.gx figure.fr{z-index:2}.gx :is(img,video){width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s cubic-bezier(.2,.8,.2,1)}
+.gx figure{position:absolute;margin:0;left:var(--x);top:calc(3% + var(--y)*.92);z-index:2;width:var(--w);aspect-ratio:var(--r);border-radius:22px;overflow:hidden;will-change:transform}.gx figure.fr{z-index:2}.gx :is(img,video){width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.gx figure:hover :is(img,video){scale:1.05}}
-@media(max-width:760px){.gx{height:340vw}.gx figure{left:var(--px);top:calc(15% + var(--py)*.85);width:var(--pw);border-radius:16px}.gx figure.d{display:none}.v-b main .gx h2{font-size:21vw}}
+@media(max-width:760px){.gx{height:300vw}.gx figure{left:var(--px);top:calc(3% + var(--py)*.95);width:var(--pw);border-radius:16px}.gx figure.d{display:none}.v-b main .gx h2{font-size:21vw}}
 /* what people say */
 .sy{background:var(--ms);color:#fff;padding:clamp(72px,8vw,130px) 0;font-family:var(--bf);overflow:clip}
 .sy-h{padding:0 var(--g);max-width:1480px;margin:0 auto;display:flex;flex-wrap:wrap;gap:22px 60px;align-items:flex-end;justify-content:space-between}.v-b main .sy h2{margin:0;font:800 clamp(52px,7vw,118px)/.9 var(--hf);color:var(--ac);letter-spacing:-.02em}
@@ -15,7 +15,7 @@
 .sy-b{display:flex;gap:10px;justify-content:flex-end;padding:22px var(--g) 0;max-width:1480px;margin:0 auto}.sy-b button{all:unset;cursor:pointer;width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:background .2s,color .2s}.sy-b button:first-child svg{rotate:180deg}.sy-b svg{width:20px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}.sy-b button:hover{background:#fff;color:var(--ms)}.sy-b button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 @media(max-width:760px){.sy-l li{height:360px;border-radius:22px}.sy-l .q{width:78vw;padding:24px}.sy-b{display:none}}
 /* label section with three facts instead of four, words section without food and gallery */
-.v-b .lbl:not(.still){height:517svh}.v-b .rol{padding-bottom:12svh}
+.v-b .lbl:not(.still){height:347svh}.v-b .rol{padding-bottom:12svh}
 /* build your bag without the bag return tile */
 @media(min-width:1081px){.tg4 .t-size{grid-column:3/5}}@media(max-width:1080px) and (min-width:761px){.tg4 .t-size{grid-column:1/3}}
 @media(max-width:760px){.v-b .lbl:not(.still){height:480svh}}

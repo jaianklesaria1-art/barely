@@ -56,7 +56,7 @@ const go=()=>{
  const dx=(fu-.5)*w*s,dy=(fv-.5)*len*s,ox=dx*Math.cos(th)-dy*Math.sin(th),oy=dx*Math.sin(th)+dy*Math.cos(th);
  bt.style.transform=`translate(${(tx-ox-w/2).toFixed(1)}px,${(ty-oy-len/2).toFixed(1)}px) rotate(${(th*180/Math.PI).toFixed(2)}deg) scale(${s.toFixed(4)})`;
  im.style.opacity=ik.style.opacity=Math.min(cl((p-A+.005)/.03),1-cl((o-.01)/.15));
- if(NX){S.classList.toggle('end',o>.04);S.classList.toggle('dim',p>Z-.05&&o<=.04);bt.style.visibility=rB<H*1.8?'hidden':''}
+ if(S.id)S.classList.toggle('dim',p>Z-.05&&o<=.04);if(NX){S.classList.toggle('end',o>.04);bt.style.visibility=rB<H*1.8?'hidden':''}
  const g=Math.min(cl((p-Z+.04)/.05),1-cl(o/.12)),X=(R[1]-R[0])*len*s,Y=(R[3]-R[2])*w*s;
  sp.style.width=X.toFixed(1)+'px';sp.style.height=Y.toFixed(1)+'px';
  sp.style.transform=`translate(${(tx-X/2).toFixed(1)}px,${(ty-Y/2).toFixed(1)}px)`;

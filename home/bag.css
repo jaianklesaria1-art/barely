@@ -1,0 +1,24 @@
+/* Build your bag, small: the third beer card on the home page, and one section on Our beers */
+.bga{position:relative;pointer-events:none;container-type:size}.bgt{position:absolute;bottom:0;left:50%;width:min(88cqw,102cqh);aspect-ratio:1/.98;translate:-50% 0;container-type:inline-size;filter:drop-shadow(0 12px 12px rgba(0,0,0,.22))}
+.bgt>img{position:absolute;left:0;bottom:0;width:100%;height:auto}.bgt .bg-f{z-index:4}.bgt .bg-l{z-index:5;left:50%;bottom:20cqw;width:auto;height:13cqw;translate:-50% 0;mix-blend-mode:multiply}
+.bgc img{position:absolute;height:58cqw;width:auto;max-width:none;translate:-50% 0;transition:left .35s cubic-bezier(.2,.8,.3,1)}.bgc img.nw{animation:bgin .4s cubic-bezier(.2,.8,.3,1)}@keyframes bgin{from{transform:translateY(-14cqw);opacity:0}}
+.bgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.bgs>div{display:flex;align-items:center;justify-content:space-between;border-radius:99px;padding:4px;background:#fff;color:var(--ms)}.bgs>div+div{background:var(--ms);color:#fff}
+main .bgs button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:500 25px/1 var(--bf);transition:background .2s}.bgs button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}main .bgs button:disabled{opacity:.3;cursor:default;background:none}main .bgs button:focus-visible{outline:3px solid #6B7F58;outline-offset:2px}
+.bgs p{margin:0;font:600 17px/1 var(--bf);white-space:nowrap;display:flex;gap:6px}.bgs output{font-weight:700;min-width:1.1em;text-align:right;font-variant-numeric:tabular-nums}
+.bg-m{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bg-m.no{position:static;width:auto;height:auto;clip-path:none;margin:0 0 12px;font:500 16px/1.3 var(--bf)}
+.ab2:disabled{opacity:.5}
+/* home card */
+.cd.c-bag{display:flex;flex-direction:column;padding:0!important}.c-bag .bga{flex:1;min-height:0;margin:-34px 0 14px;z-index:5}.cd.c-bag .kd{position:relative;left:auto;right:auto;bottom:auto;margin:0 24px 24px}
+.cd.c-bag .kd h3{font-size:clamp(24px,10.4cqi,46px)}.c-bag .kd-r{margin:12px 0}
+@media(max-width:1300px){.cd.c-bag .kd{margin:0 16px 16px}}
+@container (max-width:310px){.bgs p{font-size:15.5px;gap:4px}main .bgs button{width:40px}}
+@container (max-width:300px){.bgs{grid-template-columns:1fr;gap:6px}main .bgs button{width:44px}}
+/* Our beers page */
+.sbg{padding:clamp(56px,7vw,110px) var(--g);max-width:1560px;margin:0 auto;box-sizing:border-box}
+.sbg>div{background:var(--al);border-radius:30px;display:grid;grid-template-columns:1fr minmax(0,440px);gap:clamp(20px,5vw,80px);align-items:center;padding:clamp(20px,3vw,48px)}
+.sbg .bga{height:clamp(300px,30vw,430px)}.sbg .kd{container-type:inline-size;--c:var(--ms);--cf:var(--ac);--ct:var(--ms);--bb:var(--ms);--bt:#fff;--be:var(--ac);--bi:var(--ms)}
+.sbg .kd-f{margin:0;font:400 30px/1.15 Yellowtail,cursive}.sbg .kd h2{font-size:clamp(28px,11cqi,50px);line-height:1;white-space:nowrap}.sbg .kd-e{margin-left:auto}
+.ph-c .bga{height:100%}.ph-c .bga .bgt{width:min(88cqw,90cqh);bottom:4%}
+@media(max-width:860px){.sbg{padding:18px 14px 56px}.sbg>div{grid-template-columns:1fr;border-radius:24px;padding:22px 16px 16px}.sbg .bga{height:260px}}
+@media(prefers-reduced-motion:reduce){.bgc img{transition:none}.bgc img.nw{animation:none}}
