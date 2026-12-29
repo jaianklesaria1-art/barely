@@ -1,0 +1,10 @@
+Food photos in this folder
+salads.webp: Barely Brewing
+The rest: Unsplash, free for commercial use (https://unsplash.com/license). Stand-ins until Barely shoots its own.
+tandoori.webp: photo by Madhurima Basak, https://unsplash.com/photos/R25pvpErlsI
+prawns.webp: photo by Raphael Dalagnol, https://unsplash.com/photos/ILKZqcRVlFk
+pizza.webp: photo by Joanie Simon, https://unsplash.com/photos/T0q4_yyQ4Hg
+fries.webp: photo by Wahid Sadiq, https://unsplash.com/photos/W10EFJvbu4c
+seafood.webp: photo by Faisal, https://unsplash.com/photos/cYCUqX97w4c
+curries.webp: photo by Andy Hay, https://unsplash.com/photos/ZN-TT10kf4o
+lime.webp: photo by Israel Albornoz, https://unsplash.com/photos/NH_mSl58Wq4

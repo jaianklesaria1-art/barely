@@ -37,7 +37,7 @@ def popup(k,home=True):
 <div class="k2"><div class="k2-t"><h4>About</h4><p class="k2-l">{v["about"]}</p><ul class="k2-c" aria-label="Ingredients">{"".join(CP(i.strip().capitalize()) for i in v["ing"].split(","))}</ul><p class="k2-s">{v["al"]}</p></div>
 <div class="k2-n"><h4>Aromas, notes and style</h4><ul class="k2-p"><li>Under 0.5% ABV</li><li>{v["ibu"]} IBU</li><li>Vegan</li><li>Non-GMO</li>{"".join(f"<li>{i}</li>" for i in v["notes"])}</ul><h4>Nutritional info</h4><dl>{nut}</dl><p class="k2-s">Per 330 ml bottle</p></div></div>
 <div class="k3">{lab}<div class="k3-r"><img src="{pics[0]}" alt="{pics[1]}" loading="lazy"><ul>{sc}</ul></div></div>
-<div class="k4"><h4>Drink it with</h4><ul>{"".join(f"<li>{FOOD[f]}<b>{t}</b></li>" for t,f in EAT[k])}</ul></div>
+<div class="k4"><h4>Drink it with</h4><ul>{"".join(f"<li><img src='img/food/{f}.webp' width='720' height='920' alt='' loading='lazy'><b>{t}</b></li>" for t,f in EAT[k])}</ul></div>
 <div class="k5"><h4>Something else?</h4><ul>{more}</ul></div>
 <div class="kb">{pbuy(k)}</div></div>{FOOT}</dialog>'''
 HOME='<section class="hs" id="shop"><div class="h1t"><h2>Pick your beer</h2><p>Order any time, no subscription. Free delivery, only in Pune.</p></div><div class="tabs3" role="group" aria-label="Beers"><button type="button">Hazy Wit</button><button type="button">Juicy Lager</button><button type="button">Your bag</button></div><div class="pns">'+panel('hazy')+panel('juicy')+'<article class="pn n-bag" id="box" aria-labelledby="bgT"><h3>Build your bag</h3><p class="pn-f">Mix your own</p>'+tote()+bagc('h4')+burst('bag')+'</article></div>'+popup('hazy')+popup('juicy')+'</section>'
