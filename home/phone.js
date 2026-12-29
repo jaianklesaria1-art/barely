@@ -8,7 +8,7 @@ const mark=()=>{let n=0;cd.forEach((c,i)=>{if(Math.abs(left(c)-row.scrollLeft)<M
 tb.forEach((b,i)=>b.onclick=()=>row.scrollTo({left:left(cd[i]),behavior:calm?'auto':'smooth'}));
 row.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
 /* a link like ?b=juicy opens on that beer */
-const q0=['hazy','juicy','box'].indexOf(new URLSearchParams(location.search).get('b'));if(q0>-1&&ph())requestAnimationFrame(()=>row.scrollTo({left:left(cd[q0])}));
+const q0=['hazy','juicy','box'].indexOf(new URLSearchParams(location.search).get('b'));if(cd[q0]&&ph())requestAnimationFrame(()=>row.scrollTo({left:left(cd[q0])}));
 /* bottom button */
 const ui=()=>{const n=Shop.state.cart.reduce((a,l)=>a+l.pack*l.qty,0);ob.dataset.full=n?1:'';
  ob.innerHTML=n?`<span>View cart, ${n} bottle${n>1?'s':''}</span><b>${Shop.inr(Shop.totals().total)}</b>`:`<span>Order now</span><b>from ${Shop.inr(Shop.PRICES[1])}</b>`};
