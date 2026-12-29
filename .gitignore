@@ -155,3 +155,5 @@
 !/brew/
 !/brew/**
 !/brew-d*.html
+!/home/brew.css
+!/home-brew.html

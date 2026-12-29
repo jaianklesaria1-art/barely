@@ -61,5 +61,10 @@ for v,s in (('a',A),('b',B)):
 ''')
 h=open('home-b.html',encoding='utf-8').read();a='<title>Barely home, version B</title>';assert h.count(a)==1
 open('index.html','w',encoding='utf-8',newline='\n').write(h.replace(a,'<title>Barely Brewing · Non alcoholic craft beer, delivered in Pune</title><meta name="description" content="Barely Brewing: India’s 1st non alcoholic craft brewery. Brewed in Pune, delivered in Pune."><meta name="theme-color" content="#204B2E">'))
+# preview: the home page with How we brew in it. ?bg=green or ?bg=cream
+exec(compile(open('home/brew.py',encoding='utf-8').read(),'home/brew.py','exec'))
+_i=open('index.html',encoding='utf-8').read();_g='<section class="gx"';assert _i.count(_g)==1
+_i=_i.replace(_g,BREW+_g).replace('</head>','<link rel="stylesheet" href="home/brew.css"><meta name="robots" content="noindex"><style>.pv{position:fixed;z-index:80;right:8px;top:50%;translate:0 -50%;display:grid;gap:4px;padding:5px;border-radius:30px;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.25);background:#12301D;font:600 17px/1 Jost,sans-serif}.pv a{padding:13px 20px;border-radius:99px;color:#fff;text-decoration:none}.pv .on{background:#A8B893;color:#204B2E}</style></head>').replace('</body>','<nav class="pv" aria-label="Try a background"><a href="?bg=green#brew">Green</a><a href="?bg=cream#brew">Cream</a></nav><script>(()=>{const g=new URLSearchParams(location.search).get("bg")==="cream"?"cream":"green";document.querySelector(".bw").dataset.bg=g;document.querySelector(`.pv a[href*=${g}]`).classList.add("on")})()</script><script src="home/brew.js"></script></body>')
+open('home-brew.html','w',encoding='utf-8',newline='\n').write(_i)
 exec(compile(open('home/pages.py',encoding='utf-8').read(),'home/pages.py','exec'))
 print('home-a.html home-b.html index.html shop.html club.html')

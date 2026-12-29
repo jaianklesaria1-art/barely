@@ -1,0 +1,9 @@
+# How we brew (D1, matched to the site). Preview only: home-brew.html. To make it live, add BREW after the label section in home/more.py and link brew.css and brew.js
+_S=[('Crush the grain','Malted barley from Weyermann in Germany, crushed here at our brewery.','v4541','4550','Grain'),
+('Mash it','Hot water pulls the sweetness out of the grain.','v4604','4052','Mash'),
+('Add the hops','European hops, weighed out for every batch.','4274','4281','Hops'),
+('Peel the oranges','Hazy Wit gets real orange peel, done by hand at our table in Mundhwa.','4023',None,'Orange'),
+('Let it ferment','Yeast does the slow part. We check on it under the microscope.','4386','4253','Ferment'),
+('Bottle, cap, chill','Real beer, under 0.5% alcohol.','3243','v2993','Bottle')]
+_m=lambda k,a:f'<video src="mix/clips/{k[1:]}.mp4" poster="mix/clips/{k[1:]}.jpg" muted loop playsinline preload="none" aria-label="{a}"></video>' if k[0]=='v' else f'<img src="brew/m/{k}.webp" alt="{a}" loading="lazy">'
+BREW='<section class="bw" id="brew" aria-labelledby="bwT"><div class="bw-p"><h2 id="bwT"><span>How we</span> <em>brew</em></h2><div class="bw-i" aria-hidden="true"></div><div class="bw-b"><img src="brew/m/open.webp" width="397" height="1500" alt="Barely Hazy Wit bottle"><img class="cap" src="brew/m/cap.webp" alt=""></div><ol class="bw-t">'+''.join(f'<li><div class="bw-x"><b>{i}</b><h3>{t}</h3><p>{d}</p></div><figure class="f1">{_m(a,t)}</figure>'+(f'<figure class="f2">{_m(b,"")}</figure>' if b else '')+'</li>' for i,(t,d,a,b,s) in enumerate(_S,1))+'<li class="bw-e"><div><h3>That&rsquo;s it.</h3><p>Brewed in Pune, delivered in Pune.</p><a href="#shop">Pick your beer</a></div></li></ol><canvas></canvas><div class="bw-n" aria-hidden="true">'+''.join(f'<span>{s[4]}</span>' for s in _S)+'</div></div></section>'

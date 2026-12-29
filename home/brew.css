@@ -1,0 +1,24 @@
+/* How we brew: the bottle tips, beer runs in along the bottom of the screen, and the steps slide past above it. Site colours only, the gold is the beer */
+.bw{--bg:var(--ms);--tx:#fff;--h:var(--ac);--em:#fff;--no:var(--ac);position:relative;height:820svh;color:var(--tx);background:var(--bg);font-family:var(--bf)}
+.bw[data-bg=cream]{--bg:var(--al);--tx:var(--ms);--h:var(--ms);--em:var(--sc,#6B7F58);--no:var(--ac)}
+.bw-p{position:sticky;top:0;height:100svh;overflow:hidden}.bw-p>*{position:absolute}
+.v-b main .bw h2{left:0;right:0;top:50%;translate:0 -50%;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:max(17vw,24svh);align-items:center;font:800 clamp(56px,8.6vw,150px)/.95 var(--hf);letter-spacing:-.02em;color:var(--h);white-space:nowrap}
+.bw h2 span{text-align:right;will-change:transform}.bw h2 em{font:400 1.12em/.9 Yellowtail,cursive;letter-spacing:0;color:var(--em);will-change:transform}
+.bw-i{inset:0;z-index:2}.bw-i i{position:absolute;left:0;top:0;will-change:transform}.bw-i img{width:100%;display:block}
+.bw-b{left:0;top:0;z-index:4;height:var(--bh);aspect-ratio:397/1500;will-change:transform}.bw-b>*{position:absolute;inset:0;width:100%;height:100%}.bw-b .cap{inset:auto;left:26.4%;top:0;width:47.1%;height:auto}
+.bw canvas{inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.bw-t{z-index:1;inset:0 auto 0 0;display:flex;width:max-content;list-style:none;margin:0;padding:0;will-change:transform}
+.bw-t li{position:relative;flex:none;width:var(--pw,86vw);height:100%}
+.bw-x{position:absolute;left:6vw;top:50%;translate:0 -58%;width:27vw}.bw-x b{display:block;font:800 clamp(72px,8.5vw,150px)/.85 var(--hf);color:var(--no)}
+.v-b main .bw h3{margin:18px 0 0;font:800 clamp(36px,4vw,72px)/1.02 var(--hf);letter-spacing:-.02em;color:inherit;text-wrap:balance}.bw-t p{margin:16px 0 0;font-size:clamp(18px,1.4vw,22px);line-height:1.4;max-width:20em;text-wrap:pretty}
+.bw figure{position:absolute;margin:0;border-radius:22px;overflow:hidden;background:#12301D}.bw figure>*{width:100%;height:100%;object-fit:cover;display:block}
+.f1{left:36vw;top:13svh;width:min(24vw,46svh);height:60svh}.f2{left:calc(36vw + min(24vw,46svh) + 14px);top:30svh;width:min(17vw,32svh);height:43svh}
+.bw-t li:nth-child(even) .f1{top:17svh;height:56svh}.bw-t li:nth-child(even) .f2{top:13svh;height:40svh}.bw-t li:nth-child(4) .f1{width:min(41vw,78svh)}
+.bw-n{z-index:5;left:6vw;right:6vw;bottom:26px;display:flex;justify-content:space-between;color:#204B2E;font-size:18px;font-weight:500;opacity:0}.bw-n span{padding:6px 14px;border-radius:99px;transition:background .3s,color .3s}.bw-n .on{background:#204B2E;color:#fff}
+.bw-t .bw-e{width:100vw}.bw-e div{position:absolute;left:52vw;top:44%;translate:0 -50%}.v-b main .bw .bw-e h3{font-size:clamp(48px,7vw,116px);color:var(--h)}
+.bw-e a{display:inline-flex;align-items:center;min-height:56px;margin-top:26px;padding:0 28px;border-radius:99px;background:var(--ac);color:var(--ms);font-weight:700;font-size:19px;text-decoration:none}.bw[data-bg=cream] .bw-e a{background:var(--ms);color:#fff}.bw-e a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:760px){.v-b main .bw h2{top:15svh;display:block;text-align:center;font-size:clamp(50px,15vw,80px)}.bw h2 :is(span,em){display:inline-block}.bw-t li{width:88vw}.bw-t .bw-e{width:100vw}
+ .bw-x{left:18px;right:0;top:auto;bottom:21svh;translate:none;width:auto}.bw-x b{position:absolute;right:14px;bottom:100%;font-size:0}.v-b main .bw h3{font-size:34px;margin:0}.bw-t p{font-size:18px;margin-top:8px;max-width:17em}
+ .f1,.bw-t li:nth-child(even) .f1{left:18px;top:86px;width:56vw;height:49svh}.f2,.bw-t li:nth-child(even) .f2{left:calc(18px + 56vw + 8px);top:calc(86px + 19svh);width:24vw;height:30svh}.bw-t li:nth-child(4) .f1{width:calc(80vw + 8px)}.bw figure{border-radius:16px}
+ .bw-n{left:8px;right:8px;bottom:22px;font-size:16px}.bw-n span{display:none}.bw-n .on{display:block;margin:auto}
+ .bw-e div{left:18px;right:18px;top:13svh;translate:none;text-align:center}.bw-t .bw-e p{margin-inline:auto}.bw-e a{margin-top:18px}}
