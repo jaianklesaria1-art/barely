@@ -13,9 +13,3 @@
 /* the heading, before the first step. It slides behind the bottle like the words do */
 .v-b main .stp-h{position:relative;z-index:0;margin:-78svh 0 0;padding:0 20px;text-align:center;font:800 clamp(46px,6.6vw,120px)/1 var(--hf);color:var(--mt)}.stp-h+.stp{margin-top:26svh}
 @media(max-width:760px){.v-b main .stp-h{margin-top:-84svh;font-size:12.4vw}.stp-h+.stp{margin-top:34svh}}
-/* Hazy Wit or Juicy Lager: the switch stays under the menu while the steps go by. The bottle, words and ingredients change with it */
-.bsw{position:absolute;z-index:4;inset:calc(22svh + clamp(46px,6.6vw,120px) + 26px) 0 30svh;pointer-events:none}.bsw>div{position:sticky;top:88px;width:max-content;margin:0 auto;display:flex;gap:4px;padding:5px;border-radius:99px;background:#FFFEFA;border:1.5px solid rgba(32,75,46,.28);box-shadow:0 8px 24px -12px rgba(18,48,29,.4);pointer-events:auto}
-main .bsw button{all:unset;box-sizing:border-box;cursor:pointer;min-height:46px;padding:0 24px;display:grid;place-items:center;border-radius:99px;font:600 17px/1 var(--bf);color:#204B2E;transition:background .25s,color .25s}main .bsw button:hover{background:#DCE2D0}main .bsw [aria-pressed=true]{background:#204B2E!important;color:#fff}main .bsw button:focus-visible{outline:3px solid #2F6340;outline-offset:3px}
-.rol[data-k=juicy] .l-juicy{translate:0 0}.ing i img{transition:scale .55s cubic-bezier(.3,1.4,.5,1),opacity .2s .05s}.rol[data-k=hazy] .o-juicy img,.rol[data-k=juicy] .o-hazy img{scale:0;opacity:0;transition:scale .3s,opacity .3s}
-@media(max-width:760px){.bsw{inset:calc(16svh + 12.4vw + 18px) 0 30svh}.bsw>div{top:74px}}
-@media(prefers-reduced-motion:reduce){.ing i img{transition:none!important}}
