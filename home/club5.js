@@ -1,13 +1,28 @@
 /* club-join.html: one number, one tick, done. Saved through /api/club with the exact words people said yes to */
 (()=>{const F=[...document.querySelectorAll('.wa-f')],bar=document.querySelector('.wj-b');if(!F.length)return;
-const done=()=>F.forEach(f=>{const g=f.dataset.group,d=f.querySelector('.wa-d'),a=d.querySelector('a');f.querySelector('.wa-i').hidden=f.querySelector('.wa-c').hidden=true;f.querySelector('.wa-e').textContent='';d.hidden=false;
+const done=()=>F.forEach(f=>{const g=f.dataset.group,d=f.querySelector('.wa-d'),a=d.querySelector('a');f.querySelector('.wa-i').hidden=f.querySelector('.wa-c').hidden=true;f.querySelector('.wa-e').textContent='';d.hidden=false;mc.classList.add('in');
  d.querySelector('p').textContent=g?'One last tap and you’re in the group.':'We’ll send your group invite on WhatsApp.';if(/^https:\/\/chat\.whatsapp\.com\//.test(g)){a.href=g;a.hidden=false}});
+/* the member card shows the number as you type, and leans towards the mouse */
+const mc=document.querySelector('.mc'),no=mc.querySelector('[data-mc] b'),face=()=>{const d=F[0].phone.value.replace(/\D/g,'').replace(/^(0|91)(?=\d{10}$)/,'').slice(0,10).padEnd(10,'•');no.textContent=d.slice(0,5)+' '+d.slice(5)};
+if(!L.calm&&matchMedia('(hover:hover)').matches){const z=mc.closest('section');z.addEventListener('pointermove',v=>{const b=mc.getBoundingClientRect();mc.style.setProperty('--rx',Math.max(-14,Math.min(14,(b.top+b.height/2-v.clientY)/26))+'deg');mc.style.setProperty('--ry',Math.max(-18,Math.min(18,(v.clientX-b.left-b.width/2)/30))+'deg');mc.style.setProperty('--sx',(v.clientX-b.left)/b.width*100+'%')});z.addEventListener('pointerleave',()=>{for(const k of['--rx','--ry','--sx'])mc.style.removeProperty(k)})}
+/* events: one is open, the others are slim. Hover on a laptop, tap on a phone */
+const V=[...document.querySelectorAll('.we-l article')],open=a=>V.forEach(x=>{x.classList.toggle('on',x===a);x.querySelector('button').setAttribute('aria-expanded',x===a);x.querySelector('.we-t').inert=x!==a});V.forEach(a=>{a.querySelector('button').onclick=()=>open(a);a.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&innerWidth>760&&open(a))});open(V[0]);
 F.forEach(f=>{const e=f.querySelector('.wa-e'),b=f.querySelector('button'),bad=(m,x)=>{e.textContent=m;x&&x.focus()};
- f.phone.addEventListener('input',()=>F.forEach(o=>{if(o!==f)o.phone.value=f.phone.value}));
+ f.phone.addEventListener('input',()=>{F.forEach(o=>{if(o!==f)o.phone.value=f.phone.value});face()});
  f.addEventListener('submit',async v=>{v.preventDefault();const p=f.phone.value.replace(/\D/g,'').replace(/^(0|91)(?=\d{10}$)/,'');
   if(!/^[6-9]\d{9}$/.test(p))return bad('Please check the number. It should have 10 digits.',f.phone);if(!f.ok.checked)return bad('Please tick the box so we can message you.',f.ok);
   bad('');b.disabled=true;try{await Shop.api('/api/club',{phone:p,agree:true,said:f.querySelector('.wa-c span').textContent.trim()});done();bar.remove();f.querySelector('.wa-d').focus({preventScroll:true})}catch(x){bad('That didn’t go through. Please try again, or message us on Instagram.')}b.disabled=false})});
 /* the small button hides while a form is on the screen */
-const on=new Set;new IntersectionObserver(E=>{E.forEach(x=>on[x.isIntersecting?'add':'delete'](x.target));bar.classList.toggle('off',on.size>0)},{threshold:.2}).observe(F[0]);const io=new IntersectionObserver(E=>{E.forEach(x=>on[x.isIntersecting?'add':'delete'](x.target));bar.classList.toggle('off',on.size>0)});F.slice(1).forEach(f=>io.observe(f));io.observe(document.querySelector('.sf'));bar.classList.add('off');
-bar.addEventListener('click',()=>setTimeout(()=>F[0].phone.focus({preventScroll:true}),1300));
+const on=new Set;new IntersectionObserver(E=>{E.forEach(x=>on[x.isIntersecting?'add':'delete'](x.target));bar.classList.toggle('off',on.size>0)},{threshold:.2}).observe(F[0]);const io=new IntersectionObserver(E=>{E.forEach(x=>on[x.isIntersecting?'add':'delete'](x.target));bar.classList.toggle('off',on.size>0)});F.slice(1).forEach(f=>io.observe(f));io.observe(document.querySelector('.sf'));const wz=document.querySelector('.wz');if(!L.calm)new IntersectionObserver(E=>{on[E[0].isIntersecting?'add':'delete'](wz);bar.classList.toggle('off',on.size>0)},{rootMargin:'-50% 0px -50% 0px'}).observe(wz);bar.classList.add('off');
+bar.addEventListener('click',()=>setTimeout(()=>F[1].phone.focus({preventScroll:true}),1300));
 })();
+/* the cap pops, the page zooms into the bottle, and the photos and events come out of it. Follows the scroll both ways */
+(()=>{const z=document.querySelector('.wz');if(!z||L.calm)return;const $=s=>z.querySelector(s),cl=v=>Math.min(1,Math.max(0,v)),ez=t=>t*t*(3-2*t),b=$('.wz-b'),c=$('.wz-c'),a=$('.wz-a'),G=[...z.querySelectorAll('.wz-g img')];
+const draw=()=>{const r=z.getBoundingClientRect(),H=innerHeight,W=innerWidth;if(r.top>H||r.bottom<-50)return;const p=cl(-r.top/(r.height-H)),pop=ez(cl((p-.08)/.2)),q=Math.pow(cl((p-.27)/.25),2),go=cl((p-.38)/.18),out=cl((p-.47)/.4),bh=b.offsetHeight,y0=H*(b.offsetTop/H),k=1+q*9;
+ z.style.setProperty('--t',1-cl((p-.2)/.1));z.style.setProperty('--h',ez(cl((p-.7)/.15)));z.classList.toggle('lit',go>=1);
+ /* keep the mouth of the bottle in the middle of the screen while it grows */
+ const m=cl(q*3),top=(y0-bh/2)*(1-m)+H/2*m,cy=top+bh*k/2+go*go*H*.8;b.style.transform=`translateY(${(cy-y0).toFixed(1)}px) scale(${k.toFixed(4)})`;b.style.opacity=1-cl((go-.55)/.4);b.style.visibility=go>=1?'hidden':'';
+ b.classList.toggle('op',pop>.002);c.style.opacity=pop?1-cl((pop-.8)/.2):0;c.style.transform=`translate(${(pop*170).toFixed(1)}px,${(-Math.sin(pop*2.5)*170+pop*pop*50).toFixed(1)}px) rotate(${(pop*430).toFixed(0)}deg)`;
+ a.style.visibility=go?'visible':'hidden';a.style.setProperty('--r',ez(go));a.style.setProperty('--o',1-ez(cl((p-.62)/.18)));
+ G.forEach((e,j)=>{const w=W>760,an=j/G.length*Math.PI*2+.4,R=ez(cl((out-j%4*.05)/.8)),x=w?Math.cos(an)*.4:(j%3-1)*.33,y=w?Math.sin(an)*.36:(j<3?-1:1)*(j%3===1?.35:.3);e.style.opacity=!w&&j>5?0:cl(out*5-j%4*.25);e.style.transform=`translate(${(x*R*W).toFixed(1)}px,${(y*R*H).toFixed(1)}px) rotate(${((j%2?9:-8)*R+(1-R)*50).toFixed(1)}deg) scale(${(.08+R*.92).toFixed(3)})`})};
+let t=0;const g=()=>{if(!t)t=requestAnimationFrame(()=>{t=0;draw()})};addEventListener('scroll',g,{passive:true});addEventListener('resize',g);addEventListener('load',g);draw()})();
