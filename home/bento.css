@@ -23,3 +23,6 @@ main .bnt .bnt-add{display:flex;justify-content:space-between;align-items:center
 .bnt-n{padding:18px}.bnt-n>div{grid-template-columns:repeat(3,1fr)}main .bnt-n button{flex-direction:column;justify-content:center;gap:3px;padding:8px 0;border-radius:18px;font-size:17px;min-height:68px}
 .bnt-b{inset:14px 0 0}.bnt-b img{height:360px}.bnt-q{flex-direction:column;align-items:stretch;text-align:center;padding:12px}.bnt-c{justify-content:space-between}.v-b main .bnt h3{font-size:22px}
 .bnt-a{padding:16px;gap:14px;font-size:17px}.bnt-a>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}main .bnt-a>div button{padding:0;font-size:16px}}
+/* the photo style bag stands whole in its tile (Jai, 31 Dec). Pictures made by home/tote.py */
+.bnt-bag .bga{margin:16px 0 0}.bnt-bag .bgt{width:min(84cqw,100cqh);filter:drop-shadow(0 14px 12px rgba(20,40,20,.3))}.bnt-bag p{text-wrap:balance}
+@media(max-width:760px){.bnt-bag{height:224px;grid-template-columns:1fr 49%}.bnt-bag .bga{height:calc(100% - 14px);margin:0 12px 0 0}.bnt-bag .bgt{width:min(100cqw,100cqh)}}

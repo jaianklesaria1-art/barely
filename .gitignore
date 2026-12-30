@@ -4,6 +4,7 @@
 !/img/
 /img/*
 !/img/grain-*.webp
+!/img/tote-*.webp
 !/img/kettle/
 !/README.md
 !/.gitignore

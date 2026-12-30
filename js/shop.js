@@ -13,7 +13,7 @@ const CAT={
   hazy:{id:'hazy',name:'Hazy Wit',style:'Witbier',tag:'The hazy one',img:'img/cart-hazy.webp',bg:'#A8B893'},
   juicy:{id:'juicy',name:'Juicy Lager',style:'Lager',tag:'The crisp one',img:'img/cart-juicy.webp',bg:'#819382'},
   variety:{id:'variety',name:'Variety Pack',style:'Hazy Wit + Juicy Lager',tag:'Can’t pick a favourite?',img:'img/cart-variety.webp',bg:'#FFFEFA'},
-  box:{id:'box',name:'Your bag',style:'Hazy Wit + Juicy Lager',tag:'Your own mix',img:'img/tote-mini.svg',bg:'#E6EBD8'},
+  box:{id:'box',name:'Your bag',style:'Hazy Wit + Juicy Lager',tag:'Your own mix',img:'img/tote-mini.webp',bg:'#E6EBD8'},
   pr:{id:'pr',name:'PR box',style:'Hazy Wit + Juicy Lager',tag:'Our carry box',img:'img/pr/cart.webp',bg:'#A8B893'}
 };
 /* SAMPLE coupon for the prototype only. Real coupons are made by the owner in the dashboard. */
@@ -78,7 +78,7 @@ const inArea=p=>/^4110(0[1-9]|[1-5]\d|6[0-2])$/.test(p);
 function setPin(p){S.draft=S.draft||{};S.draft.pin=p;save()}
 
 /* the "I'm returning a bag" switch, same one in the cart and at checkout */
-const bagRow=()=>!BAG_ON?'':`<label class="bagrow"><input type="checkbox" data-bag ${S.bag?'checked':''}><img src="img/tote-mini.svg" alt="" width="40" height="46"><span><b>I’m returning a Barely bag</b><small>Hand it to the rider and get ${BAG}% off this order</small></span></label>`;
+const bagRow=()=>!BAG_ON?'':`<label class="bagrow"><input type="checkbox" data-bag ${S.bag?'checked':''}><img src="img/tote-mini.webp" alt="" width="40" height="46"><span><b>I’m returning a Barely bag</b><small>Hand it to the rider and get ${BAG}% off this order</small></span></label>`;
 document.addEventListener('change',e=>{if(e.target.matches('[data-bag]')){S.bag=e.target.checked;save();const x=document.activeElement===document.body&&document.querySelector('.cart.open [data-bag],main [data-bag]');x&&x.focus({preventScroll:true})}});
 
 /* ---------- LIVE connection to the order server ---------- */
@@ -122,7 +122,7 @@ let last=null;
 function render(){
   document.querySelectorAll('[data-cart-count]').forEach(x=>{const n=count();x.textContent=n;x.toggleAttribute('data-empty',n===0)});
   const body=document.getElementById('cartBody');if(!body)return;
-  const cb=document.getElementById('cartBag');if(cb)cb.innerHTML=`<img src="img/tote-mini.svg" alt="" width="34" height="39"><span><b>${S.bag?BAG+'% off is on':'Return a bag, get '+BAG+'% off'}</b><small>${S.bag?'Give your old Barely bag to the rider.':'Tell us at checkout and give it to the rider.'}</small></span>`;
+  const cb=document.getElementById('cartBag');if(cb)cb.innerHTML=`<img src="img/tote-mini.webp" alt="" width="34" height="39"><span><b>${S.bag?BAG+'% off is on':'Return a bag, get '+BAG+'% off'}</b><small>${S.bag?'Give your old Barely bag to the rider.':'Tell us at checkout and give it to the rider.'}</small></span>`;
   const n=count();document.getElementById('cartN').textContent=n?'('+n+')':'';
   if(!S.cart.length){body.innerHTML=`<div class="cart-empty"><span class="script">Nothing here yet</span><p>Pick a brew and it lands here.</p><a class="pill" href="index.html#shop" data-cclose>Shop the brews</a></div>`;document.getElementById('cartFoot').innerHTML='';return}
   body.innerHTML=S.cart.map((l,i)=>{const c=lineInfo(l);return `<div class="cline">
