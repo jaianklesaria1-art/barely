@@ -21,3 +21,4 @@ shell('club.html','The Barely Club · Barely Brewing','Join the Barely Club: fre
 exec(compile(open('home/club2.py',encoding='utf-8').read(),'home/club2.py','exec')) # two animated versions to compare
 exec(compile(open('home/club3.py',encoding='utf-8').read(),'home/club3.py','exec')) # the mix Jai picked: Q1, Q5, Q6, Q8
 exec(compile(open('home/club4.py',encoding='utf-8').read(),'home/club4.py','exec')) # only Q1
+exec(compile(open('home/club5.py',encoding='utf-8').read(),'home/club5.py','exec')) # P3 look, WhatsApp group first

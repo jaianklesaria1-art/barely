@@ -21,6 +21,7 @@ function show(w){const S=Shop.state,off=w.kind==='%'?w.val+'%':Shop.inr(w.val),d
   try{const c=await Shop.api('/api/join',{phone:p,email:m,agree:true,said:SAID,src:S.src});S.couponInfo=c;Shop.save();mark('1');d.dataset.in=1;d.querySelector('.wel-1').hidden=true;const t=d.querySelector('.wel-2');t.hidden=false;d.scrollTop=0;t.querySelector('h2').focus()}
   catch(x){bad(x.message)}b.disabled=false});
  d.showModal();window.lenis&&lenis.stop()}
+if(document.querySelector('.wa-f'))return; /* the club page already asks for the number */
 Shop.ready.then(l=>{const w=l&&l.welcome,S=Shop.state;if(!w||!force&&(seen()||S.couponInfo||q.get('c')||(S.mine||[]).length))return;
  setTimeout(()=>{if(force||!document.querySelector('dialog[open],.cart.open'))show(w)},force?200:1500)});
 })();

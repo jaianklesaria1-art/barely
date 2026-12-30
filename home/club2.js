@@ -19,6 +19,7 @@ if(calm){W.forEach(w=>w[1].forEach(x=>x.style.opacity=1));ml.forEach(e=>e.classL
 else{let k=0;const q=()=>{if(!k)k=requestAnimationFrame(()=>{k=0;draw()})};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);draw()}
 
 /* the bottle ring */
+if(!$('.cx-o'))return;
 const o=$('.cx-o'),R=$('.cx-r',o),S=$$('button',R),q=$$('[data-q]',o),r=$('.cx-l input',o),form=$('.cj-f');let n=6,B=Array.from({length:12},(_,i)=>i%6<3?'hazy':'juicy'),a=0,sp=1,tg=1,vis=0,was=0;const A=S.map(()=>0);
 const place=()=>{const w=R.clientWidth,h=R.clientHeight,bh=S[0].offsetHeight,rx=Math.min(w/2-bh*.3,620),ry=h/2-bh/2-6;S.forEach((s,i)=>{const t=(i<n?i:n-1)/n*Math.PI*2-Math.PI/2+a;s.style.transform=`translate(-50%,-50%) translate(${(Math.cos(t)*rx).toFixed(1)}px,${(Math.sin(t)*ry).toFixed(1)}px) rotate(${(Math.cos(t)*9).toFixed(1)}deg)`})};
 const ui=()=>{q.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===n));const j=B.slice(0,n).filter(x=>x==='juicy').length,h=n-j;S.forEach((s,i)=>s.dataset.b=i<n?B[i]:'');r.max=n;r.value=j;
