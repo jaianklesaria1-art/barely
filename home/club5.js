@@ -17,12 +17,14 @@ const on=new Set;new IntersectionObserver(E=>{E.forEach(x=>on[x.isIntersecting?'
 bar.addEventListener('click',()=>setTimeout(()=>F[1].phone.focus({preventScroll:true}),1300));
 })();
 /* the cap pops, the page zooms into the bottle, and the photos and events come out of it. Follows the scroll both ways */
-(()=>{const z=document.querySelector('.wz');if(!z||L.calm)return;const $=s=>z.querySelector(s),cl=v=>Math.min(1,Math.max(0,v)),ez=t=>t*t*(3-2*t),b=$('.wz-b'),c=$('.wz-c'),a=$('.wz-a'),G=[...z.querySelectorAll('.wz-g img')];
-const draw=()=>{const r=z.getBoundingClientRect(),H=innerHeight,W=innerWidth;if(r.top>H||r.bottom<-50)return;const p=cl(-r.top/(r.height-H)),pop=ez(cl((p-.08)/.2)),q=Math.pow(cl((p-.27)/.25),2),go=cl((p-.38)/.18),out=cl((p-.47)/.4),bh=b.offsetHeight,y0=H*(b.offsetTop/H),k=1+q*9;
- z.style.setProperty('--t',1-cl((p-.2)/.1));z.style.setProperty('--h',ez(cl((p-.7)/.15)));z.classList.toggle('lit',go>=1);
+(()=>{const z=document.querySelector('.wz'),ab=document.querySelector('.ab');if(L.calm){document.querySelector('.we').prepend(document.querySelector('.wz-h'));return}
+ab.classList.add('wait');new IntersectionObserver((E,o)=>E.forEach(x=>{if(x.isIntersecting){ab.classList.remove('wait');o.disconnect()}}),{threshold:.35}).observe(ab.querySelector('h2'));
+const $=s=>z.querySelector(s),cl=v=>Math.min(1,Math.max(0,v)),ez=t=>t*t*(3-2*t),b=$('.wz-b'),c=$('.wz-c'),a=$('.wz-a'),G=[...z.querySelectorAll('.wz-g img')];
+const draw=()=>{const r=z.getBoundingClientRect(),H=innerHeight,W=innerWidth;if(r.top>H||r.bottom<-50)return;const p=cl(-r.top/(r.height-H)),pop=ez(cl((p-.12)/.18)),q=Math.pow(cl((p-.27)/.25),2),go=cl((p-.38)/.18),out=cl((p-.47)/.4),bh=b.offsetHeight,y0=H*(b.offsetTop/H),k=1+q*9;
+ const aw=cl((p-.015)/.12);z.style.setProperty('--s',(aw*aw).toFixed(4));z.style.setProperty('--t',1-aw);z.classList.toggle('off',aw>=1);z.style.setProperty('--h',ez(cl((p-.7)/.15)));z.classList.toggle('lit',go>=1);
  /* keep the mouth of the bottle in the middle of the screen while it grows */
  const m=cl(q*3),top=(y0-bh/2)*(1-m)+H/2*m,cy=top+bh*k/2+go*go*H*.8;b.style.transform=`translateY(${(cy-y0).toFixed(1)}px) scale(${k.toFixed(4)})`;b.style.opacity=1-cl((go-.55)/.4);b.style.visibility=go>=1?'hidden':'';
- b.classList.toggle('op',pop>.002);c.style.opacity=pop?1-cl((pop-.8)/.2):0;c.style.transform=`translate(${(pop*170).toFixed(1)}px,${(-Math.sin(pop*2.5)*170+pop*pop*50).toFixed(1)}px) rotate(${(pop*430).toFixed(0)}deg)`;
+ b.classList.toggle('op',pop>.002);c.style.opacity=pop?1-cl((pop-.8)/.2):0;c.style.transform=`translate(${(pop*innerWidth*.2).toFixed(1)}px,${(-Math.sin(pop*3)*80+pop*pop*150).toFixed(1)}px) rotate(${(pop*430).toFixed(0)}deg)`;
  a.style.visibility=go?'visible':'hidden';a.style.setProperty('--r',ez(go));a.style.setProperty('--o',1-ez(cl((p-.62)/.18)));
  G.forEach((e,j)=>{const w=W>760,an=j/G.length*Math.PI*2+.4,R=ez(cl((out-j%4*.05)/.8)),x=w?Math.cos(an)*.4:(j%3-1)*.33,y=w?Math.sin(an)*.36:(j<3?-1:1)*(j%3===1?.35:.3);e.style.opacity=!w&&j>5?0:cl(out*5-j%4*.25);e.style.transform=`translate(${(x*R*W).toFixed(1)}px,${(y*R*H).toFixed(1)}px) rotate(${((j%2?9:-8)*R+(1-R)*50).toFixed(1)}deg) scale(${(.08+R*.92).toFixed(3)})`})};
 let t=0;const g=()=>{if(!t)t=requestAnimationFrame(()=>{t=0;draw()})};addEventListener('scroll',g,{passive:true});addEventListener('resize',g);addEventListener('load',g);draw()})();
