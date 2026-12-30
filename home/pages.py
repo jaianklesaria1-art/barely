@@ -1,19 +1,21 @@
 # shop.html and club.html. Run by home/build.py. All facts come from barelybrewing.com (read 28 Dec 2026).
-def shell(f,title,desc,cur,body,js='',css=()):
-    open(f,'w',encoding='utf-8',newline='\n').write(f'''<!DOCTYPE html>
+def shell(f,title,desc,cur,body,js='',css=(),foot=None):
+    _x=lambda t:t.replace('href="index.html','href="home-new.html') if foot else t # preview only, same as kettle.py: drop when home-new becomes index.html
+    open(f,'w',encoding='utf-8',newline='\n').write(_x(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex"><meta name="theme-color" content="#204B2E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
 {''.join(f'<link rel="stylesheet" href="{c}">' for c in ('css/shop.css','like/l.css','home/h.css','home/b.css','home/phone.css','home/lux.css','home/pg.css','home/nav.css','home/new.css','home/card.css','home/pages.css','home/bag.css','home/brand.css','home/welcome.css','home/foot.css')+tuple(css))}</head>
 <body class="page v-b lux" data-pal="brand" data-pg="white" data-top="84">
 {NAV(cur)}
-<main id="top">{body}</main>{FOOT}
+<main id="top">{body}</main>{foot or FOOT}
 <script src="js/shop.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="like/l.js"></script><script src="home/nav.js"></script>{'<script src="home/bag.js"></script>' if 'id="box"' in body else ''}<script src="home/pages.js"></script>{js}<script src="home/foot.js"></script><script src="home/welcome.js"></script>
 </body></html>
-''')
+'''))
 TK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.500l4 4 8-9"/></svg>'
-shell('shop.html','Shop · Barely Brewing','Hazy Wit, Juicy Lager, the PR box and merch. Non alcoholic craft beer, brewed and delivered in Pune.','shop',SHOP,'<script src="home/shop2.js"></script><script src="home/store.js"></script>',('home/shop2.css','home/pop.css','home/store.css'))
+exec(compile(open('home/sticker.py',encoding='utf-8').read(),'home/sticker.py','exec')) # the home page's new footer, only on the shop for now
+shell('shop.html','Shop · Barely Brewing','Hazy Wit, Juicy Lager, the PR box and merch. Non alcoholic craft beer, brewed and delivered in Pune.','shop',SHOP.replace(FOOT,SFOOT),'<script src="home/shop2.js"></script><script src="home/sticker.js"></script><script src="home/store.js"></script>',('home/shop2.css','home/pop.css','home/sticker.css','home/store.css'),SFOOT)
 def plan(n,b,p,one,c):
     return f'<article class="pl2 {c}"><h3>{n}</h3><p class="pl2-b">{b} bottles a month</p><p class="pl2-p"><b>&#8377;{p:,}</b> a month</p><p class="pl2-s">{f'&#8377;{one-p} less than buying {b} once' if one>p else f'About &#8377;{int(p/b+.5)} a bottle, delivered free'}</p><button type="button" data-plan="{n}">Choose {n}</button></article>'
 WHY=[('Real hops, real ferment','Brewed like any craft beer, at 0.0 to 0.5% alcohol. Nothing about it is a soft drink.','mix/img/4274.webp','Hops being weighed'),('Peeled by hand','The orange in Hazy Wit starts as an orange, on our table in Mundhwa.','mix/img/4023.webp','Peeling oranges by hand at the brewery'),('Small batches','Made in Pune, checked in Pune, and poured at 10 bars in Pune.','mix/img/4386.webp','Checking the beer under a microscope')]
