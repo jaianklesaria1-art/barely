@@ -44,3 +44,10 @@ body.v-b.lux main .fqq{padding:88px var(--g)}.v-b .fqq h2{font-size:var(--h2);li
 /* about, small (Jai, 31 Dec) */
 .op-2{min-height:0;padding:64px var(--g) 68px;gap:18px}.v-b main .op-m{font-size:clamp(25px,2.35vw,36px);max-width:27em;line-height:1.32}
 @media(max-width:760px){.op-2{min-height:0;padding:48px 18px 50px;gap:16px}.v-b main .op-m{font-size:min(6.5vw,30px)}.op-s{font-size:17px}.op-s a{white-space:nowrap}}
+
+/* Nothing to hide and How we brew: colour instead of white, bigger bottle and words, less empty space (Jai, 31 Dec). Step colours are in home/steps.js */
+.v-b .lbl{--m:#A8B893}.v-b .rol{--m:#A8B893;--rb:#A8B893;--rt:#204B2E;background:var(--rb)}
+.v-b main :is(.stp-h,.stp h3),.stp{color:var(--rt)}.v-b main .stp li:nth-child(odd) h3{color:var(--rb);-webkit-text-stroke-color:var(--rt)}
+.lf{position:absolute;inset:0;z-index:0;pointer-events:none}.lf img{position:absolute;left:calc(var(--lx,72%) + var(--x)*1svh*1.35);top:calc(50% + var(--y)*1svh);width:calc(var(--w)*1svh);translate:-50% -50%;rotate:var(--r);filter:drop-shadow(0 14px 14px rgba(18,48,29,.28));transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .4s}.lbl:is(.dim,.gone) .lf img{transform:translateX(calc(var(--d)*40vw)) rotate(120deg);opacity:0}
+@media(min-width:761px){.v-b .st h2{font-size:clamp(60px,7vw,112px)}.v-b .rol{--len:min(54vw,800px)}.v-b main .stp h3{font-size:clamp(66px,8.4vw,136px)}.stp li{margin-bottom:12svh}.stp-h+.stp{margin-top:20svh}.stp p{font-size:20px}}
+@media(max-width:760px){.lf{--lx:50%}.lf img{top:calc(63% + var(--y)*.8svh);left:calc(50% + var(--x)*1.05svh)}.stp li{margin-bottom:12svh}}

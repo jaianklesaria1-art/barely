@@ -51,5 +51,8 @@ FIND='<section class="fm" id="bars" aria-labelledby="fnT"><div class="fm-h"><h2 
 # Brewing steps roll past the lying bottle, where "Stay out late" was (Jai, 29 Dec). Step order and wording TO CONFIRM WITH TANISH
 # One bottle, five steps that are true for both beers, so no orange here (Jai, 30 Dec). The Hazy / Juicy switch is in git cd727b0
 STEPS=(('Grain','Malted barley from Germany.'),('Hops','European hops, for the taste.'),('Yeast','Maltose-negative yeast, so it makes very little alcohol.'),('Fermentation','The yeast goes to work and gives the beer its flavour.'),('Bottle','Under 0.5% alcohol. Done.'))
+# fruit, hops and grain around the standing bottle, so the first screen is not empty (Jai, 31 Dec)
+_lf=lambda s,x,y,w,r,z,d:f'<img src="img/{s}.webp" alt="" loading="lazy" style="--x:{x};--y:{y};--w:{w};--r:{r}deg;--z:{z};--d:{d}">'
+LBL=LBL.replace('<div class="pin">','<div class="pin"><div class="lf" aria-hidden="true">'+''.join(_lf(*q) for q in(('orange',-17,-20,15,-16,1,-1),('hop',17,-27,10,24,1,1),('orange',18,12,18,30,1,1.2),('hop',-19,16,14,-30,1,-1.2),('grain-1',-9,-33,2.6,35,1,-.6),('grain-3',11,-6,2.8,70,1,.8),('grain-4',-11,1,2.6,-40,1,-.8),('grain-2',-8,34,3,60,1,-.7),('grain-5',10,33,2.6,20,1,.7)))+'</div>',1)
 ROL='<section class="rol" data-k="hazy" id="brew" aria-labelledby="brT"><div class="stk"><div class="mvr"><div class="lb l-hazy"><canvas></canvas></div></div></div><div class="ing" aria-hidden="true"></div><div class="ing fr" aria-hidden="true"></div><h2 class="stp-h" id="brT">How we brew</h2><ol class="stp">'+''.join(f'<li{" class='lg'" if len(t)>9 else ""}><h3>{t}</h3><p>{d}</p></li>' for t,d in STEPS)+'</ol></section>'
 MORE='\n'.join([CMP,LBL.replace(' id="about"',' id="label"'),ROL,GAL,FIND,SAY,FAQ])
