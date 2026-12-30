@@ -34,4 +34,9 @@ body.v-b.lux main .fqq{padding:88px var(--g)}.v-b .fqq h2{font-size:var(--h2);li
 .bnt-g{grid-template-rows:auto clamp(230px,33svh,290px) auto}}
 @media(min-width:1001px) and (max-width:1100px){.bnt-g{grid-template-rows:480px auto 280px auto}}
 /* flying fruit stays above the pack sizes and the button */
-@media(min-width:761px){.ks .pn .zz{inset:0 0 40%}.ks .pn .yb{z-index:7}.v-b .rol{--len:min(46vw,680px)}}
+@media(min-width:761px){.ks .pn .yb{z-index:7}.v-b .rol{--len:min(46vw,680px)}}
+/* Pick your beer: a big bottle that stands taller than its card, the name beside it */
+@media(min-width:1001px){.ks .pn{height:clamp(590px,82svh,740px)}.ks .pns{padding-top:44px}.ks .pn-b{margin:-34px 0 16px}.ks .pn :is(h3,.pn-f){position:absolute;left:28px;text-align:left;padding:0;margin:0}.v-b main .ks .pn h3{top:30px;padding:0}.ks .pn .pn-f{top:82px}}
+@media(min-width:761px) and (max-width:1000px){.ks .pn{height:780px}.ks .pn-b{margin:10px 0 14px}}
+@media(max-width:760px){.ks .pn{height:clamp(540px,calc(100svh - 190px),720px)}}
+@media(min-width:1001px) and (hover:hover){.ks .pn:is(:hover,:has(.pn-o:focus-visible)) .pn-b .bot{transform:perspective(900px) translate3d(calc(var(--mx,0)*14px),4px,0) rotateY(calc(var(--mx,0)*16deg)) rotate(3deg)}}

@@ -35,7 +35,7 @@ main .pn-o{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inse
 .zz{display:none}
 @media(hover:hover) and (pointer:fine) and (min-width:761px){
 .pns{overflow-x:clip}.pn{overflow:visible}.pn-b{clip-path:inset(-200px 0)}.pn:is(:hover,:has(.pn-o:focus-visible)){z-index:5}
-.zz{display:block;position:absolute;inset:0;z-index:6;pointer-events:none;perspective:900px}
+.pn-b{z-index:1}.zz{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;perspective:900px}
 .zz i{position:absolute;display:block;transform:translate3d(calc(var(--mx,0)*var(--z)*26px),calc(var(--my,0)*var(--z)*26px),0)}
 .zz img{display:block;width:100%;opacity:0;transform:translate(var(--sx),var(--sy)) rotate(calc(var(--r) + 150deg)) scale(0);transition:transform .4s cubic-bezier(.5,0,.8,.4),opacity .1s .3s;filter:drop-shadow(0 22px 18px rgba(9,26,15,.42))}
 .pn:is(:hover,:has(.pn-o:focus-visible)) .zz img{opacity:1;transform:perspective(700px) rotateX(var(--tx)) rotateY(var(--ty)) rotate(var(--r));transition:transform .75s cubic-bezier(.3,1.5,.5,1) var(--d),opacity .1s var(--d)}

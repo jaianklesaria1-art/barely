@@ -5,3 +5,7 @@
 .ow-g>div{display:grid;gap:12px;min-height:0;min-width:0;grid-template-rows:1fr 1fr}.ow-g>:nth-child(2){grid-template-rows:.8fr 1fr}.ow-g>:nth-child(3){grid-template-rows:repeat(3,1fr)}.ow-g>:nth-child(4){grid-template-rows:1fr .8fr}
 .ow figure{margin:0;min-height:0;min-width:0;border-radius:18px;overflow:hidden}.ow :is(img,video){display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){.ow-s{box-sizing:border-box;padding:72px 14px 88px}.ow-c{height:100%}.ow-g{gap:8px;grid-template:1.12fr .84fr 1.12fr/1fr 1fr}.ow-g>div{display:contents}.ow figure{border-radius:14px}.ow figure.d{display:none}.ow figure.m{grid-area:2/1/3/3}}
+/* the mouse becomes an Instagram button over the photos */
+.ow-s{position:relative}.ow figure a{display:block;height:100%}.ow figure a:focus-visible{outline:4px solid #D9A24A;outline-offset:-4px;border-radius:inherit}.ow figure :is(img,video){transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.ow-i{position:absolute;z-index:5;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#204B2E;color:#FFFEFA;box-shadow:0 10px 26px rgba(9,26,15,.35);pointer-events:none;scale:0;transition:scale .28s cubic-bezier(.3,1.5,.5,1)}.ow-i svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ow.ig .ow-i{scale:1}.ow.ig:active .ow-i{scale:.86}
+@media(hover:hover) and (pointer:fine){.ow figure a{cursor:none}.ow figure a:hover :is(img,video){scale:1.05}}@media(hover:none),(pointer:coarse){.ow-i{display:none}}
