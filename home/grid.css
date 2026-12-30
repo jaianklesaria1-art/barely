@@ -40,3 +40,7 @@ body.v-b.lux main .fqq{padding:88px var(--g)}.v-b .fqq h2{font-size:var(--h2);li
 @media(min-width:761px) and (max-width:1000px){.ks .pn{height:780px}.ks .pn-b{margin:10px 0 14px}}
 @media(max-width:760px){.ks .pn{height:clamp(540px,calc(100svh - 190px),720px)}}
 @media(min-width:1001px) and (hover:hover){.ks .pn:is(:hover,:has(.pn-o:focus-visible)) .pn-b .bot{transform:perspective(900px) translate3d(calc(var(--mx,0)*14px),4px,0) rotateY(calc(var(--mx,0)*16deg)) rotate(3deg)}}
+
+/* about, small (Jai, 31 Dec) */
+.op-2{min-height:0;padding:64px var(--g) 68px;gap:18px}.v-b main .op-m{font-size:clamp(25px,2.35vw,36px);max-width:27em;line-height:1.32}
+@media(max-width:760px){.op-2{min-height:0;padding:48px 18px 50px;gap:16px}.v-b main .op-m{font-size:min(6.5vw,30px)}.op-s{font-size:17px}.op-s a{white-space:nowrap}}
