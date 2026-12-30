@@ -17,7 +17,7 @@ const on=new Set;new IntersectionObserver(E=>{E.forEach(x=>on[x.isIntersecting?'
 bar.addEventListener('click',()=>setTimeout(()=>F[1].phone.focus({preventScroll:true}),1300));
 })();
 /* the cap pops, the page zooms into the bottle, and the photos and events come out of it. Follows the scroll both ways */
-(()=>{const z=document.querySelector('.wz'),ab=document.querySelector('.ab');if(L.calm){document.querySelector('.we').prepend(document.querySelector('.wz-h'));return}
+(()=>{const z=document.querySelector('.wz'),ab=document.querySelector('.ab');if(L.calm){ab.prepend(document.querySelector('.wz-h'));return}
 ab.classList.add('wait');new IntersectionObserver((E,o)=>E.forEach(x=>{if(x.isIntersecting){ab.classList.remove('wait');o.disconnect()}}),{threshold:.35}).observe(ab.querySelector('.ab-q'));
 ab.querySelectorAll('figure').forEach(f=>{f.classList.add('wait');new IntersectionObserver((E,o)=>{if(E.some(x=>x.isIntersecting)){f.classList.remove('wait');o.disconnect()}},{threshold:.2}).observe(f)});
 const $=s=>z.querySelector(s),cl=v=>Math.min(1,Math.max(0,v)),ez=t=>t*t*(3-2*t),b=$('.wz-b'),c=$('.wz-c'),a=$('.wz-a'),G=[...z.querySelectorAll('.wz-g img')];
