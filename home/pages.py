@@ -20,3 +20,4 @@ exec(compile(open('home/club.py',encoding='utf-8').read(),'home/club.py','exec')
 shell('club.html','The Barely Club · Barely Brewing','Join the Barely Club: fresh non alcoholic craft beer delivered every month in Pune, and new beers first.','club',CLUB,'<script src="home/club.js"></script><script src="home/sticker.js"></script>',('home/sticker.css','home/club.css'),SFOOT)
 exec(compile(open('home/club2.py',encoding='utf-8').read(),'home/club2.py','exec')) # two animated versions to compare
 exec(compile(open('home/club3.py',encoding='utf-8').read(),'home/club3.py','exec')) # the mix Jai picked: Q1, Q5, Q6, Q8
+exec(compile(open('home/club4.py',encoding='utf-8').read(),'home/club4.py','exec')) # only Q1
