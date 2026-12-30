@@ -8,8 +8,8 @@ FR={'hazy':[('orange',70,30,33,14,.10,'fb'),('orange',-9,64,38,-18,.2,'ff'),('pe
 fruit=lambda k:''.join(_fr(*x) for x in FR[k])
 # 3D hover (Jai, 29 Dec, like bombon.rs): the ingredients fly out past the edges of the panel. x, y, width in % of the panel, turn, tilt x, tilt y, depth
 # Jai, 30 Dec: small, and behind the bottle, which stands in the middle (about 38% to 62%)
-ZZ={'hazy':[('orange',23,22,16,-20,28,-34,1.2),('orange',58,10,14,24,-30,28,.8),('orange',28,46,12,40,-26,-38,1.6),('orange',59,38,18,-12,24,36,1.4),('peel',66,27,11,-30,0,0,.6),('peel',22,39,9,20,0,0,.9),('grain',33,13,2.6,-38,0,0,1),('grain',73,55,3,28,0,0,1.8)],
-    'juicy':[('hop',26,20,13,-34,0,-24,1.2),('hop',59,8,11,30,0,24,.8),('hop',27,45,10,24,0,-20,1.6),('hop',61,36,14,-22,0,22,1.4),('grain',70,29,3,-24,0,0,.6),('grain',23,40,2.6,40,0,0,.9),('grain',34,12,2.6,-60,0,0,1),('grain',74,55,3,30,0,0,1.8)],
+ZZ={'hazy':[('orange',16,20,25,-20,28,-34,1.2),('orange',57,7,22,24,-30,28,.8),('orange',21,46,19,40,-26,-38,1.6),('orange',58,36,27,-12,24,36,1.4),('peel',70,26,16,-30,0,0,.6),('peel',13,38,13,20,0,0,.9),('grain',31,13,3.6,-38,0,0,1),('grain',79,60,4,28,0,0,1.8)],
+    'juicy':[('hop',20,18,20,-34,0,-24,1.2),('hop',58,5,17,30,0,24,.8),('hop',21,44,16,24,0,-20,1.6),('hop',60,33,22,-22,0,22,1.4),('grain',76,28,4,-24,0,0,.6),('grain',16,40,3.6,40,0,0,.9),('grain',32,12,3.6,-60,0,0,1),('grain',80,60,4,30,0,0,1.8)],
     'bag':[('orange',-5,22,17,-18,28,-34,1.2),('hop',84,8,13,28,0,24,.8),('hop',-4,50,12,-26,0,-20,1.6),('orange',86,40,17,16,24,34,1.4),('grain',7,42,3,40,0,0,.8),('grain',88,30,3,-24,0,0,.7),('grain',96,62,3,30,0,0,1.8)]}
 def burst(k):
     return '<span class="zz" aria-hidden="true">'+''.join(f'<i style="left:{x}%;top:{y}%;width:{w}cqw;--sx:{50-x-w/2:.0f}cqw;--sy:{42-y:.0f}cqh;--r:{r}deg;--tx:{a}deg;--ty:{b}deg;--z:{z};--d:{i*28}ms"><img src="img/{p}.{"svg" if p in("peel","grain") else "webp"}" alt="" loading="lazy"></i>' for i,(p,x,y,w,r,a,b,z) in enumerate(ZZ[k]))+'</span>'
