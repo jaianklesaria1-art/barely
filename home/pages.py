@@ -18,3 +18,4 @@ exec(compile(open('home/sticker.py',encoding='utf-8').read(),'home/sticker.py','
 shell('shop.html','Shop · Barely Brewing','Hazy Wit, Juicy Lager, the PR box and merch. Non alcoholic craft beer, brewed and delivered in Pune.','shop',SHOP.replace(FOOT,SFOOT),'<script src="home/shop2.js"></script><script src="home/sticker.js"></script><script src="home/store.js"></script>',('home/shop2.css','home/pop.css','home/sticker.css','home/store.css'),SFOOT)
 exec(compile(open('home/club.py',encoding='utf-8').read(),'home/club.py','exec'))
 shell('club.html','The Barely Club · Barely Brewing','Join the Barely Club: fresh non alcoholic craft beer delivered every month in Pune, and new beers first.','club',CLUB,'<script src="home/club.js"></script><script src="home/sticker.js"></script>',('home/sticker.css','home/club.css'),SFOOT)
+exec(compile(open('home/club2.py',encoding='utf-8').read(),'home/club2.py','exec')) # two animated versions to compare
