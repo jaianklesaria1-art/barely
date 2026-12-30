@@ -17,21 +17,30 @@ def burst(k):
 def panel(k):
     n=D[k][0]
     return f'<article class="pn n-{k}" id="{k}"><h3>{n}</h3><p class="pn-f">{D[k][2]}</p><div class="pn-b" data-slot="{k}">{bt(k)}<button type="button" class="pn-o" data-pop="{k}" aria-haspopup="dialog" aria-label="{n}, see the details"><span>Details<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></span></button></div>{pbuy(k)}{burst(k)}</article>'
-# The popup (Jai, 30 Dec: small, it should look like a popup): bottle on one side, short details on the other. The full-page version is in git 46e0be0
-FP={'hazy':[('orange',-14,8,46,14,.1),('orange',70,60,50,-18,.2),('peel',70,10,24,20,.14)],'juicy':[('hop',-6,10,36,24,.1),('hop',72,8,28,-46,.14),('hop',70,62,42,60,.2)]}
+# The popup (narrower at the sides, Jai 30 Dec; the small card version is in git e3643b7), like the product pages on kesbeke.onform.studio (Jai, 29 Dec): bottle, about, BrewLab, food, other products, footer
+# fruit in the popup stays in the corners, off the big words
+FP={'hazy':[('orange',5,5,24,14,.1,'fb tp'),('orange',-13,70,40,-18,.2,'fb'),('peel',28,14,14,20,.14,'fb tp'),('orange',90,68,32,40,.3,'fb'),('peel',72,12,12,-30,.2,'fb tp')],'juicy':[('hop',6,3,18,24,.1,'fb tp'),('hop',-5,62,28,-20,.24,'fb'),('hop',82,2,14,-46,.14,'fb tp'),('hop',88,60,25,60,.3,'fb')]}
 OT={'hazy':'juicy','juicy':'hazy'}
+CP=lambda t:f'<li><svg viewBox="0 0 60 60" aria-hidden="true"><path d="{CAP}"/><circle cx="30" cy="30" r="23"/></svg><span>{t}</span></li>'
 def popup(k,home=True):
-    v=V[k];n=D[k][0];o=OT[k];on=D[o][0];mk={'hazy':'orange','juicy':'hop'}[k];nu=dict(v['nut'])
-    fx=''.join(f'<li><b>{x}</b>{y}</li>' for x,y in ((nu['Calories'].split()[0],'calories'),(nu['Sugar'],'sugar'),('&lt;0.5%','alcohol'),(v['ibu'],'IBU')))
+    v=V[k];n=D[k][0];a,b=n.split();o=OT[k];on=D[o][0]
+    pics={'hazy':('mix/img/4041.webp','Oranges being peeled at the brewery'),'juicy':('mix/img/4274.webp','Hops being weighed at the brewery')}[k]
+    mk={'hazy':'orange','juicy':'hop'}[k]
+    lab=f'<div class="k3-t"><p class="pn-f">From the BrewLab</p><blockquote>&ldquo;{v["lab"]}&rdquo;</blockquote><p class="k3-n"><b>Tanish Sanghvi</b>, founder</p></div>'
     sc=''.join(f'<li><span>{t}</span><i style="--v:{z}%"><img src="img/{mk}.webp" alt=""></i></li>' for t,z in SCALE[k])
-    return f'''<dialog class="pop n-{k}" id="pop-{k}" aria-labelledby="h-{k}"><form method="dialog"><button class="pop-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
-<div class="pq-a" aria-hidden="true">{"".join(_fr(*x) for x in FP[k])}{bt(k)}</div>
-<div class="pq-b"><div class="pq-s" data-lenis-prevent tabindex="0" role="region" aria-label="{n} details"><p class="pn-f">{D[k][2]}</p><h3 id="h-{k}">{n}</h3><p class="pq-l">{v["about"]}</p><ul class="pq-n">{fx}</ul>
-<h4>How it tastes</h4><ul class="pq-t">{sc}</ul>
-<h4>Drink it with</h4><ul class="pq-f">{"".join(f"<li><img src='img/food/{f}.webp' width='720' height='920' alt='' loading='lazy'>{t}</li>" for t,f in EAT[k])}</ul>
-<details><summary>Ingredients</summary><p>{v["ing"]}. <b>{v["al"]}</b></p><p>Vegan and non-GMO.</p></details>
-<details><summary>Nutrition, per 330 ml bottle</summary><dl>{"".join(f"<div><dt>{x}</dt><dd>{y}</dd></div>" for x,y in v["nut"])}</dl></details>
-<button type="button" class="pq-o" data-go="{o}">See {on} {AR}</button></div>{pbuy(k)}</div></dialog>'''
+    nut=''.join(f'<div><dt>{x}</dt><dd>{y}</dd></div>' for x,y in v['nut'])
+    rep=lambda t:f'<span class="k5-r" aria-hidden="true">{(t+" ")*24}</span>'
+    more=(f'<li><button type="button" class="k5-c n-{o}" data-go="{o}">{rep(on)}{bt(o)}<b>{on}</b></button></li>'
+      f'<li><a class="k5-c n-pr" href="{"shop.html" if home else ""}#pr">{rep("PR box")}<span class="prx" data-c="1">{PRB}</span><b>PR box</b></a></li>'
+      f'<li><a class="k5-c n-bag" href="{"" if home else "index.html"}#box">{rep("Your bag")}{tote(False)}<b>Build your bag</b></a></li>')
+    return f'''<dialog class="pop n-{k}" id="pop-{k}" aria-labelledby="h-{k}" data-lenis-prevent><form method="dialog"><button class="pop-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+<div class="kw"><div class="k1"><h3 id="h-{k}"><span>{a}</span> <span>{b}</span></h3><div class="k1-f">{"".join(_fr(*x) for x in FP[k])}</div>{bt(k)}<p class="k1-a">{D[k][2]}</p><p class="k1-b">330 ml, {v["nut"][0][1].split()[0]} calories</p></div>
+<div class="k2"><div class="k2-t"><h4>About</h4><p class="k2-l">{v["about"]}</p><ul class="k2-c" aria-label="Ingredients">{"".join(CP(i.strip().capitalize()) for i in v["ing"].split(","))}</ul><p class="k2-s">{v["al"]}</p></div>
+<div class="k2-n"><h4>Aromas, notes and style</h4><ul class="k2-p"><li>Under 0.5% ABV</li><li>{v["ibu"]} IBU</li><li>Vegan</li><li>Non-GMO</li>{"".join(f"<li>{i}</li>" for i in v["notes"])}</ul><h4>Nutritional info</h4><dl>{nut}</dl><p class="k2-s">Per 330 ml bottle</p></div></div>
+<div class="k3">{lab}<div class="k3-r"><img src="{pics[0]}" alt="{pics[1]}" loading="lazy"><ul>{sc}</ul></div></div>
+<div class="k4"><h4>Drink it with</h4><ul>{"".join(f"<li><img src='img/food/{f}.webp' width='720' height='920' alt='' loading='lazy'><b>{t}</b></li>" for t,f in EAT[k])}</ul></div>
+<div class="k5"><h4>Something else?</h4><ul>{more}</ul></div>
+<div class="kb">{pbuy(k)}</div></div>{FOOT}</dialog>'''
 HOME='<section class="hs" id="shop"><div class="h1t"><h2>Pick your beer</h2><p>Order any time, no subscription. Free delivery, only in Pune.</p></div><div class="tabs3" role="group" aria-label="Beers"><button type="button">Hazy Wit</button><button type="button">Juicy Lager</button><button type="button">Your bag</button></div><div class="pns">'+panel('hazy')+panel('juicy')+'<article class="pn n-bag" id="box" aria-labelledby="bgT"><h3>Build your bag</h3><p class="pn-f">Mix your own</p>'+tote()+bagc('h4')+burst('bag')+'</article></div>'+popup('hazy')+popup('juicy')+'</section>'
 # SHOP PAGE, after the Graza shop (reference L3, Jai, 30 Dec): one stone wall behind every product, tabs in one bar, the price inside the button. Same 1240px column as the home page.
 # The picture shows as many bottles as the pack you pick. Script in home/store.js, wall made by home/stone.py. The Liquid Light version is in git 2744c48
