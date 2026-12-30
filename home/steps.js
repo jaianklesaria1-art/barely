@@ -10,16 +10,15 @@ L.turn($('.l-hazy canvas'),'hazy').then(d=>L.soft(()=>{
 /* what floats past. kind, step (0 to 4), x in % of the width, y in steps from the middle of that step, size in % of the width, turn, speed, in front. Then x, y, size on phones (0 = not on phones).
    The big pieces sit on the side where the word is not */
 const P=[
-['hop',0,88,-.42,12,24,.3,0, 90,-.5,26],
 ['hop',1,11,.06,20,18,.36,1, 8,.06,38],['hop',1,32,-.28,10,-40,.16,0, 0,0,0],['hop',1,30,.34,8,60,.1,0, 34,.42,18],
 ['hop',4,90,.06,15,-22,.34,1, 92,.04,32]];
 let sd=7;const R=(a,b)=>a+(b-a)*((sd=sd*16807%2147483647)/2147483647);
 /* grain for the first two steps, bubbles for fermenting */
-for(const[k,s,n,a,b]of[['grain',0,18,52,99],['bub',2,7,56,98],['bub',3,20,2,46],['grain',4,8,56,97]])for(let i=0;i<n;i++){const z=k==='bub'?R(1,6.5):R(2,3.7),x=R(a,b),y=R(-.5,.5);P.push([k,s,x,y,z,R(-90,90),R(-.05,.32),i%5===4&&k!=='bub'&&s?1:0, i%2?0:a>48?R(62,98):R(2,36),y,z*(k==='bub'?2:2.3)])}
-const F={hop:'img/hop.webp',grain:'img/grain.svg'},A=[...document.querySelectorAll('.ing')],li=[...document.querySelectorAll('.stp li')];
-const it=P.map(p=>{const e=document.createElement('i');e.className=p[0];if(F[p[0]])e.innerHTML=`<img src="${F[p[0]]}" alt="" loading="lazy">`;A[p[7]].append(e);return{e,p}});
+for(const[k,s,n,a,b]of[['grain',0,26,50,99],['bub',2,7,56,98],['bub',3,20,2,46],['grain',4,8,56,97]])for(let i=0;i<n;i++){const z=k==='bub'?R(1,6.5):R(2.3,4.6),x=R(a,b),y=R(-.5,.5);P.push([k,s,x,y,z,R(-90,90),R(-.05,.32),i%5===4&&k!=='bub'&&s?1:0, i%2?0:a>48?R(76,100):R(2,36),y,z*(k==='bub'?2:2.3)])}
+const F={hop:'img/hop.webp',grain:'img/grain-1.webp'},A=[...document.querySelectorAll('.ing')],li=[...document.querySelectorAll('.stp li')];
+const it=P.map((p,gi)=>{const e=document.createElement('i');e.className=p[0];if(F[p[0]])e.innerHTML=`<img src="${p[0]==='grain'?`img/grain-${gi%5+1}.webp`:F[p[0]]}" alt="" loading="lazy">`;A[p[7]].append(e);return{e,p}});
 let W0=0,H0=0;const lay=()=>{const m=ph(),W=innerWidth,top=rol.getBoundingClientRect().top;W0=W;H0=innerHeight;const c=li.map(l=>{const r=l.getBoundingClientRect();return r.top+r.height/2-top}),step=(c[c.length-1]-c[0])/(c.length-1);
- for(const o of it){const p=o.p,z=(m?p[10]:p[4])*W/100;o.off=m&&!p[8];o.e.style.display=o.off?'none':'';o.e.style.width=z+'px';o.z=z;o.h=z*({hop:1.69,peel:.75,grain:2.17}[p[0]]||1);o.x=(m?p[8]:p[2])*W/100;o.y=c[p[1]]+(m?p[9]:p[3])*step}};
+ for(const o of it){const p=o.p,z=(m?p[10]:p[4])*W/100;o.off=m&&!p[8];o.e.style.display=o.off?'none':'';o.e.style.width=z+'px';o.z=z;o.h=z*({hop:1.69,peel:.75,grain:2.9}[p[0]]||1);o.x=(m?p[8]:p[2])*W/100;o.y=c[p[1]]+(m?p[9]:p[3])*step}};
 lay();addEventListener('resize',()=>{if(innerWidth!==W0||!ph())lay()});document.fonts&&document.fonts.ready.then(lay);addEventListener('load',lay);
 L.soft(()=>{const t=rol.getBoundingClientRect().top+L.lag(),H=H0;if(t>H*1.3||t+rol.offsetHeight<-H*.3)return;
  for(const o of it){if(o.off)continue;const d=calm?0:t+o.y-H/2,b=o.p[0]==='bub';o.e.style.transform=`translate3d(${(o.x-o.z/2).toFixed(1)}px,${(o.y-o.h/2+d*o.p[6]*(b?1.5:1)).toFixed(1)}px,0) rotate(${(o.p[5]+(b?0:d*o.p[6]*.14)).toFixed(2)}deg)`}});

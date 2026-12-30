@@ -12,7 +12,7 @@ ZZ={'hazy':[('orange',16,20,25,-20,28,-34,1.2),('orange',57,7,22,24,-30,28,.8),(
     'juicy':[('hop',20,18,20,-34,0,-24,1.2),('hop',58,5,17,30,0,24,.8),('hop',21,44,16,24,0,-20,1.6),('hop',60,33,22,-22,0,22,1.4),('grain',76,28,4,-24,0,0,.6),('grain',16,40,3.6,40,0,0,.9),('grain',32,12,3.6,-60,0,0,1),('grain',80,60,4,30,0,0,1.8)],
     'bag':[('orange',-5,22,17,-18,28,-34,1.2),('hop',84,8,13,28,0,24,.8),('hop',-4,50,12,-26,0,-20,1.6),('orange',86,40,17,16,24,34,1.4),('grain',7,42,3,40,0,0,.8),('grain',88,30,3,-24,0,0,.7),('grain',96,62,3,30,0,0,1.8)]}
 def burst(k):
-    return '<span class="zz" aria-hidden="true">'+''.join(f'<i style="left:{x}%;top:{y}%;width:{w}cqw;--sx:{50-x-w/2:.0f}cqw;--sy:{42-y:.0f}cqh;--r:{r}deg;--tx:{a}deg;--ty:{b}deg;--z:{z};--d:{i*28}ms"><img src="img/{p}.{"svg" if p in("peel","grain") else "webp"}" alt="" loading="lazy"></i>' for i,(p,x,y,w,r,a,b,z) in enumerate(ZZ[k]))+'</span>'
+    return '<span class="zz" aria-hidden="true">'+''.join(f'<i style="left:{x}%;top:{y}%;width:{w}cqw;--sx:{50-x-w/2:.0f}cqw;--sy:{42-y:.0f}cqh;--r:{r}deg;--tx:{a}deg;--ty:{b}deg;--z:{z};--d:{i*28}ms"><img src="img/{f"grain-{i%5+1}" if p=="grain" else p}.{"svg" if p=="peel" else "webp"}" alt="" loading="lazy"></i>' for i,(p,x,y,w,r,a,b,z) in enumerate(ZZ[k]))+'</span>'
 # HOME: big title, three tall panels, and a popup with the details when you click a beer
 def panel(k):
     n=D[k][0]

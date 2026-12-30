@@ -3,6 +3,7 @@
 !/index.html
 !/img/
 /img/*
+!/img/grain-*.webp
 !/img/kettle/
 !/README.md
 !/.gitignore
