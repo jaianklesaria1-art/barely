@@ -1,4 +1,6 @@
+/* events that are over take themselves off the page */
+(()=>{const b=document.querySelector('.tkts');if(!b)return;b.querySelectorAll('[data-end]').forEach(a=>{if(Date.now()>new Date(a.dataset.end+'T23:59:59+05:30'))a.remove()});if(!b.querySelector('.tkt')){b.querySelector('.tkt-0').hidden=false;const f=b.parentNode.querySelector('.eo-f');if(f)f.remove()}})();
 /* events options: each piece moves from 0 to 1 while its row comes up the screen */
-(()=>{const A=[...document.querySelectorAll('.eo')].map(s=>[...s.querySelectorAll('[data-e]')]);A.forEach(l=>l.forEach((e,i)=>{e.style.setProperty('--i',i);e.style.setProperty('--j',i>>1)}));if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+(()=>{const A=[...document.querySelectorAll('.eo')].map(s=>[...s.querySelectorAll('[data-e]')]).filter(l=>l.length);A.forEach(l=>l.forEach((e,i)=>{e.style.setProperty('--i',i);e.style.setProperty('--j',i>>1)}));if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const cl=v=>Math.min(1,Math.max(0,v)),ez=t=>1-Math.pow(1-t,3);const draw=()=>{const H=innerHeight;A.forEach((l,k)=>{const b=l[0].parentNode,t=b.getBoundingClientRect().top;l.forEach((e,i)=>{const y=k===1||k===3?t+e.offsetTop-b.offsetTop:innerWidth<=900?t+(i>>1)*l[0].offsetHeight:t;const d=k===2?(innerWidth<=900?1-i%2:3-i)*.05:k===0?0:0;e.style.setProperty('--p',ez(cl((H*(.98-d)-y)/(H*.42))).toFixed(4))})})};
 let q=0;const g=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})};addEventListener('scroll',g,{passive:true});addEventListener('resize',g);addEventListener('load',g);draw()})();

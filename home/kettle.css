@@ -15,3 +15,7 @@
 .op-2{padding:96px 18px;gap:28px;min-height:90svh}.v-b main .op-m{font-size:min(7.9vw,4.8svh);line-height:1.26}.op-s{font-size:18px;line-height:1.5}
 .v-b main .ks .h1t h2{font-size:min(11.6vw,54px)}.ks .h1t{padding-bottom:14px}.ks .pns{padding-bottom:30px}.ks .pn::before,.ks .pn::after{border-radius:inherit}}
 @media(min-width:761px) and (max-width:1200px){.po .fw-l{grid-template-columns:repeat(5,minmax(0,1fr))}.po .fw-l a{padding:22px 10px 16px}.po .fw-g{height:104px}.po .fw-g i{width:calc(var(--w)*.72)}}
+
+/* places with our bottles, under the logo wall (Jai, 31 Dec) */
+.po-b{margin-top:34px;padding-top:28px;border-top:1.5px solid #C9CDBB;display:flex;align-items:center;gap:20px 34px;flex-wrap:wrap}.v-b main .po-b h3{margin:0;font:700 clamp(23px,2vw,32px)/1.1 var(--hf);color:#204B2E}.po-b ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;flex:1}.po-b li{flex:1 1 180px}.po-b a{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:13px 20px 14px;border-radius:18px;background:#EFEDE5;color:#204B2E;font:400 17px/1.3 var(--bf);text-decoration:none;transition:background .2s,color .2s}.po-b a b{font-weight:600;font-size:19px}.po-b a:hover{background:#204B2E;color:#FFFEFA}.po-b a:focus-visible{outline:3px solid #2F6340;outline-offset:3px}
+@media(max-width:760px){.po-b{display:block}.po-b ul{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;gap:8px}.po-b a{padding:12px 14px}.po-b a b{font-size:18px}}
