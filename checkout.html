@@ -80,7 +80,7 @@
           <div class="payfail" id="payFail" role="alert">Your payment didn&rsquo;t go through and nothing was charged. Your bottles are still held, so you can try again.</div>
           <dl class="review" id="review"></dl>
           <p class="hint" id="waLine" style="font-size:15px;color:inherit;text-align:center">By ordering, you agree to get offers on WhatsApp. Reply STOP anytime.</p>
-          <button class="dw-go" type="button" id="payBtn"><span>Pay <span id="payAmt"></span></span> <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button>
+          <button class="sp" type="button" id="payBtn" data-s="idle"><i class="sp-f" aria-hidden="true"></i><span class="sp-t">Slide to pay&nbsp;<span id="payAmt"></span></span><i class="sp-h" aria-hidden="true"><svg class="a" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="w" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-8 8"/></svg><svg class="k" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button><span class="sp-live" role="status"></span>
           <div class="trust"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Payments by Razorpay</span><span>UPI, cards, netbanking</span><span>We never store card details</span></div>
           <p class="hint" style="text-align:center">By paying you agree to our <a href="policies.html#terms">terms</a> and <a href="policies.html#refunds">refund policy</a>. All our beers are under 0.5% ABV.</p>
         </div>
@@ -123,7 +123,7 @@
   </div>
 </div>
 
-<script src="js/shop.js"></script>
+<script src="js/shop.js"></script><script src="js/slide-pay.js"></script>
 <script>
 (async()=>{
 await Shop.ready;
@@ -144,11 +144,11 @@ function sumRender(){
   $('#sumTot').innerHTML=`<div><dt>Subtotal (${t.bottles} bottles)</dt><dd>${inr(t.sub)}</dd></div>${t.off?`<div class="ok"><dt>${t.offName}</dt><dd>&minus;${inr(t.off)}</dd></div>`:''}<div><dt>Delivery</dt><dd class="free">Free</dd></div><div class="tot"><dt>Total</dt><dd>${inr(t.total)}</dd></div>`;
   $('#bagBox').innerHTML=Shop.bagRow();$('#rvBag')&&($('#rvBag').hidden=!t.bag);
   if(t.coupon)$('#cp').value=t.coupon.code;
-  $('#payAmt').textContent=inr(t.total);$('#rzAmt').textContent=inr(t.total);
+  window.payTotal=inr(t.total);{const e=$('#payAmt');if(e)e.textContent=payTotal}$('#rzAmt').textContent=inr(t.total);
   if(!S.cart.length){$('#co').hidden=true;$('#empty').hidden=false}
 }
 $('#cpF').addEventListener('submit',async e=>{e.preventDefault();const r=LV?await Shop.useCoupon($('#cp').value):Shop.applyCoupon($('#cp').value);const m=$('#cpMsg');m.className='cmsg'+(r.ok?'':' bad');m.textContent=r.msg||'';sumRender()});
-Shop.on(sumRender);sumRender();
+Shop.on(()=>{sumRender();amt=window.payTotal});sumRender();
 
 /* ---- steps ---- */
 const st=(n,v)=>$('#s'+n).dataset.st=v;
@@ -199,32 +199,32 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let holdEnd=0,hT=null;
 function startHold(till){if(LV&&!till){$('#hold').hidden=true;return}$('#hold').hidden=false;holdEnd=till||Date.now()+15*60*1000;$('#hold').classList.remove('gone');clearInterval(hT);tickHold();hT=setInterval(tickHold,1000)}
 function tickHold(){const ms=holdEnd-Date.now();
-  if(ms<=0){clearInterval(hT);$('#hold').classList.add('gone');$('#holdT').innerHTML='Your 15-minute hold ended and the bottles went back on sale. <b>Tap Pay</b> and we&rsquo;ll check they&rsquo;re still here.';return}
+  if(ms<=0){clearInterval(hT);$('#hold').classList.add('gone');$('#holdT').innerHTML='Your 15-minute hold ended and the bottles went back on sale. <b>Slide to pay</b> and we&rsquo;ll check they&rsquo;re still here.';return}
   const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;$('#holdT').innerHTML='We&rsquo;re holding your bottles for <b>'+m+':'+String(s).padStart(2,'0')+'</b> while you pay.'}
 
 /* ---- pay ---- */
 const rz=$('#rzp'),pb=$('#payBtn'),FAIL=$('#payFail').innerHTML;
 const say=m=>{$('#payFail').innerHTML=m;$('#payFail').classList.add('on')};
-const wait=on=>{pb.disabled=on;pb.setAttribute('aria-busy',on)};
+const wait=on=>{pb.disabled=on;pb.setAttribute('aria-busy',on);if(!on)sp.back()};let amt=window.payTotal||'';const setAmt=v=>{amt=v;const e=$('#payAmt');if(e)e.textContent=v};pb.addEventListener('sp:text',()=>setAmt(amt));
 /* LIVE: the server holds the bottles and opens the payment; the order is only paid when Razorpay says so */
 let sdk;const loadRzp=()=>sdk||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=()=>{sdk=null;s.remove();no(new Error('The payment window didn’t load. Check your internet and try again. Nothing was charged.'))};document.head.append(s)});
 const finish=t=>{Shop.remember(t);S.cart=[];S.couponInfo=null;S.bag=false;S.pending=null;Shop.save();location.href='order.html?t='+t+'&new=1'};
-async function confirmPaid(o,r){wait(true);$('#payFail').classList.remove('on');
-  for(let i=0;i<4;i++){try{const x=await Shop.api('/api/orders/paid',{...r,token:o.token});if(['paid','cancelled'].includes(x.status))return finish(o.token)}catch(e){if(![0,202,500,502].includes(e.code))break}await new Promise(f=>setTimeout(f,2500))}
+async function confirmPaid(o,r){rz.hidden=true;wait(true);sp.busy('Checking payment…');$('#payFail').classList.remove('on');
+  for(let i=0;i<4;i++){try{const x=await Shop.api('/api/orders/paid',{...r,token:o.token});if(x.status==='paid')await sp.done();if(['paid','cancelled'].includes(x.status))return finish(o.token)}catch(e){if(![0,202,500,502].includes(e.code))break}await new Promise(f=>setTimeout(f,2500))}
   /* money may have left the bank: never ask them to pay again, show the tracking page, which updates by itself */
   finish(o.token)}
 async function payLive(){wait(true);$('#payFail').classList.remove('on');let o;
   try{const [x]=await Promise.all([Shop.api('/api/orders',{lines:Shop.cartLines(),name:D.nm,phone:D.ph,email:D.em,pin:D.pin,a1:D.a1,a2:D.a2,lm:D.lm,slot:D.slot.key,bag:!!S.bag,coupon:Shop.totals().couponOk?S.couponInfo.code:null,src:S.src,agree:true,token:S.pending}),PRACTICE?0:loadRzp()]);o=x}
-  catch(e){say(esc(e.message));wait(false);if(e.code===409)Shop.refresh().catch(()=>{});return}
-  S.pending=o.token;Shop.save();$('#payAmt').textContent=inr(o.total);startHold(o.hold);
+  catch(e){say(esc(e.message));wait(false);sp.fail('That didn’t work');if(e.code===409)Shop.refresh().catch(()=>{});return}
+  S.pending=o.token;Shop.save();amt=inr(o.total);startHold(o.hold);
   if(o.practice){$('#rzPay').textContent='Pay '+inr(o.total);$('#rzAmt').textContent=inr(o.total);rz.hidden=false;$('#rzPay').focus();wait(false);live=o;return}
-  let done=false;const w=new Razorpay({key:o.key,order_id:o.order,amount:o.total*100,currency:'INR',name:'Barely Brewing',description:'Order '+o.id,prefill:{name:D.nm,contact:'+91'+D.ph,email:D.em||undefined},theme:{color:'#204B2E'},handler:r=>{done=true;confirmPaid(o,r)},modal:{ondismiss:()=>{if(done)return;wait(false);say('You closed the payment window. If you haven’t paid, tap Pay to try again. If money has left your account, don’t pay again: <a href="order.html?t='+o.token+'">check this order</a>.')}}});
-  w.on('payment.failed',()=>say(FAIL));w.open()}
+  let done=false;const w=new Razorpay({key:o.key,order_id:o.order,amount:o.total*100,currency:'INR',name:'Barely Brewing',description:'Order '+o.id,prefill:{name:D.nm,contact:'+91'+D.ph,email:D.em||undefined},theme:{color:'#204B2E'},handler:r=>{done=true;confirmPaid(o,r)},modal:{ondismiss:()=>{if(done)return;wait(false);say('You closed the payment window. If you haven’t paid, slide to try again. If money has left your account, don’t pay again: <a href="order.html?t='+o.token+'">check this order</a>.')}}});
+  w.on('payment.failed',()=>{say(FAIL)});w.open()}
 let live=null;
-$('#payBtn').onclick=()=>{if(LV)return payLive();if(Shop.WEB)return;if(Date.now()>holdEnd){startHold()}$('#payFail').classList.remove('on');$('#rzPay').textContent='Pay '+$('#payAmt').textContent;rz.hidden=false;$('#rzPay').focus()};
-$('#rzX').onclick=()=>{rz.hidden=true;$('#payBtn').focus()};
-$('#rzFail').onclick=()=>{rz.hidden=true;$('#payFail').classList.add('on');$('#payBtn').focus()};
-addEventListener('keydown',e=>{if(!rz.hidden&&e.key==='Escape'){rz.hidden=true}});
+const sp=SlidePay(pb,()=>{if(LV)return payLive();if(Shop.WEB)return sp.back();if(Date.now()>holdEnd){startHold()}$('#payFail').classList.remove('on');$('#rzPay').textContent='Pay '+amt;rz.hidden=false;$('#rzPay').focus()});
+$('#rzX').onclick=()=>{rz.hidden=true;sp.back();$('#payBtn').focus()};
+$('#rzFail').onclick=()=>{rz.hidden=true;sp.busy('');sp.fail('Payment failed');$('#payFail').classList.add('on');$('#payBtn').focus()};
+addEventListener('keydown',e=>{if(!rz.hidden&&e.key==='Escape'){rz.hidden=true;sp.back()}});
 $('#rzPay').onclick=()=>{const b=$('#rzPay');b.textContent='Processing…';b.disabled=true;
   if(live)return confirmPaid(live,{});
   setTimeout(()=>{

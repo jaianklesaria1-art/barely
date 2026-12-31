@@ -3,7 +3,7 @@ def shell(f,title,desc,cur,body,js='',css=(),foot=None):
     open(f,'w',encoding='utf-8',newline='\n').write(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex"><meta name="theme-color" content="#204B2E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
-{''.join(f'<link rel="stylesheet" href="{c}">' for c in ('css/shop.css','like/l.css','home/h.css','home/b.css','home/phone.css','home/lux.css','home/pg.css','home/nav.css','home/new.css','home/card.css','home/pages.css','home/bag.css','home/brand.css','home/welcome.css','home/foot.css')+tuple(css))}</head>
+{''.join(f'<link rel="stylesheet" href="{c}">' for c in ('css/shop.css','like/l.css','home/h.css','home/b.css','home/phone.css','home/lux.css','home/pg.css','home/nav.css','home/new.css','home/card.css','home/pages.css','home/bag.css','home/brand.css','home/welcome.css','home/foot.css')+tuple(css)+('home/small.css',))}</head>
 <body class="page v-b lux" data-pal="brand" data-pg="white" data-top="84">
 {NAV(cur)}
 <main id="top">{body}</main>{foot or FOOT}

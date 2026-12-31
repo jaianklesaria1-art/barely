@@ -26,7 +26,7 @@ _r(HOME,NSHOP);_r(SAY,SAY+BENTO);_r('<script src="home/bag.js"></script>','<scri
 _r('<title>Barely home, version B</title>','<title>Barely home, new version</title>')
 exec(compile(open('home/sticker.py',encoding='utf-8').read(),'home/sticker.py','exec'))
 assert _n.count(FOOT)==3;_n=_n.replace(FOOT,SFOOT)
-_r('</head>','<link rel="stylesheet" href="home/find.css"><link rel="stylesheet" href="home/kettle.css"><link rel="stylesheet" href="home/sticker.css"><link rel="stylesheet" href="home/bento.css"><link rel="stylesheet" href="home/wall.css"><link rel="stylesheet" href="home/grid.css"></head>')
+_r('</head>','<link rel="stylesheet" href="home/find.css"><link rel="stylesheet" href="home/kettle.css"><link rel="stylesheet" href="home/sticker.css"><link rel="stylesheet" href="home/bento.css"><link rel="stylesheet" href="home/wall.css"><link rel="stylesheet" href="home/grid.css"><link rel="stylesheet" href="home/small.css"></head>')
 _r('<script src="home/h.js"></script>','<script src="home/h.js"></script><script src="home/find.js"></script><script src="home/kettle.js"></script><script src="home/sticker.js"></script><script src="home/open.js"></script>')
 # this is the real home page now (Jai, 31 Dec). home-new.html is the same page, kept so old links work
 _r('<title>Barely home, new version</title>','<title>Barely Brewing · Non alcoholic craft beer, delivered in Pune</title><meta name="description" content="Barely Brewing: India’s 1st non alcoholic craft brewery. Brewed in Pune, delivered in Pune."><meta name="theme-color" content="#204B2E">')

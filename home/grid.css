@@ -53,3 +53,5 @@ body.v-b :is(.lbl,.rol){--m:#204B2E;--ms:#204B2E;--mt:#FFFEFA}.v-b .rol{backgrou
 @media(min-width:761px){.v-b .st h2{font-size:clamp(60px,7vw,112px)}.v-b .rol{--len:min(54vw,800px)}.v-b main .stp h3{font-size:clamp(66px,8.4vw,136px)}.stp li{margin-bottom:12svh}.stp-h+.stp{margin-top:20svh}.stp p{font-size:20px}}
 @media(max-width:760px){.lf{--lx:50%}.lf img{top:calc(63% + var(--y)*.8svh);left:calc(50% + var(--x)*1.05svh)}.stp li{margin-bottom:12svh}}
 .lbl.still .lf{display:none}.v-b main .lbl.still .sts :is(h2,h3,p,b,span,div){color:#FFFEFA!important}
+/* light rays behind the bottle, drawn in home/steps.js */
+.rays{position:absolute;inset:0;width:100%;height:100%;max-width:none;z-index:0;pointer-events:none;transition:opacity .6s}.lbl:is(.dim,.gone,.end) .rays{opacity:0}.lbl.still .pin{position:relative}

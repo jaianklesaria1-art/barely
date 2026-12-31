@@ -25,3 +25,20 @@ L.soft(()=>{const t=rol.getBoundingClientRect().top+L.lag(),H=H0;if(t>H*1.3||t+r
 /* the fruit around the standing bottle flies off when you start to read the label */
 const lb=$('.lbl');if(lb&&!calm){const f=()=>lb.classList.toggle('gone',-lb.getBoundingClientRect().top>innerHeight*.45);addEventListener('scroll',f,{passive:true});f()}
 })();
+/* soft light from the top of Nothing to hide (Jai, 31 Dec: like React Bits LightRays). Cream light on the same green. Fades when the label is read, rests off screen, stands still with reduced motion */
+(()=>{const lb=document.querySelector('.lbl'),pin=lb&&lb.querySelector('.pin');if(!pin)return;const c=document.createElement('canvas');c.className='rays';c.setAttribute('aria-hidden','true');const g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});if(!g)return;pin.prepend(c);
+const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},P=g.createProgram();
+g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+g.attachShader(P,sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 r;uniform float t,m;
+float ray(float a,float k,float s,float o){return .5+.5*sin(a*k+t*s+o);}
+void main(){vec2 u=gl_FragCoord.xy/r;vec2 d=vec2((u.x-.5)*r.x/r.y,1.12-u.y);float L=length(d),a=atan(d.x,d.y)+m*.16;
+float b=ray(a,17.,.22,0.)*ray(a,29.,-.17,1.7)+.7*ray(a,43.,.31,4.1)*ray(a,11.,-.12,2.)+.35*ray(a,71.,-.4,.6)*ray(a,23.,.2,3.);
+float cone=smoothstep(1.05,.1,abs(a)),fall=pow(max(0.,1.-L/1.35),1.25),v=b*cone*fall*.42+.3*exp(-L*3.2);
+float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);v=clamp(v+(n-.5)*.012,0.,.6);gl_FragColor=vec4(vec3(1.,.97,.86)*v,v);}`));
+g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS)){c.remove();return}g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+const R=g.getUniformLocation(P,'r'),T=g.getUniformLocation(P,'t'),M=g.getUniformLocation(P,'m');let on=false,raf=0,mx=0,m=0,last=0;
+const size=()=>{const k=.6;c.width=Math.max(1,Math.round(pin.offsetWidth*k));c.height=Math.max(1,Math.round(pin.offsetHeight*k));g.viewport(0,0,c.width,c.height)},draw=n=>{m+=(mx-m)*.05;g.uniform2f(R,c.width,c.height);g.uniform1f(T,n);g.uniform1f(M,m);g.drawArrays(g.TRIANGLES,0,3)};
+const go=n=>{raf=0;if(!on||document.hidden||lb.matches('.dim,.gone,.end'))return;if(n-last>30){last=n;draw(n/1000)}raf=requestAnimationFrame(go)},wake=()=>{if(!raf&&!L.calm)raf=requestAnimationFrame(go)};
+new ResizeObserver(()=>{size();draw(3)}).observe(pin);new IntersectionObserver(E=>{on=E[0].isIntersecting;if(on)wake()}).observe(lb);new MutationObserver(wake).observe(lb,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',wake);
+if(matchMedia('(hover:hover)').matches)lb.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1},{passive:true});
+})();
