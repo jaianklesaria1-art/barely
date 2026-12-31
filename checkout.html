@@ -10,100 +10,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@500;600;700&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/shop.css">
 <link rel="stylesheet" href="home/brand.css">
+<link rel="stylesheet" href="css/checkout.css">
 <style>[hidden]{display:none!important}</style>
 </head>
-<body class="page">
-<header class="ptop"><div class="in">
-  <a class="back" href="index.html#shop">&larr; Back to shop</a>
-  <a class="logo" href="index.html" aria-label="Barely Brewing, home"><img src="img/logo.webp" alt="Barely Brewing"></a>
-  <span class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Secure checkout</span></span>
-</div></header>
-<p class="pnote-demo" id="demoNote">Design prototype: payment is simulated and nothing is charged or sent. Orders are saved in this browser only.</p>
+<body class="page ckp">
+<main class="ck" id="co">
+  <header class="ck-top">
+    <a class="bk" href="shop.html">&larr; Shop</a>
+    <a class="logo" href="index.html" aria-label="Barely Brewing, home"><img src="img/logo.webp" alt="Barely Brewing"></a>
+    <button type="button" data-cart-open aria-label="Open your cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg></button>
+  </header>
 
-<main class="pwrap">
-  <div class="co" id="co">
-    <section>
-      <span class="script" id="coKick">Almost there</span>
-      <h1 class="display" id="coH">Checkout</h1>
-      <p class="lead" id="coLead">No account and no subscription. Delivery is free.</p>
+  <aside class="ck-sum" aria-label="Your order"><div class="ck-in">
+    <button type="button" class="ck-bar" id="sumBtn" aria-expanded="false" aria-controls="sumBody"><span>Your order</span><b id="barAmt"></b></button>
+    <div class="ck-body" id="sumBody">
+      <div id="sumLines"></div>
+      <form class="ck-cp" id="cpF" novalidate><label class="sr" for="cp">Coupon code</label><input id="cp" placeholder="Coupon code" autocomplete="off"><button type="submit">Apply</button></form>
+      <p class="cmsg" id="cpMsg" aria-live="polite"></p>
+      <div id="also"></div>
+      <dl class="ck-tot" id="sumTot"></dl>
+      <div class="ck-why"><h2>Why buy from us?</h2><ul><li>Straight from our brewery in Mundhwa</li><li>Free delivery in Pune</li><li>You pick the day and the time</li><li>No account and no subscription</li></ul></div>
+    </div>
+  </div></aside>
 
-      <!-- Pune only: the pincode is checked before anything else is filled in -->
-      <div class="gate" id="gate">
-        <div class="gate-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><div><b>We deliver only in Pune</b><span>Check your pincode first, so you know before you fill in the rest.</span></div></div>
-        <div class="fld" id="wPin"><label for="pin">Delivery pincode</label><input id="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="e.g. 411036"><p class="err">Please enter your 6-digit Pune pincode.</p></div>
+  <form class="ck-form" id="f1" novalidate>
+    <p class="ck-note" id="demoNote">Design prototype: payment is simulated and nothing is charged or sent. Orders are saved in this browser only.</p>
+    <h1 class="sr">Checkout</h1>
+    <section aria-labelledby="h1c"><h2 id="h1c">Contact</h2>
+      <div class="ck-g"><div class="fl tel w" id="wPh"><i aria-hidden="true">+91</i><input id="ph" type="tel" inputmode="tel" maxlength="10" autocomplete="tel-national" placeholder=" "><label for="ph">Mobile number, for delivery updates</label><p class="err">Please enter a 10-digit mobile number.</p></div></div>
+      <label class="ck-tick"><input type="checkbox" id="wa"><span>Send me event invites and offers on WhatsApp. I can stop anytime.</span></label>
+    </section>
+    <section aria-labelledby="h2d"><h2 id="h2d">Delivery</h2>
+      <div class="ck-g keep">
+        <div class="fl " id="wPin"><input id="pin" placeholder=" " inputmode="numeric" maxlength="6" autocomplete="postal-code"><label for="pin">Pincode</label><p class="err">Please enter your 6-digit Pune pincode.</p></div>
+        <div class="fl fix" id="city"><small>City</small>Pune</div>
         <div class="pinres" id="pinRes" aria-live="polite"></div>
-        <div id="outBox" hidden>
-          <div class="fld" id="wWl"><label for="wl">Your mobile number</label><div class="pre"><span>+91</span><input id="wl" inputmode="tel" maxlength="10"></div><p class="err">Please enter a 10-digit mobile number.</p></div>
-          <button class="pill" type="button" id="wlGo">Tell me when you deliver here</button>
-        </div>
+        <div class="ck-out" id="outBox" hidden><div class="fl tel w" id="wWl"><i aria-hidden="true">+91</i><input id="wl" type="tel" inputmode="tel" maxlength="10" autocomplete="tel-national" placeholder=" "><label for="wl">Your mobile number</label><p class="err">Please enter a 10-digit mobile number.</p></div><button class="pill" type="button" id="wlGo">Tell me when you deliver here</button></div>
       </div>
-      <div id="steps">
-
-      <!-- 1. contact -->
-      <div class="step" id="s1" data-st="open">
-        <div class="step-h"><span class="n"><span>1</span></span><h2>Your details</h2><span class="sum" id="s1sum"></span><button type="button" class="edit" data-edit="1">Edit</button></div>
-        <form class="step-b" id="f1" novalidate>
-          <div class="f">
-            <div class="fld full" id="wPh"><label for="ph">Mobile number <small>for delivery updates</small></label><div class="pre"><span>+91</span><input id="ph" inputmode="tel" maxlength="10" autocomplete="tel-national" placeholder="98XXXXXXXX"></div><p class="err">Please enter a 10-digit mobile number.</p></div>
-            <div class="fld" id="wNm"><label for="nm">Full name</label><input id="nm" autocomplete="name"><p class="err">Please enter your name.</p></div>
-            <div class="fld" id="wEm"><label for="em">Email <small>(optional)</small></label><input id="em" type="email" autocomplete="email"><p class="err">Please enter a valid email.</p></div>
-          </div>
-          <div class="rowbtn"><button class="dw-go" type="submit">Continue <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button></div>
-        </form>
-      </div>
-
-      <!-- 2. delivery -->
-      <div class="step" id="s2" data-st="todo">
-        <div class="step-h"><span class="n"><span>2</span></span><h2>Delivery</h2><span class="sum" id="s2sum"></span><button type="button" class="edit" data-edit="2">Edit</button></div>
-        <form class="step-b" id="f2" novalidate>
-          <div id="addrBox">
-            <div class="f" style="margin-top:12px">
-              <div class="fld full" id="wA1"><label for="a1">Flat, house no., building</label><input id="a1" autocomplete="address-line1"><p class="err">Please add your flat or house number.</p></div>
-              <div class="fld full" id="wA2"><label for="a2">Street and area</label><input id="a2" autocomplete="address-line2" placeholder="e.g. Koregaon Park Annexe, Mundhwa"><p class="err">Please add your street and area.</p></div>
-              <p class="city full">City: <b>Pune</b> <span id="cityPin"></span></p>
-              <div class="fld full"><label for="lm">Landmark or note for the rider <small>(optional)</small></label><input id="lm" placeholder="e.g. Gate 2, call when outside"></div>
-            </div>
-            <p class="sub-h">Delivery slot</p>
-            <div class="slots" id="slots" role="radiogroup" aria-label="Delivery slot"></div>
-            <div id="bagBox"></div>
-            <p class="hint" id="slotErr" style="color:var(--warn);display:none">Please pick a delivery slot.</p>
-            <div class="rowbtn"><button class="dw-go" type="submit">Continue to payment <span class="ar" aria-hidden="true"><span class="a1">&rarr;</span><span class="a2">&rarr;</span></span></button></div>
-          </div>
-        </form>
-      </div>
-
-      <!-- 3. pay -->
-      <div class="step" id="s3" data-st="todo">
-        <div class="step-h"><span class="n"><span>3</span></span><h2>Review and pay</h2></div>
-        <div class="step-b">
-          <div class="hold" id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="holdT">We&rsquo;re holding your bottles for <b>15:00</b> while you pay.</span></div>
-          <div class="payfail" id="payFail" role="alert">Your payment didn&rsquo;t go through and nothing was charged. Your bottles are still held, so you can try again.</div>
-          <dl class="review" id="review"></dl>
-          <p class="hint" id="waLine" style="font-size:15px;color:inherit;text-align:center">By ordering, you agree to get offers on WhatsApp. Reply STOP anytime.</p>
-          <button class="sp" type="button" id="payBtn" data-s="idle"><i class="sp-f" aria-hidden="true"></i><span class="sp-t">Slide to pay&nbsp;<span id="payAmt"></span></span><i class="sp-h" aria-hidden="true"><svg class="a" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="w" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-8 8"/></svg><svg class="k" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button><span class="sp-live" role="status"></span>
-          <div class="trust"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Payments by Razorpay</span><span>UPI, cards, netbanking</span><span>We never store card details</span></div>
-          <p class="hint" style="text-align:center">By paying you agree to our <a href="policies.html#terms">terms</a> and <a href="policies.html#refunds">refund policy</a>. All our beers are under 0.5% ABV.</p>
-        </div>
-      </div>
+      <div class="ck-g keep" id="addr" style="margin-top:12px">
+        <div class="fl w" id="wNm"><input id="nm" placeholder=" " autocomplete="name"><label for="nm">Full name</label><p class="err">Please enter your name.</p></div>
+        <div class="fl w" id="wA1"><input id="a1" placeholder=" " autocomplete="address-line1"><label for="a1">Flat, house no. and building</label><p class="err">Please add your flat or house number.</p></div>
+        <div class="fl w" id="wA2"><input id="a2" placeholder=" " autocomplete="address-line2"><label for="a2">Street and area</label><p class="err">Please add your street and area.</p></div>
+        <button type="button" class="ck-add" id="lmAdd">+ Add a note for the rider</button>
+        <div class="fl w" id="wLm" hidden><input id="lm" placeholder=" "><label for="lm">Note for the rider, like Gate 2</label></div>
       </div>
     </section>
-
-    <aside class="osum" id="osum" aria-label="Order summary">
-      <h2 class="display">Your order</h2>
-      <div id="sumLines"></div>
-      <dl class="csum" id="sumTot"></dl>
-      <form class="coupon" id="cpF" novalidate><label class="sr" for="cp">Coupon code</label><input id="cp" placeholder="Coupon code" autocomplete="off"><button type="submit">Apply</button></form>
-      <p class="cmsg" id="cpMsg" aria-live="polite"></p>
-    </aside>
-  </div>
-
-  <div class="find" id="empty" hidden>
-    <span class="script">Your cart is empty</span>
-    <h1 class="display" style="font-size:56px;color:var(--green);margin:0">Nothing to check out</h1>
-    <p style="color:var(--muted)">Pick a brew first, then come back here.</p>
-    <a class="pill" href="index.html#shop">Shop the brews</a>
-  </div>
+    <div id="rest">
+      <section aria-labelledby="h3w"><h2 id="h3w">Delivery time</h2>
+        <div class="ck-days" id="days" role="radiogroup" aria-label="Delivery day"></div>
+        <div class="ck-tms" id="slots" role="radiogroup" aria-label="Delivery time"></div>
+        <p class="ck-err" id="slotErr">Please pick a time.</p>
+        <div id="bagBox"></div>
+      </section>
+      <section aria-labelledby="h4p"><h2 id="h4p">Payment</h2>
+        <div class="hold" id="hold" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="holdT">We&rsquo;re holding your bottles for <b>15:00</b> while you pay.</span></div>
+        <div class="payfail" id="payFail" role="alert">Your payment didn&rsquo;t go through and nothing was charged. Your bottles are still held, so you can try again.</div>
+        <button class="sp" type="button" id="payBtn" data-s="idle"><i class="sp-f" aria-hidden="true"></i><span class="sp-t">Slide to pay&nbsp;<span id="payAmt"></span></span><i class="sp-h" aria-hidden="true"><svg class="a" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="w" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-8 8"/></svg><svg class="k" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i></button><span class="sp-live" role="status"></span>
+        <p class="ck-err" id="formErr" role="alert" style="text-align:center"></p>
+        <p class="ck-legal">UPI, cards and netbanking, safely by Razorpay. We never see your card details.<br>By paying you agree to our <a href="policies.html#terms">terms</a> and <a href="policies.html#refunds">refund policy</a>. All our beers are under 0.5% ABV.</p>
+      </section>
+    </div>
+  </form>
 </main>
+<div class="ck-mt" id="empty" hidden><a href="index.html"><img src="img/logo.webp" alt="Barely Brewing, home"></a><h1>Your cart is empty</h1><p>Pick a brew first, then come back here.</p><a class="pill" href="shop.html">Shop the brews</a></div>
 
 <!-- stand-in for the Razorpay payment window (prototype only) -->
 <div class="rzp" id="rzp" hidden role="dialog" aria-modal="true" aria-label="Razorpay payment">
@@ -137,63 +106,66 @@ if(Shop.WEB&&(!LV||!LV.pay)){$('#demoNote').textContent='Online ordering is off 
 if(!S.cart.length){$('#co').hidden=true;$('#empty').hidden=false}
 
 /* ---- summary ---- */
+const FULL={hazy:'img/full-hazy.webp',juicy:'img/full-juicy.webp'};
 function sumRender(){
   const t=Shop.totals();
-  $('#sumLines').innerHTML=S.cart.map(l=>{const c=Shop.lineInfo(l);return `<div class="cline"><div class="cimg" style="--bg:${c.bg}"><img src="${c.img}" alt=""></div><div class="cinfo"><b>${c.name}</b><span>${l.qty>1?l.qty+' &times; ':''}${c.sub}</span></div><div class="cend"><b>${inr(Shop.PRICES[l.pack]*l.qty)}</b></div></div>`}).join('')+
-    `<p style="margin:10px 0 0"><button type="button" class="edit-cart" data-cart-open>Edit cart</button></p>`;
-  $('#sumTot').innerHTML=`<div><dt>Subtotal (${t.bottles} bottles)</dt><dd>${inr(t.sub)}</dd></div>${t.off?`<div class="ok"><dt>${t.offName}</dt><dd>&minus;${inr(t.off)}</dd></div>`:''}<div><dt>Delivery</dt><dd class="free">Free</dd></div><div class="tot"><dt>Total</dt><dd>${inr(t.total)}</dd></div>`;
-  $('#bagBox').innerHTML=Shop.bagRow();$('#rvBag')&&($('#rvBag').hidden=!t.bag);
+  $('#sumLines').innerHTML=S.cart.map(l=>{const c=Shop.lineInfo(l);return `<div class="ck-ln"><div class="ck-im"><img ${FULL[l.id]?'':'class="sq" '}src="${FULL[l.id]||c.img}" alt=""><em aria-label="Quantity ${l.qty}">${l.qty}</em></div><div><b>${c.name}</b><span>${c.sub}</span></div><strong>${inr(Shop.PRICES[l.pack]*l.qty)}</strong></div>`}).join('')+
+    '<button type="button" class="ck-edit" data-cart-open>Edit cart</button>';
+  /* only one of the two beers in the cart: offer three of the other */
+  const has=k=>S.cart.some(l=>Shop.need(l.id,l.pack,l.mix)[k]>0),o=has('hazy')&&!has('juicy')?'juicy':has('juicy')&&!has('hazy')?'hazy':null;
+  $('#also').innerHTML=o&&Shop.PRICES[3]&&Shop.canAdd(o,3)>0?`<div class="ck-also"><p>You might also like</p><div><img src="${FULL[o]}" alt=""><span><b>${Shop.CAT[o].name}</b>Pack of 3, ${inr(Shop.PRICES[3])}</span><button type="button" data-also="${o}" aria-label="Add ${Shop.CAT[o].name}, pack of 3">Add</button></div></div>`:'';
+  $('#sumTot').innerHTML=`<div><dt>Subtotal, ${t.bottles} bottle${t.bottles>1?'s':''}</dt><dd>${inr(t.sub)}</dd></div>${t.off?`<div class="ok"><dt>${t.offName}</dt><dd>&minus;${inr(t.off)}</dd></div>`:''}<div><dt>Delivery</dt><dd>Free</dd></div>${slot?`<div><dt>Arrives</dt><dd>${slot.day}<br>${slot.win}</dd></div>`:''}<div class="tot"><dt>Total</dt><dd>${inr(t.total)}</dd></div>`;
+  $('#bagBox').innerHTML=Shop.bagRow();
   if(t.coupon)$('#cp').value=t.coupon.code;
-  window.payTotal=inr(t.total);{const e=$('#payAmt');if(e)e.textContent=payTotal}$('#rzAmt').textContent=inr(t.total);
+  window.payTotal=inr(t.total);$('#barAmt').textContent=payTotal;{const e=$('#payAmt');if(e)e.textContent=payTotal}$('#rzAmt').textContent=inr(t.total);
   if(!S.cart.length){$('#co').hidden=true;$('#empty').hidden=false}
 }
+$('#also').addEventListener('click',e=>{const b=e.target.closest('[data-also]');if(b){const n=Shop.CAT[b.dataset.also].name;if(Shop.add(b.dataset.also,3))Shop.toast(n+' added');$('.ck-edit').focus({preventScroll:true})}});
+$('#sumBtn').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
 $('#cpF').addEventListener('submit',async e=>{e.preventDefault();const r=LV?await Shop.useCoupon($('#cp').value):Shop.applyCoupon($('#cp').value);const m=$('#cpMsg');m.className='cmsg'+(r.ok?'':' bad');m.textContent=r.msg||'';sumRender()});
-Shop.on(()=>{sumRender();amt=window.payTotal});sumRender();
 
-/* ---- steps ---- */
-const st=(n,v)=>$('#s'+n).dataset.st=v;
-function openStep(n){[1,2,3].forEach(i=>st(i,i<n?'done':i===n?'open':'todo'));const f=$('#s'+n+' input:not([type=checkbox])');setTimeout(()=>{$('#s'+n).scrollIntoView({behavior:'smooth',block:'start'});f&&f.focus({preventScroll:true})},50);if(n===3)startHold()}
-$$('[data-edit]').forEach(b=>b.onclick=()=>openStep(+b.dataset.edit));
-const bad=(w,on)=>{$(w).classList.toggle('bad',on);return on};
+/* ---- the form ---- */
+const bad=(w,on)=>{$(w).classList.toggle('bad',on);$(w+' input').setAttribute('aria-invalid',on);return on};
+const val=k=>$('#'+k).value.trim(),num=k=>$('#'+k).value.replace(/\D/g,''),PH=/^[6-9]\d{9}$/;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+['ph','nm','pin','a1','a2','lm'].forEach(k=>{if(D[k])$('#'+k).value=D[k]});$('#wa').checked=!!D.wa;
+const noteOn=()=>{$('#lmAdd').hidden=true;$('#wLm').hidden=false};if(D.lm)noteOn();$('#lmAdd').onclick=()=>{noteOn();$('#lm').focus()};
+const OK={wPh:()=>PH.test(num('ph')),wPin:()=>num('pin').length===6,wNm:()=>!!val('nm'),wA1:()=>!!val('a1'),wA2:()=>!!val('a2')};
+for(const w in OK){const i=$('#'+w+' input');i.addEventListener('blur',()=>{if(i.value)bad('#'+w,!OK[w]())});i.addEventListener('input',()=>{if($('#'+w).classList.contains('bad')&&OK[w]())bad('#'+w,false)})}
+/* the red line under the slider goes once nothing is wrong */
+const tidyErr=()=>{if(!$('#f1 .fl.bad')&&!$('#slotErr.on'))$('#formErr').classList.remove('on')};$('#f1').addEventListener('input',tidyErr);
+/* what is typed stays if the page is closed by mistake */
+const keep=()=>{Object.assign(D,{ph:num('ph'),nm:val('nm'),em:'',pin:num('pin'),a1:val('a1'),a2:val('a2'),lm:val('lm'),wa:$('#wa').checked,slot})};
+$('#f1').addEventListener('change',()=>{keep();Shop.save()});$('#f1').addEventListener('submit',e=>e.preventDefault());
 
-['ph','nm','em','pin','a1','a2','lm'].forEach(k=>{if(D[k])$('#'+k).value=D[k]});
-$('#f1').addEventListener('submit',e=>{e.preventDefault();
-  if(!pinCheck()){if($('#pin').value.replace(/\D/g,'').length<6)bad('#wPin',true);$('#pin').focus();return}
-  const ph=$('#ph').value.replace(/\D/g,''),nm=$('#nm').value.trim(),em=$('#em').value.trim();
-  const e1=bad('#wPh',!/^[6-9]\d{9}$/.test(ph)),e2=bad('#wNm',!nm),e3=bad('#wEm',!!em&&!/^\S+@\S+\.\S+$/.test(em));
-  if(e1||e2||e3){$('#f1 .bad input').focus();return}
-  Object.assign(D,{ph,nm,em});Shop.save();$('#s1sum').textContent=nm+' · +91 '+ph;openStep(2)});
-
-function pinCheck(){const p=$('#pin').value.replace(/\D/g,''),r=$('#pinRes'),out=v=>{$('#steps').hidden=v;$('#outBox').hidden=!v};
-  if(p.length<6){r.className='pinres';out(false);$('#cityPin').textContent='';return null}
+function pinCheck(){const p=num('pin'),r=$('#pinRes'),out=v=>{$('#addr').hidden=$('#rest').hidden=v;$('#outBox').hidden=!v;$('#city').hidden=v};
+  if(p.length<6){r.className='pinres';out(false);return null}
   bad('#wPin',false);
-  if(Shop.inArea(p)){r.className='pinres ok';r.innerHTML='<span>&#10003;</span><span><b>Yes, we deliver to '+p+'</b>, free of charge.</span>';$('#cityPin').textContent=p;out(false);return true}
-  r.className='pinres no';r.innerHTML='<b>Sorry, we don&rsquo;t deliver to '+p+'.</b> We deliver only in Pune, within 20 km of our Mundhwa brewery. Leave your number and we&rsquo;ll message you if we reach you. Nothing is charged.';
-  $('#wl').value=$('#wl').value||D.ph||'';out(true);return false}
+  if(Shop.inArea(p)){r.className='pinres ok';r.innerHTML='<span aria-hidden="true">&#10003;</span><span>Yes, we deliver to '+p+' for free.</span>';out(false);return true}
+  r.className='pinres no';r.innerHTML='<b>Sorry, we don&rsquo;t deliver to '+p+' yet.</b> We deliver in Pune, within 20 km of our Mundhwa brewery. Leave your number and we&rsquo;ll message you if we reach you.';
+  $('#wl').value=$('#wl').value||num('ph');out(true);return false}
 if($('#pin').value)pinCheck();
 $('#pin').addEventListener('input',pinCheck);
-$('#wlGo').onclick=()=>{const ph=$('#wl').value.replace(/\D/g,'');if(bad('#wWl',!/^[6-9]\d{9}$/.test(ph)))return;
-  if(LV)Shop.api('/api/waitlist',{phone:ph,pin:$('#pin').value}).catch(()=>{});else{S.waitlist.push({pin:$('#pin').value,phone:ph,at:Date.now()});Shop.save()}$('#pinRes').innerHTML='<b>Thanks, you&rsquo;re on the list.</b> We&rsquo;ll message you when we deliver to '+$('#pin').value+'.';$('#outBox').hidden=true};
+$('#wlGo').onclick=()=>{const ph=num('wl');if(bad('#wWl',!PH.test(ph)))return;
+  if(LV)Shop.api('/api/waitlist',{phone:ph,pin:$('#pin').value}).catch(()=>{});else{S.waitlist.push({pin:$('#pin').value,phone:ph,at:Date.now()});Shop.save()}$('#pinRes').innerHTML='<b>Thanks, you&rsquo;re on the list.</b> We&rsquo;ll message you when we deliver to '+esc($('#pin').value)+'.';$('#outBox').hidden=true};
 
-/* SAMPLE delivery slots: the real windows come from the team's settings */
-const WIN=[['11am','2pm'],['4pm','8pm']];
-const days=[1,2,3].map(i=>{const d=new Date();d.setDate(d.getDate()+i);return d});
-let slot=D.slot||null;
-$('#slots').innerHTML=LV?LV.slots.map(s=>`<button type="button" class="slot" role="radio" aria-checked="${!!slot&&slot.key===s.key}" data-key="${s.key}" data-day="${s.day}" data-win="${s.win}"><b>${s.label}</b><span>${s.short} &middot; ${s.win}</span></button>`).join(''):days.flatMap((d,i)=>WIN.map(w=>{const lbl=(i===0?'Tomorrow':d.toLocaleDateString('en-IN',{weekday:'long'}));const key=d.toDateString()+'|'+w.join('-');
-  return `<button type="button" class="slot" role="radio" aria-checked="${slot&&slot.key===key}" data-key="${key}" data-day="${lbl}, ${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}" data-win="${w[0]}–${w[1]}"><b>${lbl}</b><span>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} &middot; ${w[0]}–${w[1]}</span></button>`})).join('');
-$('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;$$('.slot').forEach(x=>x.setAttribute('aria-checked',x===b));slot={key:b.dataset.key,day:b.dataset.day,win:b.dataset.win};$('#slotErr').style.display='none'});
-if(slot&&!$$('.slot').some(x=>x.dataset.key===slot.key))slot=null;
+/* pick a day, then a time. The real times come from the team's settings; these are samples when there is no server */
+const SL=LV?LV.slots:[1,2,3].flatMap(i=>{const d=new Date();d.setDate(d.getDate()+i);const short=d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),wd=d.toLocaleDateString('en-IN',{weekday:'long'});return ['11am to 2pm','4pm to 8pm'].map(win=>({key:d.toDateString()+'|'+win,label:i===1?'Tomorrow':wd,short,day:wd+', '+short,win}))});
+let slot=D.slot&&SL.find(s=>s.key===D.slot.key)||null;const DAYS=[...new Set(SL.map(s=>s.short))];let day=slot?slot.short:DAYS[0];
+function slotRender(){$('#days').innerHTML=DAYS.map(d=>`<button type="button" role="radio" aria-checked="${d===day}" data-d="${d}"><b>${SL.find(s=>s.short===d).label}</b><span>${d}</span></button>`).join('');
+  $('#slots').innerHTML=SL.filter(s=>s.short===day).map(s=>`<button type="button" class="slot" role="radio" aria-checked="${!!slot&&slot.key===s.key}" data-key="${s.key}">${s.win}</button>`).join('')}
+const picked=()=>{if(slot)$('#slotErr').classList.remove('on');tidyErr();keep();Shop.save()};
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.d;slot=slot&&SL.find(s=>s.short===day&&s.win===slot.win)||null;slotRender();$('#days [aria-checked=true]').focus();picked()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slot=SL.find(s=>s.key===b.dataset.key);slotRender();$('#slots [aria-checked=true]').focus();picked()});
+slotRender();if(!SL.length)$('#days').innerHTML='<p style="grid-column:1/-1;margin:0">No delivery times are open right now. Please try again soon.</p>';
+Shop.on(()=>{sumRender();amt=window.payTotal});sumRender();
 
-$('#f2').addEventListener('submit',e=>{e.preventDefault();const p=$('#pin').value.replace(/\D/g,'');
-  if(!pinCheck()){bad('#wPin',p.length!==6);$('#pin').focus();return}
-  const a1=$('#a1').value.trim(),a2=$('#a2').value.trim();const e1=bad('#wA1',!a1),e2=bad('#wA2',!a2);
-  if(e1||e2){$('#f2 .bad input').focus();return}
-  if(!slot){$('#slotErr').style.display='block';return}
-  Object.assign(D,{pin:p,a1,a2,lm:$('#lm').value.trim(),slot});Shop.save();
-  $('#s2sum').textContent=slot.day+', '+slot.win;
-  $('#review').innerHTML=`<div><dt>Deliver to</dt><dd>${esc(D.nm)}<br>${esc(a1)}, ${esc(a2)}, Pune ${p}${D.lm?'<br><small>'+esc(D.lm)+'</small>':''}</dd></div><div><dt>When</dt><dd>${slot.day}<br>${slot.win}</dd></div><div><dt>Updates to</dt><dd>+91 ${D.ph}${D.em?'<br>'+esc(D.em):''}</dd></div><div><dt>Delivery</dt><dd>Free</dd></div><div id="rvBag" ${S.bag?'':'hidden'}><dt>Your old bag</dt><dd>Keep it by the door for the rider</dd></div>`;
-  openStep(3)});
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* everything is checked when they slide */
+function ready(){let first=null;for(const w in OK)if(bad('#'+w,!OK[w]())&&!first)first=$('#'+w+' input');
+  if(!first&&!pinCheck())first=$('#pin');const ns=!slot;$('#slotErr').classList.toggle('on',ns);if(!first&&ns)first=$('#slots button');
+  const m=$('#formErr');m.classList.toggle('on',!!first);m.textContent=first?'Almost there. Please fill in the part marked in red.':'';
+  if(!first){keep();Shop.save();return true}
+  first.focus({preventScroll:true});first.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return false}
 
 /* ---- 15-minute hold (dashboard rule: unpaid bottles go back on sale after 15 minutes) ---- */
 let holdEnd=0,hT=null;
@@ -214,14 +186,14 @@ async function confirmPaid(o,r){rz.hidden=true;wait(true);sp.busy('Checking paym
   /* money may have left the bank: never ask them to pay again, show the tracking page, which updates by itself */
   finish(o.token)}
 async function payLive(){wait(true);$('#payFail').classList.remove('on');let o;
-  try{const [x]=await Promise.all([Shop.api('/api/orders',{lines:Shop.cartLines(),name:D.nm,phone:D.ph,email:D.em,pin:D.pin,a1:D.a1,a2:D.a2,lm:D.lm,slot:D.slot.key,bag:!!S.bag,coupon:Shop.totals().couponOk?S.couponInfo.code:null,src:S.src,agree:true,token:S.pending}),PRACTICE?0:loadRzp()]);o=x}
+  try{const [x]=await Promise.all([Shop.api('/api/orders',{lines:Shop.cartLines(),name:D.nm,phone:D.ph,email:D.em,pin:D.pin,a1:D.a1,a2:D.a2,lm:D.lm,slot:D.slot.key,bag:!!S.bag,coupon:Shop.totals().couponOk?S.couponInfo.code:null,src:S.src,agree:!!D.wa,token:S.pending}),PRACTICE?0:loadRzp()]);o=x}
   catch(e){say(esc(e.message));wait(false);sp.fail('That didn’t work');if(e.code===409)Shop.refresh().catch(()=>{});return}
   S.pending=o.token;Shop.save();amt=inr(o.total);startHold(o.hold);
   if(o.practice){$('#rzPay').textContent='Pay '+inr(o.total);$('#rzAmt').textContent=inr(o.total);rz.hidden=false;$('#rzPay').focus();wait(false);live=o;return}
   let done=false;const w=new Razorpay({key:o.key,order_id:o.order,amount:o.total*100,currency:'INR',name:'Barely Brewing',description:'Order '+o.id,prefill:{name:D.nm,contact:'+91'+D.ph,email:D.em||undefined},theme:{color:'#204B2E'},handler:r=>{done=true;confirmPaid(o,r)},modal:{ondismiss:()=>{if(done)return;wait(false);say('You closed the payment window. If you haven’t paid, slide to try again. If money has left your account, don’t pay again: <a href="order.html?t='+o.token+'">check this order</a>.')}}});
   w.on('payment.failed',()=>{say(FAIL)});w.open()}
 let live=null;
-const sp=SlidePay(pb,()=>{if(LV)return payLive();if(Shop.WEB)return sp.back();if(Date.now()>holdEnd){startHold()}$('#payFail').classList.remove('on');$('#rzPay').textContent='Pay '+amt;rz.hidden=false;$('#rzPay').focus()});
+const sp=SlidePay(pb,()=>{if(!ready())return sp.back();if(LV)return payLive();if(Shop.WEB)return sp.back();if(Date.now()>holdEnd){startHold()}$('#payFail').classList.remove('on');$('#rzPay').textContent='Pay '+amt;rz.hidden=false;$('#rzPay').focus()});
 $('#rzX').onclick=()=>{rz.hidden=true;sp.back();$('#payBtn').focus()};
 $('#rzFail').onclick=()=>{rz.hidden=true;sp.busy('');sp.fail('Payment failed');$('#payFail').classList.add('on');$('#payBtn').focus()};
 addEventListener('keydown',e=>{if(!rz.hidden&&e.key==='Escape'){rz.hidden=true;sp.back()}});
@@ -231,7 +203,7 @@ $('#rzPay').onclick=()=>{const b=$('#rzPay');b.textContent='Processing…';b.dis
     const t=Shop.totals();
     const lines=S.cart.map(l=>({id:l.id,name:Shop.lineInfo(l).name,pack:l.pack,qty:l.qty,mix:l.mix,price:Shop.PRICES[l.pack]}));
     const id=Shop.placeOrder({lines,sub:t.sub,off:t.off,coupon:t.off?t.offName:null,bag:!!t.bag,total:t.total,
-      contact:{name:D.nm,phone:D.ph,email:D.em},address:{a1:D.a1,a2:D.a2,lm:D.lm,pin:D.pin},slot:D.slot,optin:Date.now()});
+      contact:{name:D.nm,phone:D.ph,email:D.em},address:{a1:D.a1,a2:D.a2,lm:D.lm,pin:D.pin},slot:D.slot,optin:D.wa?Date.now():null});
     location.href='order.html?id='+id+'&new=1'},1100)};
 })();
 </script>
