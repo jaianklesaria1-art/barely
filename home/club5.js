@@ -37,3 +37,15 @@ const draw=()=>{const H=innerHeight,ph=innerWidth<=760;
  W.forEach(([t,w])=>{const q=t.getBoundingClientRect();if(q.top>H*1.2||q.bottom<-300)return;const p=cl((H*.9-q.top)/(H*.36))*(w.length+3);w.forEach((s,i)=>s.style.setProperty('--w',(.18+.82*cl((p-i)/3)).toFixed(2)))});
  B.forEach((b,j)=>{const q=b.parentNode.getBoundingClientRect();if(q.top>H*1.3||q.bottom<-80)return;const e=ez(cl((H-(ph?b.offsetTop-b.parentNode.offsetTop:0)-q.top)/(H*.45)));b.style.translate=`0 ${((1-e)*(80+j*50)).toFixed(1)}px`;b.style.rotate=ph?'':`${((j?3:-3)*(1-e)).toFixed(2)}deg`})};
 let t=0;const g=()=>{if(!t)t=requestAnimationFrame(()=>{t=0;draw()})};addEventListener('scroll',g,{passive:true});addEventListener('resize',g);addEventListener('load',g);draw()})();
+/* electric line around the floating Join button, in Barely gold (Jai, 31 Dec: like React Bits ElectricBorder). Three jagged strands run round the edge. Rests while the button is hidden, stands still with reduced motion */
+(()=>{const b=document.querySelector('.wj-b');if(!b)return;const c=document.createElement('canvas'),x=c.getContext('2d'),P=26,A=5.5,CL=['#FFE9BD','#E0AE57','#D9A24A'];c.className='wj-e';c.setAttribute('aria-hidden','true');b.append(c);
+const h=(i,j)=>{let n=Math.imul(i,374761393)+Math.imul(j,668265263)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/2147483648-1},s=t=>t*t*(3-2*t),
+/* noise that joins up where the line meets itself */
+no=(u,n,t,k)=>{const a=u*n,i=Math.floor(a),f=s(a-i),j=Math.floor(t),g=s(t-j),i0=i%n+k,i1=(i+1)%n+k,p=h(i0,j)+(h(i1,j)-h(i0,j))*f,q=h(i0,j+1)+(h(i1,j+1)-h(i0,j+1))*f;return p+(q-p)*g};
+let W=0,H=0,pt=[],raf=0,last=0;
+const size=()=>{W=b.offsetWidth;H=b.offsetHeight;const d=Math.min(devicePixelRatio||1,2);c.width=(W+P*2)*d;c.height=(H+P*2)*d;c.style.width=W+P*2+'px';c.style.height=H+P*2+'px';x.setTransform(d,0,0,d,P*d,P*d);
+ const r=H/2,l=W-H,cap=Math.PI*r,L0=2*l+2*cap,n=Math.round(L0/2.5);pt=[];for(let i=0;i<n;i++){let q=i/n*L0,a;if(q<l)pt.push([r+q,0,0,-1]);else if((q-=l)<cap){a=q/r-Math.PI/2;pt.push([r+l+Math.cos(a)*r,r+Math.sin(a)*r,Math.cos(a),Math.sin(a)])}else if((q-=cap)<l)pt.push([r+l-q,H,0,1]);else{a=(q-l)/r+Math.PI/2;pt.push([r+Math.cos(a)*r,r+Math.sin(a)*r,Math.cos(a),Math.sin(a)])}}};
+const draw=t=>{x.clearRect(-P,-P,W+P*2,H+P*2);x.lineJoin='round';for(let k=2;k>=0;k--){x.beginPath();pt.forEach((p,i)=>{const u=i/pt.length,o=(no(u,9,t*1.6,k*97)+no(u,23,t*3,k*97+31)*.7+no(u,61,t*5,k*97+63)*.45)*A*(1+k*.35);x[i?'lineTo':'moveTo'](p[0]+p[2]*o,p[1]+p[3]*o)});x.closePath();x.strokeStyle=CL[k];
+ if(!k){x.globalAlpha=.16;x.lineWidth=9;x.stroke();x.globalAlpha=.3;x.lineWidth=4.5;x.stroke()}x.globalAlpha=k?.6:1;x.lineWidth=k?1.1:1.7;x.stroke()}x.globalAlpha=1};
+const go=n=>{raf=0;if(b.classList.contains('off')||document.hidden||!b.isConnected)return;if(n-last>28){last=n;draw(n/1000)}raf=requestAnimationFrame(go)},wake=()=>{if(L.calm)return;if(!raf)raf=requestAnimationFrame(go)};
+const fit=()=>{size();draw(1)};fit();new ResizeObserver(fit).observe(b);new MutationObserver(wake).observe(b,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',wake);wake()})();
