@@ -1,5 +1,5 @@
 # Makes home-a.html and home-b.html: video hero in the Collider layout + the travelling bottle + two beer sections. python -I home/build.py
-# Also writes index.html, the first page people see: the same page as home-b.html. The previous home page is saved in archive/old-home (not in git).
+# index.html, the first page people see, is written by home/kettle.py (same page as home-new.html); home-b.html is the older design. The previous home page is saved in archive/old-home (not in git).
 exec(compile(open('like/build.py',encoding='utf-8').read().split('# 4 BERO')[0],'like/build.py','exec'))
 W={'hazy':(397,1500),'juicy':(394,1500)}
 bt=lambda k:f'<img class="bot" src="mix/img/front-{k}.webp" alt="Bottle of {D[k][0]}" width="{W[k][0]}" height="1500">'
@@ -60,8 +60,7 @@ for v,s in (('a',A),('b',B)):
 <script src="like/l.js"></script><script src="pop/p.js"></script><script src="mix/turn-data.js"></script><script src="mix/m.js"></script><script src="home/h.js"></script>{'<script src="mix/label.js"></script><script src="home/steps.js"></script><script src="home/bag.js"></script><script src="home/phone.js"></script><script src="home/nav.js"></script><script src="home/new.js"></script><script src="home/shop2.js"></script><script src="home/foot.js"></script><script src="home/welcome.js"></script>' if v=="b" else ""}
 </body></html>
 ''')
-h=open('home-b.html',encoding='utf-8').read();a='<title>Barely home, version B</title>';assert h.count(a)==1
-open('index.html','w',encoding='utf-8',newline='\n').write(h.replace(a,'<title>Barely Brewing · Non alcoholic craft beer, delivered in Pune</title><meta name="description" content="Barely Brewing: India’s 1st non alcoholic craft brewery. Brewed in Pune, delivered in Pune."><meta name="theme-color" content="#204B2E">'))
+# index.html is written by home/kettle.py
 exec(compile(open('home/pages.py',encoding='utf-8').read(),'home/pages.py','exec'))
 exec(compile(open('home/kettle.py',encoding='utf-8').read(),'home/kettle.py','exec'))
 print('home-a.html home-b.html index.html shop.html club.html')
