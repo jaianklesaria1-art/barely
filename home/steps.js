@@ -1,10 +1,11 @@
 /* The lying bottle turns while the brewing steps slide past behind it */
-(()=>{const {$,calm,ph,cl}=L,rol=$('.rol');if(!rol)return;const stk=$('.stk'),mvr=$('.mvr');
+(()=>{const {$,calm,ph,cl}=L,rol=$('.rol');if(!rol)return;const stk=$('.stk'),mvr=$('.mvr'),hd=$('.stp-h');
 L.turn($('.l-hazy canvas'),'hazy').then(d=>L.soft(()=>{
  const q=rol.getBoundingClientRect(),m=ph(),H=m?stk.offsetHeight:innerHeight,lg=L.lag(); /* phone: the height that does not change when the address bar hides */
  /* while the label section is still pinned, this bottle waits in the middle of the screen, on top of the label's own bottle */
  const go=stk.offsetHeight*.88-q.top-lg;
  if(!calm){mvr.classList.toggle('fx',q.top>-H*.3);mvr.style.opacity=cl(go/(H*.06))}
+ if(!calm)hd.style.opacity=cl((H*.1-q.top-lg)/(H*.12)); /* the heading waits until the bottle has settled */
  if(q.top>H||q.bottom<0)return;
  d(calm?0:(1-Math.cos(cl(go/(rol.offsetHeight-H*.12))*Math.PI*2))/2*(m?80:145))}));
 /* what floats past. kind, step (0 to 4), x in % of the width, y in steps from the middle of that step, size in % of the width, turn, speed, in front. Then x, y, size on phones (0 = not on phones).
@@ -14,7 +15,7 @@ const P=[
 ['hop',4,90,.06,15,-22,.34,1, 92,.04,32]];
 let sd=7;const R=(a,b)=>a+(b-a)*((sd=sd*16807%2147483647)/2147483647);
 /* grain for the first two steps, bubbles for fermenting */
-for(const[k,s,n,a,b]of[['grain',0,26,50,99],['bub',2,7,56,98],['bub',3,20,2,46],['grain',4,8,56,97]])for(let i=0;i<n;i++){const z=k==='bub'?R(1,6.5):R(2.3,4.6),x=R(a,b),y=R(-.5,.5);P.push([k,s,x,y,z,R(-90,90),R(-.05,.32),i%5===4&&k!=='bub'&&s?1:0, i%2?0:a>48?R(76,100):R(2,36),y,z*(k==='bub'?2:2.3)])}
+for(const[k,s,n,a,b]of[['grain',0,24,64,99],['bub',2,7,56,98],['bub',3,20,2,46],['grain',4,8,56,97]])for(let i=0;i<n;i++){const z=k==='bub'?R(1,6.5):R(2.3,4.6),x=R(a,b),y=R(-.5,.5);P.push([k,s,x,y,z,R(-90,90),R(-.05,.32),i%5===4&&k!=='bub'&&s?1:0, i%2?0:a>48?R(76,100):R(2,36),y,z*(k==='bub'?2:2.3)])}
 const F={hop:'img/hop.webp',grain:'img/grain-1.webp'},A=[...document.querySelectorAll('.ing')],li=[...document.querySelectorAll('.stp li')];
 const it=P.map((p,gi)=>{const e=document.createElement('i');e.className=p[0];if(F[p[0]])e.innerHTML=`<img src="${p[0]==='grain'?`img/grain-${gi%5+1}.webp`:F[p[0]]}" alt="" loading="lazy">`;A[p[7]].append(e);return{e,p}});
 let W0=0,H0=0;const lay=()=>{const m=ph(),W=innerWidth,top=rol.getBoundingClientRect().top;W0=W;H0=innerHeight;const c=li.map(l=>{const r=l.getBoundingClientRect();return r.top+r.height/2-top}),step=(c[c.length-1]-c[0])/(c.length-1);
