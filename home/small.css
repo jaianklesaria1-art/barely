@@ -1,0 +1,48 @@
+/* PHONE SIZES (Jai, 31 Dec: small and calm like rollingmills.co, not zoomed in, easy to move around). Loaded last on home, shop and club.
+   Text 15 to 16px, headings about 32px, sections close together. Buttons stay at least 44px so they are easy to tap. Laptop is not touched */
+@media(max-width:760px){
+body.v-b{--h2:32px;font-size:16px}
+/* top bar and the bar at the bottom */
+body.v-b .kx{top:8px}.kx-r .kx-a{font-size:15px}
+/* first screen and about */
+.v-b .g1 p b{font-size:clamp(28px,7.8vw,34px)}.v-b .g1 p span{font-size:15px;margin-top:8px}
+.op-2{padding:34px 22px 36px;gap:12px}.v-b main .op-m{font-size:clamp(19px,5.5vw,22px);line-height:1.36}.op-s{font-size:15px}
+/* pick your beer */
+.v-b main .ks .h1t h2{font-size:34px}.ks .h1t p{font-size:15px!important}.ks .pn{height:clamp(440px,calc(100svh - 330px),520px)}
+/* us and them: our answer sits beside the question, the others in one line under it */
+.cx{padding:44px 16px 40px;font-size:15px}.v-b main .cx h2{font-size:38px}.cx-h p{margin-top:12px;font-size:16px}
+.cx-t{margin-top:20px}.cx-b{height:200px}.cx-t svg{height:72px}.cx-t thead .me{font-size:24px;padding-bottom:12px}.cx-t thead th{font-size:14px;padding-bottom:12px;gap:8px}
+.cx-t tbody tr{padding:12px 0;row-gap:9px;align-items:center}.cx-t tbody th{grid-column:1/3;font-size:16px;padding:0}
+.cx-t tbody .me,.cx-t tbody tr:first-child .me,.cx-t tbody tr:last-child .me{grid-column:3/5;border-radius:12px;padding:9px 8px;font-size:18px;line-height:1.15}.cx-t tbody tr:first-child .me{font-size:15px}
+.cx-t tbody td{font-size:14px;align-self:start}.cx-t tbody td:not(.me)::before{font-size:13px}.cx-f{font-size:13px;margin-top:18px}
+/* nothing to hide, how we brew */
+.v-b .lbl:not(.still){height:405svh}.v-b .st h2{font-size:42px}.v-b .st:not(:first-child) :is(h2,h3){font-size:30px}.st p{font-size:16px!important}
+.v-b .rol{--len:min(74vw,330px)}.v-b main .stp-h{font-size:34px}.v-b main .stp h3{font-size:54px}.v-b main .stp .lg h3{font-size:40px}.v-b main .stp li:nth-child(odd) h3{-webkit-text-stroke-width:3px}.stp p{font-size:16px;margin-top:6px}.stp li{margin-bottom:9svh}.stp-h+.stp{margin-top:26svh}.stp{padding-bottom:22svh}
+/* bars and bottles */
+.v-b main .po h2{font-size:28px}.po h2 .ol{font-size:min(16vw,64px)}.po{padding-block:44px 48px!important}.fw-s{font-size:15px!important}
+.po .fw-l{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.po .fw-l a{padding:10px 6px 10px;border-radius:14px}.po .fw-g{height:72px}.po .fw-g i{width:calc(var(--w)*.5)}.po .fw-c{font-size:13px}.po .fw-f button{height:44px;font-size:15px;padding:0 14px}
+.po-b{margin-top:64px;border-radius:22px;font-size:15px}.po-v{min-height:206px;padding:22px 0 20px 20px}.v-b main .po-b h3{font-size:25px}.po-v p{margin-top:8px;max-width:9.5em}.po-i{--bh:232px;right:18px}
+.po-b ul{padding:2px 14px}.po-b a{padding:9px 0}.po-b a b{font-size:19px}.po-b a span{font-size:14px}
+/* reviews */
+.sy{padding:46px 0}.sy-l li{height:350px;border-radius:18px}.sy-l .q{width:66vw;max-width:270px;padding:20px}.sy-l .v{width:56vw;max-width:220px}.v-b main .sy h2{font-size:30px}.sy-b{padding-top:18px}.sy-b button{width:46px;height:46px}
+/* build your bag */
+.bnt{padding:24px 14px 36px}.v-b main .bnt h2{font-size:28px}.bnt-bag{height:180px}.bnt-g{grid-template-rows:auto auto 284px auto auto}.bnt-b{inset:12px 0 auto}.bnt-b img{height:170px}.bnt-i{border-radius:18px}.bnt-r{padding:14px 16px;font-size:15px}.bnt-r .bnt-p{font-size:28px}
+/* questions and the end of the page */
+body.v-b.lux main .fqq{padding:46px 16px}.v-b .fqq h2{font-size:32px}.fqq summary{font-size:16px!important}.fqq details p{font-size:15px!important}
+.sf{font-size:16px;padding-bottom:78px}.sf-c{padding:64px 0 22px}.v-b .sf h2,.sf h2{font-size:32px}
+/* shop */
+.v-b main .zs h1{font-size:40px}.zs p{font-size:15px}
+/* club */
+.v-b main .wj h1{font-size:min(10vw,40px)}.v-b main .wj h2{font-size:32px}.wj p{font-size:16px}
+.wz:not(.x){height:300vh}.ab{padding-bottom:44px}.ab-2 img,.ab-3 img{height:136px}
+.eov .eo{padding-block:40px 36px}.eo-h{margin-bottom:18px}.eow .tkts .tkt{flex-basis:min(74%,290px)}.v-b main .eow .tkt h3{font-size:30px}
+.v-b main .wb h3{font-size:30px}.wb-b{height:290px}
+.wa-i input{height:46px;font-size:17px}main .wa-f button{height:50px;font-size:17px}.wa-c{font-size:15px}.wj-b{height:48px;font-size:16px;bottom:16px}
+}
+@media(max-width:760px){
+/* last logo of ten sits in the middle of its row */
+.po .fw-f:has(button[aria-pressed=true]:not([data-area]))+.fw-l li:nth-child(10){grid-column:2}
+.ow.on{height:165svh}.bnt-bag{height:204px}.bnt-bag p{font-size:15px;line-height:1.35}
+.sf p{margin-top:64px}.sf-r{margin-top:22px;gap:8px 20px}.sf-c{padding-bottom:12px}.sfn1{--w:58px;top:-66%}.sfn2{--w:50px}.sfn3{--w:52px}.sfn4{--w:62px}.sfn5{--w:48px}
+.v-b main .eow .eo-h h2,.v-b main .wj .wbs h2,.v-b main .wj :is(.we,.wbs) h2{font-size:32px}.wbs{padding-bottom:44px}.wbs>h2{margin-bottom:62px!important}.wb-l{gap:66px}.wb{min-height:310px}.wb-t{padding-block:20px 14px}.wb-t p{font-size:16px}
+}
