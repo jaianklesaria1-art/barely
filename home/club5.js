@@ -1,9 +1,6 @@
 /* club-join.html: one number, one tick, done. Saved through /api/club with the exact words people said yes to */
 (()=>{const F=[...document.querySelectorAll('.wa-f')],bar=document.querySelector('.wj-b');if(!F.length)return;
 const done=()=>F.forEach(f=>{const g=f.dataset.group,d=f.querySelector('.wa-d'),a=d.querySelector('a');f.querySelector('.wa-i').hidden=f.querySelector('.wa-c').hidden=true;f.querySelector('.wa-e').textContent='';d.hidden=false;mc.classList.add('in');
- const w=f.dataset.wa,t=/^91[6-9]\d{9}$/.test(w);
- /* they message us first, so the free WhatsApp Business greeting can answer with the links */
- if(t||!w&&['localhost','127.0.0.1'].includes(location.hostname)){d.querySelector('p').textContent='One last tap. Send us the message and we’ll reply with the group link.';a.href='https://wa.me/'+(t?w:'')+'?text='+encodeURIComponent('Hi Barely! I want to join the club.');a.querySelector('span').textContent='Open WhatsApp';a.hidden=false;return}
  d.querySelector('p').textContent=g?'One last tap and you’re in the group.':'We’ll send your group invite on WhatsApp.';if(/^https:\/\/chat\.whatsapp\.com\//.test(g)){a.href=g;a.hidden=false}});
 /* the member card shows the number as you type, and leans towards the mouse */
 const mc=document.querySelector('.mc'),no=mc.querySelector('[data-mc] b'),face=()=>{const d=F[0].phone.value.replace(/\D/g,'').replace(/^(0|91)(?=\d{10}$)/,'').slice(0,10).padEnd(10,'•');no.textContent=d.slice(0,5)+' '+d.slice(5)};
