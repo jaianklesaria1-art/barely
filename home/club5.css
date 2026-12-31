@@ -68,3 +68,7 @@ main .wb-a{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:58px
 .we-l .on button span{font-size:clamp(38px,4vw,58px);transform:translate(0,-184px)}.we-t{height:auto;align-items:end}.we-t small{color:inherit;opacity:.85}
 @media(max-width:760px){.ab{padding:0 16px 70px}.we{padding:0 16px 76px}.we-c{margin-bottom:28px}.we-l{height:470px}.we-l .on button span{font-size:36px;bottom:auto;top:24px;transform:none}.we-l button span{font-size:24px}.we-t{height:auto}}
 @media(min-width:761px){.ab{padding-top:46px}}
+
+/* after joining: Open WhatsApp is the one thing to do */
+.wa-f .wa-d .cx-a{display:inline-flex;align-items:center;gap:10px;min-height:58px;box-sizing:border-box;padding:0 30px 0 24px;border-radius:99px;background:#E0AE57;color:#12301D;font:600 20px/1 var(--bf);text-decoration:none}.wa-f .wa-d .cx-a:hover{background:#FFFEFA;color:#12301D}
+@media(max-width:760px){.wa-f .wa-d .cx-a{display:flex;justify-content:center}}
