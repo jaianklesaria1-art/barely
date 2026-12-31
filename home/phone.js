@@ -15,7 +15,7 @@ const ui=()=>{const n=Shop.state.cart.reduce((a,l)=>a+l.pack*l.qty,0);ob.dataset
 Shop.on(ui);ui();
 ob.addEventListener('click',e=>{if(ob.dataset.full){e.preventDefault();e.stopPropagation();Shop.openCart()}});
 const lb=$('.lbl'),fq=$('.fqq'),sh=$('#shop'),dk=$$('.sy'),fb=$$('.fm,.bw'),over=(e,y)=>{const r=e.getBoundingClientRect();return r.top<y&&r.bottom>y};
-L.onscroll(()=>{if(!ph())return;const y=innerHeight-40;ob.classList.toggle('show',sh.getBoundingClientRect().bottom<innerHeight*.62&&!fb.some(e=>over(e,y)));ob.classList.toggle('lt',lb.classList.contains('dim')&&lb.getBoundingClientRect().top<y&&lb.getBoundingClientRect().bottom>y||fq.getBoundingClientRect().top<y||dk.some(e=>over(e,y)))});
+L.onscroll(()=>{if(!ph())return;const y=innerHeight-40;ob.classList.toggle('show',sh.getBoundingClientRect().bottom<innerHeight*.62&&!fb.some(e=>over(e,y)));ob.classList.toggle('lt',[lb,document.querySelector('.rol')].some(e=>e&&e.getBoundingClientRect().top<y&&e.getBoundingClientRect().bottom>y)||fq.getBoundingClientRect().top<y||dk.some(e=>over(e,y)))});
 /* "Shop the brews" in an empty cart stays on this page */
 document.addEventListener('click',e=>{const a=e.target.closest('.cart-empty a');if(!a)return;e.preventDefault();
  setTimeout(()=>{const y=$('#shop').getBoundingClientRect().top+scrollY-(ph()?58:66);window.lenis?lenis.scrollTo(y):scrollTo(0,y)},60)});
